@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#0B192C">
+  <title>KeyStore Manager</title>
+
+  <!-- Penghubung PWA & Ikon -->
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+
+  <!-- CSS Khusus Splash Screen -->
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background-color: #0B192C;
+      background-image: radial-gradient(circle at center, #132C4E 0%, #0B192C 70%);
+      color: #FFFFFF;
+      height: 100vh;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .splash-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 24px;
+      animation: fadeInUp 0.9s ease-out forwards;
+    }
+
+    .logo-wrap {
+      width: 135px;
+      height: 135px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 22px;
+      filter: drop-shadow(0 0 18px rgba(56, 189, 248, 0.35));
+      animation: pulseGlow 2.4s ease-in-out infinite;
+    }
+
+    .logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .app-title {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: #F8FAFC;
+      margin-bottom: 6px;
+    }
+
+    .app-subtitle {
+      font-size: 13px;
+      color: #7DD3FC;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      opacity: 0.9;
+    }
+
+    .loader-area {
+      position: fixed;
+      bottom: 42px;
+      width: 72%;
+      max-width: 240px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #0284C7, #38BDF8);
+      border-radius: 99px;
+      animation: loadBar 2s ease-in-out forwards;
+    }
+
+    .status-text {
+      font-size: 12px;
+      color: #94A3B8;
+      letter-spacing: 0.3px;
+    }
+
+    .version-text {
+      font-size: 11px;
+      color: #475569;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% {
+        filter: drop-shadow(0 0 14px rgba(56, 189, 248, 0.3));
+      }
+      50% {
+        filter: drop-shadow(0 0 24px rgba(56, 189, 248, 0.6));
+      }
+    }
+
+    @keyframes loadBar {
+      0% { width: 0%; }
+      60% { width: 75%; }
+      100% { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="splash-container">
+    <div class="logo-wrap">
+      <img src="./icons/icon-512.png" alt="Logo KeyStore Manager">
+    </div>
+    <h1 class="app-title" id="appName">KeyStore Manager</h1>
+    <p class="app-subtitle">Pembukuan &amp; Manajemen Usaha</p>
+  </div>
+
+  <div class="loader-area">
+    <div class="progress-track">
+      <div class="progress-bar"></div>
+    </div>
+    <span class="status-text" id="statusText">Memuat aplikasi...</span>
+    <span class="version-text" id="appVersion">v1.0.0</span>
+  </div>
+
+  <!-- Baca konfigurasi pusat -->
+  <script src="./config.js"></script>
+
+  <!-- Logika Khusus Splash Screen -->
+  <script>
+    // 1. Ambil nama & versi dari config.js
+    if (typeof APP_CONFIG !== 'undefined') {
+      document.getElementById('appName').textContent = APP_CONFIG.APP_NAME;
+      document.getElementById('appVersion').textContent = 'v' + APP_CONFIG.APP_VERSION;
+    }
+
+    // 2. Daftarkan Service Worker agar Chrome menampilkan opsi "Instal Aplikasi"
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js')
+          .then(() => console.log('Service Worker aktif'))
+          .catch((err) => console.log('Service Worker gagal:', err));
+      });
+    }
+
+    // 3. Jalankan transisi setelah animasi selesai (2,2 detik)
+    setTimeout(() => {
+      document.getElementById('statusText').textContent = 'Splash Screen & PWA Siap';
+
+      // Nanti setelah login.html dibuat, baris di bawah ini kita aktifkan:
+      // window.location.replace('./login.html');
+    }, 2200);
+  </script>
+
+</body>
+</html>
