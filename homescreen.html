@@ -34,7 +34,6 @@
       min-height: calc(100dvh - 46px);
     }
 
-    /* Header Atas */
     .topbar {
       display: flex;
       justify-content: space-between;
@@ -79,7 +78,6 @@
       flex-shrink: 0;
     }
 
-    /* Tombol Notifikasi Update (Default tersembunyi) */
     .btn-update {
       display: none;
       align-items: center;
@@ -129,7 +127,6 @@
       letter-spacing: 0.4px;
     }
 
-    /* Kartu Info Sesi */
     .session-card {
       background: rgba(17, 34, 64, 0.88);
       border: 1px solid rgba(125, 211, 252, 0.16);
@@ -171,7 +168,6 @@
       word-break: break-all;
     }
 
-    /* Area Konten Utama Home */
     .home-workspace {
       flex: 1;
       margin-bottom: 20px;
@@ -205,7 +201,6 @@
       max-width: 280px;
     }
 
-    /* Grid Menu Home */
     .menu-grid {
       display: none;
       grid-template-columns: repeat(2, 1fr);
@@ -251,7 +246,6 @@
       line-height: 1.3;
     }
 
-    /* Tombol Aksi Bawah */
     .bottom-actions {
       display: flex;
       flex-direction: column;
@@ -346,13 +340,24 @@
       <button type="button" class="btn-reset" id="btnResetAll">Reset Sesi Tes (Ulang dari Disclaimer)</button>
     </div>
 
-    <div class="version-note" id="appVersion">v1.0.0</div>
+    <div class="version-note" id="appVersion">v1.0.2</div>
   </div>
 
   <script src="./config.js"></script>
   <script>
     // Naikkan angka ini setiap kali Anda merilis fitur baru di homescreen.html
-    const PAGE_VERSION = '1.0.1';
+    const PAGE_VERSION = '1.0.2';
+
+    function compareVersion(v1, v2) {
+      const a = String(v1 || '0').split('.').map(Number);
+      const b = String(v2 || '0').split('.').map(Number);
+      const len = Math.max(a.length, b.length);
+      for (let i = 0; i < len; i++) {
+        const diff = (a[i] || 0) - (b[i] || 0);
+        if (diff !== 0) return diff;
+      }
+      return 0;
+    }
 
     // Lindungi halaman: wajib punya sesi login & ID spreadsheet
     const rawSession = localStorage.getItem('ks_session');
@@ -372,27 +377,28 @@
       document.getElementById('appName').textContent = APP_CONFIG.APP_NAME;
     }
 
-    // Bandingkan dua nomor versi (contoh: "1.0.1" vs "1.0.0")
-    function compareVersion(v1, v2) {
-      const a = String(v1 || '0').split('.').map(Number);
-      const b = String(v2 || '0').split('.').map(Number);
-      const len = Math.max(a.length, b.length);
-      for (let i = 0; i < len; i++) {
-        const diff = (a[i] || 0) - (b[i] || 0);
-        if (diff !== 0) return diff;
-      }
-      return 0;
-    }
-
-    // Catat versi aplikasi yang saat ini aktif di perangkat pengguna
     let savedVersion = localStorage.getItem('ks_app_version');
     if (!savedVersion) {
       savedVersion = PAGE_VERSION;
       localStorage.setItem('ks_app_version', savedVersion);
     }
+
+    // Pengaman otomatis: jika halaman cache lama terbuka padahal versi tersimpan lebih baru, alihkan ke URL versi baru
+    const urlParams = new URLSearchParams(window.location.search);
+    const currentUrlVer = urlParams.get('v');
+    if (compareVersion(savedVersion, PAGE_VERSION) > 0 && currentUrlVer !== savedVersion) {
+      window.location.replace('./homescreen.html?v=' + encodeURIComponent(savedVersion));
+    }
+
+    // Timpa cache HTTP browser untuk alamat polos agar saat app ditutup & dibuka ulang tidak kembali ke file lama
+    if (currentUrlVer) {
+      fetch('./homescreen.html', { cache: 'reload' }).catch(() => {});
+      fetch('./login.html', { cache: 'reload' }).catch(() => {});
+    }
+
     document.getElementById('appVersion').textContent = 'v' + savedVersion;
 
-    // Tahan tombol baru (berdasarkan data-release) sampai user menekan tombol Update
+    // Tahan tombol baru berdasarkan data-release sampai user menekan tombol Update
     document.querySelectorAll('[data-release]').forEach((el) => {
       const releaseVer = el.getAttribute('data-release');
       if (compareVersion(releaseVer, savedVersion) > 0) {
@@ -400,7 +406,6 @@
       }
     });
 
-    // Atur tampilan antara teks kosong (v1.0.0) dan grid tombol menu (v1.0.1+)
     const menuButtons = Array.from(document.querySelectorAll('#menuGrid .menu-btn'));
     const hasVisibleMenu = menuButtons.some((btn) => btn.style.display !== 'none');
     document.getElementById('emptyState').style.display = hasVisibleMenu ? 'none' : 'flex';
@@ -409,7 +414,6 @@
     const btnUpdate = document.getElementById('btnUpdate');
     let latestRemoteVersion = null;
 
-    // Cek version.json terbaru dari GitHub tanpa cache
     async function checkAppUpdate() {
       try {
         const response = await fetch('./version.json?t=' + Date.now(), { cache: 'no-store' });
@@ -430,11 +434,10 @@
           btnUpdate.style.display = 'none';
         }
       } catch (err) {
-        // Tetap sembunyikan tombol jika offline atau version.json belum tersedia
+        // Tetap sembunyikan jika offline
       }
     }
 
-    // Jalankan pembaruan saat btnUpdate diklik
     btnUpdate.addEventListener('click', async () => {
       if (!latestRemoteVersion) return;
 
@@ -452,14 +455,18 @@
           const regs = await navigator.serviceWorker.getRegistrations();
           await Promise.all(regs.map((reg) => reg.update()));
         }
+        // Paksa browser mengunduh ulang file inti & menimpa cache HTTP lama
+        await Promise.all([
+          fetch('./homescreen.html', { cache: 'reload' }).catch(() => {}),
+          fetch('./login.html', { cache: 'reload' }).catch(() => {})
+        ]);
       } catch (err) {
-        // Lanjut reload meski pembersihan cache dibatasi browser
+        // Lanjut reload
       }
 
       window.location.replace('./homescreen.html?v=' + encodeURIComponent(latestRemoteVersion));
     });
 
-    // Cek otomatis saat halaman dibuka dan saat aplikasi dibuka kembali dari background
     checkAppUpdate();
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'visible') {
@@ -467,13 +474,11 @@
       }
     });
 
-    // Keluar akun aplikasi (koneksi database GS tetap tersimpan)
     document.getElementById('btnLogout').addEventListener('click', () => {
       localStorage.removeItem('ks_session');
       window.location.replace('./login.html');
     });
 
-    // Reset total sesi tes di HP
     document.getElementById('btnResetAll').addEventListener('click', () => {
       const ok = confirm('Reset total sesi tes di HP ini agar mengulang dari Disclaimer & Gmail?');
       if (!ok) return;
