@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#0B192C">
+  <title>Login - KeyStore Manager</title>
+
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" href="./icons/icon-192.png">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background-color: #0B192C;
+      background-image: radial-gradient(circle at top, #132C4E 0%, #0B192C 70%);
+      color: #F8FAFC;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 360px;
+      background: rgba(17, 34, 64, 0.85);
+      border: 1px solid rgba(125, 211, 252, 0.16);
+      border-radius: 18px;
+      padding: 28px 24px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+      animation: fadeIn 0.5s ease-out;
+    }
+
+    .brand-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 26px;
+    }
+
+    .brand-logo {
+      width: 72px;
+      height: 72px;
+      object-fit: contain;
+      margin-bottom: 12px;
+      filter: drop-shadow(0 0 12px rgba(56, 189, 248, 0.3));
+    }
+
+    .brand-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #F8FAFC;
+      margin-bottom: 4px;
+    }
+
+    .brand-subtitle {
+      font-size: 12px;
+      color: #94A3B8;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 13px;
+      color: #CBD5E1;
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 12px 14px;
+      background: #0B192C;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 10px;
+      color: #FFFFFF;
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .form-input:focus {
+      border-color: #38BDF8;
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
+    }
+
+    .password-input {
+      padding-right: 44px;
+    }
+
+    .toggle-pass {
+      position: absolute;
+      right: 10px;
+      background: none;
+      border: none;
+      color: #94A3B8;
+      cursor: pointer;
+      padding: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .toggle-pass:active {
+      color: #38BDF8;
+    }
+
+    .btn-login {
+      width: 100%;
+      margin-top: 8px;
+      padding: 13px;
+      background: linear-gradient(90deg, #0284C7, #38BDF8);
+      border: none;
+      border-radius: 10px;
+      color: #0B192C;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.1s;
+    }
+
+    .btn-login:active {
+      transform: scale(0.98);
+    }
+
+    .btn-login:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .alert-box {
+      display: none;
+      margin-top: 16px;
+      padding: 11px 13px;
+      border-radius: 10px;
+      font-size: 13px;
+      line-height: 1.4;
+      text-align: center;
+    }
+
+    .alert-error {
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: #FCA5A5;
+    }
+
+    .alert-info {
+      background: rgba(56, 189, 248, 0.15);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #7DD3FC;
+    }
+
+    .footer-version {
+      margin-top: 20px;
+      font-size: 11px;
+      color: #64748B;
+      text-align: center;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="login-card">
+    <div class="brand-header">
+      <img src="./icons/icon-192.png" alt="Logo" class="brand-logo">
+      <h1 class="brand-title" id="appName">KeyStore Manager</h1>
+      <p class="brand-subtitle">Silakan masuk untuk melanjutkan</p>
+    </div>
+
+    <form id="loginForm" autocomplete="off">
+      <div class="form-group">
+        <label class="form-label" for="username">Username</label>
+        <input type="text" id="username" class="form-input" placeholder="Masukkan username" required>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="password">Password / PIN</label>
+        <div class="input-wrap">
+          <input type="password" id="password" class="form-input password-input" placeholder="Masukkan password" required>
+          <button type="button" class="toggle-pass" id="togglePass" aria-label="Tampilkan password">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <button type="submit" class="btn-login" id="btnLogin">Masuk</button>
+
+      <div class="alert-box" id="alertBox"></div>
+    </form>
+  </div>
+
+  <div class="footer-version" id="appVersion">v1.0.0</div>
+
+  <script src="./config.js"></script>
+  <script>
+    // Ambil nama & versi aplikasi dari config.js
+    if (typeof APP_CONFIG !== 'undefined') {
+      document.getElementById('appName').textContent = APP_CONFIG.APP_NAME;
+      document.getElementById('appVersion').textContent = 'v' + APP_CONFIG.APP_VERSION;
+    }
+
+    // Fitur tampil/sembunyikan password
+    const passwordInput = document.getElementById('password');
+    const togglePassBtn = document.getElementById('togglePass');
+
+    togglePassBtn.addEventListener('click', () => {
+      const isHidden = passwordInput.type === 'password';
+      passwordInput.type = isHidden ? 'text' : 'password';
+      togglePassBtn.style.color = isHidden ? '#38BDF8' : '#94A3B8';
+    });
+
+    // Fungsi tampilkan pesan status
+    const alertBox = document.getElementById('alertBox');
+    function showAlert(message, type) {
+      alertBox.textContent = message;
+      alertBox.className = 'alert-box ' + (type === 'error' ? 'alert-error' : 'alert-info');
+      alertBox.style.display = 'block';
+    }
+
+    // Proses tombol Masuk
+    document.getElementById('loginForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const user = document.getElementById('username').value.trim();
+      const pass = passwordInput.value.trim();
+
+      if (!user || !pass) {
+        showAlert('Username dan Password wajib diisi.', 'error');
+        return;
+      }
+
+      // Cek apakah link Google Apps Script sudah diisi di config.js
+      if (typeof APP_CONFIG === 'undefined' || !APP_CONFIG.API_URL) {
+        showAlert('Halaman Login siap! Server Google Apps Script belum dihubungkan.', 'info');
+        return;
+      }
+
+      // Nanti logika kirim data ke Google Apps Script akan berjalan di sini
+    });
+  </script>
+
+</body>
+</html>
