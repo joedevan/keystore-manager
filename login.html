@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <meta name="theme-color" content="#0B192C">
-  <title>Home - KeyStore Manager</title>
+  <title>Akses - KeyStore Manager</title>
 
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/png" href="./icons/icon-192.png">
@@ -23,397 +23,618 @@
       color: #F8FAFC;
       min-height: 100vh;
       min-height: 100dvh;
-      padding: 18px 18px 28px;
-    }
-
-    .app-shell {
-      max-width: 480px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      min-height: calc(100dvh - 46px);
-    }
-
-    /* Header Atas */
-    .topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      padding-bottom: 14px;
-      margin-bottom: 18px;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
-    }
-
-    .brand-group {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
-
-    .brand-logo {
-      width: 38px;
-      height: 38px;
-      object-fit: contain;
-      flex-shrink: 0;
-      filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.25));
-    }
-
-    .brand-text h1 {
-      font-size: 15.5px;
-      font-weight: 700;
-      color: #F8FAFC;
-      white-space: nowrap;
-    }
-
-    .brand-text span {
-      font-size: 11.5px;
-      color: #94A3B8;
-    }
-
-    .header-right {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-
-    /* Tombol Notifikasi Update (Default tersembunyi) */
-    .btn-update {
-      display: none;
-      align-items: center;
-      gap: 5px;
-      padding: 5px 10px;
-      border-radius: 99px;
-      border: 1px solid rgba(251, 191, 36, 0.55);
-      background: rgba(245, 158, 11, 0.18);
-      color: #FDE68A;
-      font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: 0.3px;
-      cursor: pointer;
-      animation: pulseGlow 1.8s infinite;
-    }
-
-    .btn-update:active {
-      transform: scale(0.95);
-    }
-
-    .btn-update:disabled {
-      opacity: 0.65;
-      animation: none;
-    }
-
-    .update-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background-color: #FBBF24;
-      box-shadow: 0 0 6px #FBBF24;
-    }
-
-    @keyframes pulseGlow {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.35); }
-      50% { box-shadow: 0 0 0 5px rgba(251, 191, 36, 0); }
-    }
-
-    .role-badge {
-      padding: 5px 10px;
-      border-radius: 99px;
-      background: rgba(34, 197, 94, 0.16);
-      border: 1px solid rgba(34, 197, 94, 0.38);
-      color: #86EFAC;
-      font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: 0.4px;
-    }
-
-    /* Kartu Info Sesi */
-    .session-card {
-      background: rgba(17, 34, 64, 0.88);
-      border: 1px solid rgba(125, 211, 252, 0.16);
-      border-radius: 16px;
-      padding: 16px;
-      margin-bottom: 18px;
-    }
-
-    .session-greeting {
-      font-size: 15px;
-      font-weight: 700;
-      color: #38BDF8;
-      margin-bottom: 10px;
-    }
-
-    .session-row {
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      font-size: 12.5px;
-      padding: 6px 0;
-      border-bottom: 1px dashed rgba(148, 163, 184, 0.14);
-    }
-
-    .session-row:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
-    }
-
-    .session-label {
-      color: #94A3B8;
-      flex-shrink: 0;
-    }
-
-    .session-value {
-      color: #F8FAFC;
-      font-weight: 600;
-      text-align: right;
-      word-break: break-all;
-    }
-
-    /* Area Konten Utama Home */
-    .home-workspace {
-      flex: 1;
-      background: rgba(17, 34, 64, 0.45);
-      border: 1px dashed rgba(148, 163, 184, 0.25);
-      border-radius: 16px;
-      padding: 24px 18px;
-      margin-bottom: 20px;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
+      padding: 20px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 380px;
+      background: rgba(17, 34, 64, 0.88);
+      border: 1px solid rgba(125, 211, 252, 0.16);
+      border-radius: 18px;
+      padding: 26px 22px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.38);
+      animation: fadeIn 0.4s ease-out;
+    }
+
+    .brand-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
       text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .brand-logo {
+      width: 64px;
+      height: 64px;
+      object-fit: contain;
+      margin-bottom: 10px;
+      filter: drop-shadow(0 0 12px rgba(56, 189, 248, 0.3));
+    }
+
+    .brand-title {
+      font-size: 19px;
+      font-weight: 700;
+      color: #F8FAFC;
+      margin-bottom: 4px;
+    }
+
+    .brand-subtitle {
+      font-size: 12px;
+      color: #94A3B8;
+      line-height: 1.4;
+    }
+
+    .shop-pill {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 4px 10px;
+      border-radius: 99px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: #7DD3FC;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .view-section {
+      display: none;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    .disclaimer-box {
+      background: #0B192C;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 12px;
+      padding: 13px;
+      font-size: 12px;
+      color: #CBD5E1;
+      line-height: 1.5;
+      margin-bottom: 14px;
+      max-height: 155px;
+      overflow-y: auto;
+    }
+
+    .disclaimer-box strong {
+      color: #38BDF8;
+      display: block;
+      margin-bottom: 6px;
+      font-size: 12.5px;
+    }
+
+    .disclaimer-box ol {
+      padding-left: 16px;
+    }
+
+    .disclaimer-box li {
+      margin-bottom: 5px;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 16px;
+      font-size: 12.5px;
+      color: #E2E8F0;
+      cursor: pointer;
+      line-height: 1.4;
+    }
+
+    .checkbox-row input {
+      width: 18px;
+      height: 18px;
+      margin-top: 1px;
+      accent-color: #38BDF8;
+      flex-shrink: 0;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 13px;
+      color: #CBD5E1;
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 12px 14px;
+      background: #0B192C;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 10px;
+      color: #FFFFFF;
+      font-size: 14.5px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .form-input:focus {
+      border-color: #38BDF8;
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
+    }
+
+    .password-input {
+      padding-right: 44px;
+    }
+
+    .toggle-pass {
+      position: absolute;
+      right: 10px;
+      background: none;
+      border: none;
+      color: #94A3B8;
+      cursor: pointer;
+      padding: 6px;
+      display: flex;
+      align-items: center;
+    }
+
+    .btn-primary {
+      width: 100%;
+      margin-top: 6px;
+      padding: 13px;
+      background: linear-gradient(90deg, #0284C7, #38BDF8);
+      border: none;
+      border-radius: 10px;
+      color: #0B192C;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.1s;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .alert-box {
+      display: none;
+      margin-top: 14px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      line-height: 1.45;
+      text-align: center;
+    }
+
+    .alert-error {
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: #FCA5A5;
+    }
+
+    .alert-success {
+      background: rgba(34, 197, 94, 0.15);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      color: #86EFAC;
+    }
+
+    .alert-info {
+      background: rgba(56, 189, 248, 0.15);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #7DD3FC;
+    }
+
+    .test-footer {
+      margin-top: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
       gap: 8px;
     }
 
-    .home-workspace h2 {
-      font-size: 14.5px;
-      color: #E2E8F0;
-    }
-
-    .home-workspace p {
-      font-size: 12px;
-      color: #94A3B8;
-      line-height: 1.5;
-      max-width: 280px;
-    }
-
-    /* Tombol Aksi Bawah */
-    .bottom-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .btn-logout {
-      width: 100%;
-      padding: 12px;
-      border-radius: 10px;
-      border: 1px solid rgba(56, 189, 248, 0.38);
-      background: rgba(56, 189, 248, 0.12);
-      color: #7DD3FC;
-      font-size: 13.5px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
     .btn-reset {
-      width: 100%;
-      padding: 10px;
-      border-radius: 10px;
-      border: 1px dashed rgba(248, 113, 113, 0.38);
-      background: rgba(239, 68, 68, 0.08);
-      color: #FCA5A5;
-      font-size: 12px;
+      background: none;
+      border: 1px dashed rgba(148, 163, 184, 0.35);
+      color: #94A3B8;
+      font-size: 11.5px;
+      padding: 6px 12px;
+      border-radius: 8px;
       cursor: pointer;
     }
 
-    .version-note {
-      text-align: center;
+    .btn-reset:active {
+      border-color: #FCA5A5;
+      color: #FCA5A5;
+    }
+
+    .footer-version {
       font-size: 11px;
       color: #64748B;
-      margin-top: 12px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
     }
   </style>
 </head>
 <body>
 
-  <div class="app-shell">
-    <header class="topbar">
-      <div class="brand-group">
-        <img src="./icons/icon-192.png" alt="Logo" class="brand-logo">
-        <div class="brand-text">
-          <h1 id="appName">KeyStore Manager</h1>
-          <span>Home Screen</span>
+  <div class="card">
+    <div class="brand-header">
+      <img src="./icons/icon-192.png" alt="Logo" class="brand-logo">
+      <h1 class="brand-title" id="appName">KeyStore Manager</h1>
+      <p class="brand-subtitle" id="headerSubtitle">Aktivasi Akun Toko (Mode Simulasi)</p>
+      <span class="shop-pill" id="shopPill" style="display: none;"></span>
+    </div>
+
+    <!-- TAHAP 1: DISCLAIMER + AKTIVASI GMAIL -->
+    <form id="viewInit" class="view-section" autocomplete="off">
+      <div class="disclaimer-box">
+        <strong>Persetujuan Penggunaan KeyStore Manager</strong>
+        <ol>
+          <li>Data pembukuan dan stok toko Anda disimpan terpisah di penyimpanan <em>cloud</em> terkelola KeyStore Manager agar dapat diakses cepat tanpa login berulang.</li>
+          <li>Kerahasiaan data Anda dijaga sepenuhnya dan tidak dibagikan kepada pihak ketiga mana pun. Akses teknis hanya dilakukan apabila Anda meminta bantuan perbaikan kendala.</li>
+          <li>Anda memiliki hak penuh atas data toko Anda, termasuk meminta ekspor laporan maupun penghapusan data permanen.</li>
+          <li>Pengguna disarankan tetap melakukan ekspor rekap laporan secara berkala sebagai arsip pribadi.</li>
+        </ol>
+      </div>
+
+      <label class="checkbox-row">
+        <input type="checkbox" id="agreeCheck">
+        <span>Saya telah membaca, memahami, dan menyetujui ketentuan di atas.</span>
+      </label>
+
+      <div class="form-group">
+        <label class="form-label" for="initEmail">Alamat Gmail (Simulasi)</label>
+        <input type="email" id="initEmail" class="form-input" placeholder="contoh: devan123@gmail.com" required>
+      </div>
+
+      <button type="submit" class="btn-primary" id="btnInit" disabled>Setuju &amp; Aktifkan Toko</button>
+    </form>
+
+    <!-- TAHAP 2: BUAT AKUN SUPER ADMIN -->
+    <form id="viewCreateAdmin" class="view-section" autocomplete="off">
+      <div class="form-group">
+        <label class="form-label" for="newUsername">Buat Username Super Admin</label>
+        <input type="text" id="newUsername" class="form-input" placeholder="contoh: owner atau admin" required>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="newPassword">Buat Password / PIN Aplikasi</label>
+        <div class="input-wrap">
+          <input type="password" id="newPassword" class="form-input password-input" placeholder="Minimal 4 karakter" required>
+          <button type="button" class="toggle-pass" data-target="newPassword" aria-label="Tampilkan password">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+          </button>
         </div>
       </div>
 
-      <div class="header-right">
-        <button type="button" class="btn-update" id="btnUpdate">
-          <span class="update-dot"></span> Update
-        </button>
-        <span class="role-badge" id="roleBadge">SUPER_ADMIN</span>
+      <div class="form-group">
+        <label class="form-label" for="confirmPassword">Ulangi Password / PIN</label>
+        <input type="password" id="confirmPassword" class="form-input" placeholder="Ketik ulang password" required>
       </div>
-    </header>
 
-    <section class="session-card">
-      <div class="session-greeting">Halo, <span id="valUser">-</span></div>
-      <div class="session-row">
-        <span class="session-label">Email Toko</span>
-        <span class="session-value" id="valEmail">-</span>
+      <button type="submit" class="btn-primary" id="btnCreateAdmin">Simpan Akun Super Admin</button>
+    </form>
+
+    <!-- TAHAP 3: LOGIN APLIKASI -->
+    <form id="viewLogin" class="view-section" autocomplete="off">
+      <div class="form-group">
+        <label class="form-label" for="loginUsername">Username</label>
+        <input type="text" id="loginUsername" class="form-input" placeholder="Masukkan username" required>
       </div>
-      <div class="session-row">
-        <span class="session-label">Database GS</span>
-        <span class="session-value" id="valFile">-</span>
+
+      <div class="form-group">
+        <label class="form-label" for="loginPassword">Password / PIN</label>
+        <div class="input-wrap">
+          <input type="password" id="loginPassword" class="form-input password-input" placeholder="Masukkan password" required>
+          <button type="button" class="toggle-pass" data-target="loginPassword" aria-label="Tampilkan password">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+          </button>
+        </div>
       </div>
-    </section>
 
-    <main class="home-workspace" id="homeWorkspace">
-      <h2>Halaman Home Siap</h2>
-      <p>Area utama ini masih kosong dan siap diisi tampilan atau tombol sesuai kebutuhan Anda.</p>
-    </main>
+      <button type="submit" class="btn-primary" id="btnLogin">Masuk Aplikasi</button>
+    </form>
 
-    <div class="bottom-actions">
-      <button type="button" class="btn-logout" id="btnLogout">Kunci / Keluar Akun</button>
-      <button type="button" class="btn-reset" id="btnResetAll">Reset Sesi Tes (Ulang dari Disclaimer)</button>
-    </div>
+    <div class="alert-box" id="alertBox"></div>
+  </div>
 
-    <div class="version-note" id="appVersion">v1.0.0</div>
+  <div class="test-footer">
+    <button type="button" class="btn-reset" id="btnResetTest">Reset Sesi Tes (Ulang dari Awal)</button>
+    <div class="footer-version" id="appVersion">v1.0.0</div>
   </div>
 
   <script src="./config.js"></script>
   <script>
-    // Naikkan angka ini setiap kali Anda merilis fitur baru di homescreen.html
-    const PAGE_VERSION = '1.0.0';
+    function goToHomeScreen() {
+      const savedVer = localStorage.getItem('ks_app_version');
+      window.location.replace(savedVer ? './homescreen.html?v=' + encodeURIComponent(savedVer) : './homescreen.html');
+    }
 
-    // Lindungi halaman: wajib punya sesi login & ID spreadsheet
-    const rawSession = localStorage.getItem('ks_session');
-    const ssId = localStorage.getItem('ks_ss_id');
-
-    if (!rawSession || !ssId) {
-      window.location.replace('./login.html');
-    } else {
-      const session = JSON.parse(rawSession);
-      document.getElementById('valUser').textContent = session.username || '-';
-      document.getElementById('roleBadge').textContent = session.role || 'SUPER_ADMIN';
-      document.getElementById('valEmail').textContent = localStorage.getItem('ks_email') || '-';
-      document.getElementById('valFile').textContent = localStorage.getItem('ks_file_name') || '-';
+    // Jika sesi login aplikasi sudah aktif, langsung lompat ke homescreen versi terbaru
+    if (localStorage.getItem('ks_session')) {
+      goToHomeScreen();
     }
 
     if (typeof APP_CONFIG !== 'undefined') {
       document.getElementById('appName').textContent = APP_CONFIG.APP_NAME;
+      document.getElementById('appVersion').textContent = 'v' + APP_CONFIG.APP_VERSION;
     }
 
-    // Bandingkan dua nomor versi (contoh: "1.0.1" vs "1.0.0")
-    function compareVersion(v1, v2) {
-      const a = String(v1 || '0').split('.').map(Number);
-      const b = String(v2 || '0').split('.').map(Number);
-      const len = Math.max(a.length, b.length);
-      for (let i = 0; i < len; i++) {
-        const diff = (a[i] || 0) - (b[i] || 0);
-        if (diff !== 0) return diff;
+    const viewInit = document.getElementById('viewInit');
+    const viewCreateAdmin = document.getElementById('viewCreateAdmin');
+    const viewLogin = document.getElementById('viewLogin');
+    const headerSubtitle = document.getElementById('headerSubtitle');
+    const shopPill = document.getElementById('shopPill');
+    const alertBox = document.getElementById('alertBox');
+
+    function showAlert(msg, type) {
+      alertBox.textContent = msg;
+      alertBox.className = 'alert-box alert-' + type;
+      alertBox.style.display = 'block';
+    }
+
+    function clearAlert() {
+      alertBox.style.display = 'none';
+      alertBox.textContent = '';
+    }
+
+    function showView(stepName) {
+      viewInit.classList.remove('active');
+      viewCreateAdmin.classList.remove('active');
+      viewLogin.classList.remove('active');
+
+      const fileName = localStorage.getItem('ks_file_name');
+
+      if (stepName === 'init') {
+        viewInit.classList.add('active');
+        headerSubtitle.textContent = 'Aktivasi Akun Toko (Mode Simulasi)';
+        shopPill.style.display = 'none';
+      } else if (stepName === 'create_admin') {
+        viewCreateAdmin.classList.add('active');
+        headerSubtitle.textContent = 'Buat Akun Super Admin Toko Anda';
+        shopPill.textContent = 'DB: ' + (fileName || '-');
+        shopPill.style.display = 'inline-block';
+      } else if (stepName === 'login') {
+        viewLogin.classList.add('active');
+        headerSubtitle.textContent = 'Silakan masuk untuk melanjutkan';
+        shopPill.textContent = 'DB: ' + (fileName || '-');
+        shopPill.style.display = 'inline-block';
       }
-      return 0;
     }
 
-    // Catat versi aplikasi yang saat ini aktif di perangkat pengguna
-    let savedVersion = localStorage.getItem('ks_app_version');
-    if (!savedVersion) {
-      savedVersion = PAGE_VERSION;
-      localStorage.setItem('ks_app_version', savedVersion);
-    }
-    document.getElementById('appVersion').textContent = 'v' + savedVersion;
+    function initPageState() {
+      const ssId = localStorage.getItem('ks_ss_id');
+      const hasAdmin = localStorage.getItem('ks_has_admin');
 
-    // Tahan fitur baru (yang memakai atribut data-release) sampai user menekan tombol Update
-    document.querySelectorAll('[data-release]').forEach((el) => {
-      const releaseVer = el.getAttribute('data-release');
-      if (compareVersion(releaseVer, savedVersion) > 0) {
-        el.style.display = 'none';
+      if (!ssId) {
+        showView('init');
+      } else if (hasAdmin !== 'true') {
+        showView('create_admin');
+      } else {
+        showView('login');
       }
+    }
+
+    async function callAPI(payload) {
+      if (typeof APP_CONFIG === 'undefined' || !APP_CONFIG.API_URL || APP_CONFIG.API_URL.includes('TEMPEL_URL')) {
+        throw new Error('Link URL Apps Script (/exec) belum dipasang di config.js.');
+      }
+
+      const response = await fetch(APP_CONFIG.API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+
+      if (!response.ok) {
+        throw new Error('Server merespons error (' + response.status + ').');
+      }
+
+      return await response.json();
+    }
+
+    const agreeCheck = document.getElementById('agreeCheck');
+    const btnInit = document.getElementById('btnInit');
+    agreeCheck.addEventListener('change', () => {
+      btnInit.disabled = !agreeCheck.checked;
     });
 
-    const btnUpdate = document.getElementById('btnUpdate');
-    let latestRemoteVersion = null;
+    document.querySelectorAll('.toggle-pass').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = document.getElementById(btn.dataset.target);
+        const isHidden = target.type === 'password';
+        target.type = isHidden ? 'text' : 'password';
+        btn.style.color = isHidden ? '#38BDF8' : '#94A3B8';
+      });
+    });
 
-    // Cek version.json terbaru dari GitHub tanpa cache
-    async function checkAppUpdate() {
+    // PROSES TAHAP 1: Aktivasi Email & Buat GS Otomatis
+    viewInit.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      clearAlert();
+
+      const email = document.getElementById('initEmail').value.trim();
+      if (!agreeCheck.checked) {
+        showAlert('Centang persetujuan ketentuan terlebih dahulu.', 'error');
+        return;
+      }
+
+      btnInit.disabled = true;
+      btnInit.textContent = 'Menyiapkan Database GS...';
+      showAlert('Sedang membuat / memeriksa file Google Sheets Anda...', 'info');
+
       try {
-        const response = await fetch('./version.json?t=' + Date.now(), { cache: 'no-store' });
-        if (!response.ok) return;
+        const res = await callAPI({
+          action: 'init_account',
+          email: email,
+          disclaimer_agreed: true
+        });
 
-        const data = await response.json();
-        const remoteVersion = String(data.version || '').trim();
-        if (!remoteVersion) return;
+        if (res.status !== 'success') {
+          showAlert(res.message || 'Aktivasi gagal.', 'error');
+          btnInit.disabled = false;
+          btnInit.textContent = 'Setuju & Aktifkan Toko';
+          return;
+        }
 
-        const isPageOutdated = compareVersion(remoteVersion, PAGE_VERSION) > 0;
-        const isSavedOutdated = compareVersion(remoteVersion, savedVersion) > 0;
+        localStorage.setItem('ks_email', res.email);
+        localStorage.setItem('ks_file_name', res.file_name);
+        localStorage.setItem('ks_ss_id', res.spreadsheet_id);
+        localStorage.setItem('ks_has_admin', String(res.has_admin));
 
-        if (isPageOutdated || isSavedOutdated) {
-          latestRemoteVersion = remoteVersion;
-          btnUpdate.style.display = 'inline-flex';
-          btnUpdate.title = data.notes ? 'v' + remoteVersion + ': ' + data.notes : 'Update v' + remoteVersion;
+        if (res.has_admin) {
+          showView('login');
+          showAlert('Database "' + res.file_name + '" ditemukan. Silakan masuk.', 'success');
         } else {
-          btnUpdate.style.display = 'none';
+          showView('create_admin');
+          showAlert('File GS "' + res.file_name + '" berhasil dibuat! Sekarang buat akun Super Admin.', 'success');
         }
       } catch (err) {
-        // Tetap sembunyikan tombol jika offline atau version.json belum tersedia
+        showAlert('Gagal terhubung: ' + err.message, 'error');
+        btnInit.disabled = false;
+        btnInit.textContent = 'Setuju & Aktifkan Toko';
       }
-    }
+    });
 
-    // Jalankan pembaruan saat btnUpdate diklik
-    btnUpdate.addEventListener('click', async () => {
-      if (!latestRemoteVersion) return;
+    // PROSES TAHAP 2: Buat Akun Super Admin
+    const btnCreateAdmin = document.getElementById('btnCreateAdmin');
+    viewCreateAdmin.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      clearAlert();
 
-      btnUpdate.disabled = true;
-      btnUpdate.textContent = 'Memperbarui...';
+      const username = document.getElementById('newUsername').value.trim();
+      const password = document.getElementById('newPassword').value.trim();
+      const confirmPass = document.getElementById('confirmPassword').value.trim();
 
-      localStorage.setItem('ks_app_version', latestRemoteVersion);
+      if (password.length < 4) {
+        showAlert('Password / PIN minimal 4 karakter.', 'error');
+        return;
+      }
+      if (password !== confirmPass) {
+        showAlert('Konfirmasi password tidak cocok.', 'error');
+        return;
+      }
+
+      btnCreateAdmin.disabled = true;
+      btnCreateAdmin.textContent = 'Menyimpan ke Google Sheets...';
 
       try {
-        // Bersihkan seluruh cache PWA agar file HTML/JS terbaru langsung terunduh
-        if ('caches' in window) {
-          const keys = await caches.keys();
-          await Promise.all(keys.map((key) => caches.delete(key)));
+        const res = await callAPI({
+          action: 'create_admin',
+          spreadsheet_id: localStorage.getItem('ks_ss_id'),
+          username: username,
+          password: password
+        });
+
+        if (res.status !== 'success') {
+          showAlert(res.message || 'Gagal membuat akun.', 'error');
+          btnCreateAdmin.disabled = false;
+          btnCreateAdmin.textContent = 'Simpan Akun Super Admin';
+          return;
         }
-        // Paksa cek Service Worker terbaru jika ada
-        if ('serviceWorker' in navigator) {
-          const regs = await navigator.serviceWorker.getRegistrations();
-          await Promise.all(regs.map((reg) => reg.update()));
-        }
+
+        localStorage.setItem('ks_has_admin', 'true');
+        showView('login');
+        showAlert('Akun Super Admin tersimpan! Silakan login dengan akun yang baru dibuat.', 'success');
       } catch (err) {
-        // Lanjut reload meski pembersihan cache dibatasi browser
-      }
-
-      // Muat ulang paksa melewati cache browser
-      window.location.replace('./homescreen.html?v=' + encodeURIComponent(latestRemoteVersion));
-    });
-
-    // Cek otomatis saat halaman dibuka dan saat aplikasi dibuka kembali dari background
-    checkAppUpdate();
-    document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState === 'visible') {
-        checkAppUpdate();
+        showAlert('Gagal terhubung: ' + err.message, 'error');
+      } finally {
+        btnCreateAdmin.disabled = false;
+        btnCreateAdmin.textContent = 'Simpan Akun Super Admin';
       }
     });
 
-    // Keluar akun aplikasi (koneksi database GS tetap tersimpan)
-    document.getElementById('btnLogout').addEventListener('click', () => {
-      localStorage.removeItem('ks_session');
-      window.location.replace('./login.html');
+    // PROSES TAHAP 3: Login Aplikasi
+    const btnLogin = document.getElementById('btnLogin');
+    viewLogin.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      clearAlert();
+
+      const username = document.getElementById('loginUsername').value.trim();
+      const password = document.getElementById('loginPassword').value.trim();
+
+      btnLogin.disabled = true;
+      btnLogin.textContent = 'Memeriksa Akun...';
+
+      try {
+        const res = await callAPI({
+          action: 'login',
+          spreadsheet_id: localStorage.getItem('ks_ss_id'),
+          username: username,
+          password: password
+        });
+
+        if (res.status !== 'success') {
+          showAlert(res.message || 'Login gagal.', 'error');
+          btnLogin.disabled = false;
+          btnLogin.textContent = 'Masuk Aplikasi';
+          return;
+        }
+
+        localStorage.setItem('ks_session', JSON.stringify({
+          id: res.user.id,
+          username: res.user.username,
+          role: res.user.role,
+          loginAt: new Date().toISOString()
+        }));
+
+        showAlert('Login berhasil! Membuka Home Screen...', 'success');
+        setTimeout(() => {
+          goToHomeScreen();
+        }, 600);
+      } catch (err) {
+        showAlert('Gagal terhubung: ' + err.message, 'error');
+        btnLogin.disabled = false;
+        btnLogin.textContent = 'Masuk Aplikasi';
+      }
     });
 
-    // Reset total sesi tes di HP
-    document.getElementById('btnResetAll').addEventListener('click', () => {
-      const ok = confirm('Reset total sesi tes di HP ini agar mengulang dari Disclaimer & Gmail?');
+    // TOMBOL RESET SESI TES
+    document.getElementById('btnResetTest').addEventListener('click', () => {
+      const ok = confirm('Reset sesi tes di HP ini? Anda akan kembali ke layar Disclaimer & aktivasi Gmail dari awal (file GS di Drive tetap aman).');
       if (!ok) return;
+
       localStorage.removeItem('ks_email');
       localStorage.removeItem('ks_file_name');
       localStorage.removeItem('ks_ss_id');
       localStorage.removeItem('ks_has_admin');
       localStorage.removeItem('ks_session');
-      window.location.replace('./login.html');
+
+      document.getElementById('initEmail').value = '';
+      agreeCheck.checked = false;
+      btnInit.disabled = true;
+      btnInit.textContent = 'Setuju & Aktifkan Toko';
+
+      clearAlert();
+      showView('init');
+      showAlert('Sesi tes berhasil direset. Silakan uji ulang dari awal.', 'info');
     });
+
+    initPageState();
   </script>
 
 </body>
