@@ -15,6 +15,11 @@
       padding: 0;
       box-sizing: border-box;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      height: 100%;
     }
 
     body {
@@ -23,52 +28,56 @@
       color: #F8FAFC;
       min-height: 100vh;
       min-height: 100dvh;
-      padding: 18px 18px 28px;
+      display: flex;
+      justify-content: center;
+      overflow-x: hidden;
     }
 
     .app-shell {
+      width: 100%;
       max-width: 480px;
-      margin: 0 auto;
+      height: 100vh;
+      height: 100dvh;
+      padding: 12px 14px 10px;
       display: flex;
       flex-direction: column;
-      min-height: calc(100dvh - 46px);
+      gap: 10px;
     }
 
+    /* Header Atas */
     .topbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      padding-bottom: 14px;
-      margin-bottom: 18px;
+      padding-bottom: 10px;
       border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+      flex-shrink: 0;
     }
 
     .brand-group {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       min-width: 0;
     }
 
     .brand-logo {
-      width: 38px;
-      height: 38px;
+      width: 32px;
+      height: 32px;
       object-fit: contain;
       flex-shrink: 0;
       filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.25));
     }
 
-    .brand-text h1 {
-      font-size: 15.5px;
-      font-weight: 700;
+    .brand-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
       color: #F8FAFC;
       white-space: nowrap;
-    }
-
-    .brand-text span {
-      font-size: 11.5px;
-      color: #94A3B8;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .header-right {
@@ -78,18 +87,18 @@
       flex-shrink: 0;
     }
 
+    /* Tombol Notifikasi Update (Default tersembunyi) */
     .btn-update {
       display: none;
       align-items: center;
-      gap: 5px;
-      padding: 5px 10px;
+      gap: 4px;
+      padding: 4px 8px;
       border-radius: 99px;
       border: 1px solid rgba(251, 191, 36, 0.55);
       background: rgba(245, 158, 11, 0.18);
       color: #FDE68A;
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 700;
-      letter-spacing: 0.3px;
       cursor: pointer;
       animation: pulseGlow 1.8s infinite;
     }
@@ -104,8 +113,8 @@
     }
 
     .update-dot {
-      width: 7px;
-      height: 7px;
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
       background-color: #FBBF24;
       box-shadow: 0 0 6px #FBBF24;
@@ -117,182 +126,192 @@
     }
 
     .role-badge {
-      padding: 5px 10px;
+      padding: 4px 8px;
       border-radius: 99px;
       background: rgba(34, 197, 94, 0.16);
       border: 1px solid rgba(34, 197, 94, 0.38);
       color: #86EFAC;
-      font-size: 10.5px;
+      font-size: 9.5px;
       font-weight: 700;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.3px;
     }
 
-    .session-card {
-      background: rgba(17, 34, 64, 0.88);
-      border: 1px solid rgba(125, 211, 252, 0.16);
-      border-radius: 16px;
-      padding: 16px;
-      margin-bottom: 18px;
-    }
-
-    .session-greeting {
-      font-size: 15px;
-      font-weight: 700;
-      color: #38BDF8;
-      margin-bottom: 10px;
-    }
-
-    .session-row {
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      font-size: 12.5px;
-      padding: 6px 0;
-      border-bottom: 1px dashed rgba(148, 163, 184, 0.14);
-    }
-
-    .session-row:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
-    }
-
-    .session-label {
+    .btn-logout-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: rgba(17, 34, 64, 0.85);
       color: #94A3B8;
-      flex-shrink: 0;
-    }
-
-    .session-value {
-      color: #F8FAFC;
-      font-weight: 600;
-      text-align: right;
-      word-break: break-all;
-    }
-
-    .home-workspace {
-      flex: 1;
-      margin-bottom: 20px;
       display: flex;
-      flex-direction: column;
-    }
-
-    .empty-state {
-      flex: 1;
-      background: rgba(17, 34, 64, 0.45);
-      border: 1px dashed rgba(148, 163, 184, 0.25);
-      border-radius: 16px;
-      padding: 24px 18px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
       align-items: center;
-      text-align: center;
-      gap: 8px;
-    }
-
-    .empty-state h2 {
-      font-size: 14.5px;
-      color: #E2E8F0;
-    }
-
-    .empty-state p {
-      font-size: 12px;
-      color: #94A3B8;
-      line-height: 1.5;
-      max-width: 280px;
-    }
-
-    .menu-grid {
-      display: none;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-      width: 100%;
-    }
-
-    .menu-btn {
-      background: rgba(17, 34, 64, 0.88);
-      border: 1px solid rgba(125, 211, 252, 0.22);
-      border-radius: 14px;
-      padding: 16px 14px;
-      color: #F8FAFC;
-      text-align: left;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+      justify-content: center;
       cursor: pointer;
-      transition: transform 0.12s, border-color 0.2s;
     }
 
-    .menu-btn:active {
-      transform: scale(0.97);
+    .btn-logout-icon:active {
+      color: #7DD3FC;
       border-color: #38BDF8;
     }
 
-    .menu-icon {
-      width: 36px;
-      height: 36px;
+    /* Baris Info Akun Tipis */
+    .account-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 11px;
       border-radius: 10px;
-      background: rgba(56, 189, 248, 0.14);
-      border: 1px solid rgba(56, 189, 248, 0.28);
+      background: rgba(17, 34, 64, 0.72);
+      border: 1px solid rgba(125, 211, 252, 0.14);
+      font-size: 11px;
+      color: #CBD5E1;
+      flex-shrink: 0;
+    }
+
+    .account-user {
+      font-weight: 700;
+      color: #38BDF8;
+      white-space: nowrap;
+    }
+
+    .account-db {
+      color: #94A3B8;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-align: right;
+    }
+
+    /* Judul HOME MENU */
+    .menu-heading {
+      text-align: center;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1.4px;
+      color: #E2E8F0;
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+
+    /* Grid 3 x 4 (12 Slot Penuh 1 Layar) */
+    .menu-grid {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .menu-slot {
+      width: 100%;
+      height: 100%;
+      min-height: 72px;
+      border-radius: 13px;
+      padding: 8px 6px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      gap: 6px;
+      transition: transform 0.12s, border-color 0.2s;
+    }
+
+    /* Slot Aktif */
+    .menu-slot.active {
+      background: rgba(17, 34, 64, 0.92);
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      color: #F8FAFC;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(2, 132, 199, 0.14);
+    }
+
+    .menu-slot.active:active {
+      transform: scale(0.96);
+      border-color: #38BDF8;
+    }
+
+    .menu-slot.active .slot-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.32);
       color: #38BDF8;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
-    .menu-label {
-      font-size: 13.5px;
+    .menu-slot.active .slot-label {
+      font-size: 10.5px;
       font-weight: 700;
       color: #F8FAFC;
-      line-height: 1.3;
+      line-height: 1.25;
+      text-transform: uppercase;
     }
 
-    .bottom-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .btn-logout {
-      width: 100%;
-      padding: 12px;
-      border-radius: 10px;
-      border: 1px solid rgba(56, 189, 248, 0.38);
-      background: rgba(56, 189, 248, 0.12);
-      color: #7DD3FC;
-      font-size: 13.5px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .btn-reset {
-      width: 100%;
-      padding: 10px;
-      border-radius: 10px;
-      border: 1px dashed rgba(248, 113, 113, 0.38);
-      background: rgba(239, 68, 68, 0.08);
-      color: #FCA5A5;
-      font-size: 12px;
-      cursor: pointer;
-    }
-
-    .version-note {
-      text-align: center;
-      font-size: 11px;
+    /* Slot Cadangan (Not Available) */
+    .menu-slot.locked {
+      background: rgba(15, 29, 52, 0.55);
+      border: 1px solid rgba(148, 163, 184, 0.14);
       color: #64748B;
-      margin-top: 12px;
+      cursor: not-allowed;
+    }
+
+    .menu-slot.locked .slot-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: rgba(148, 163, 184, 0.08);
+      color: #64748B;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .menu-slot.locked .slot-label {
+      font-size: 10px;
+      font-weight: 600;
+      color: #64748B;
+      line-height: 1.2;
+    }
+
+    /* Footer Hak Cipta */
+    .app-footer {
+      text-align: center;
+      padding-top: 6px;
+      border-top: 1px solid rgba(148, 163, 184, 0.12);
+      font-size: 10.5px;
+      color: #64748B;
+      flex-shrink: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Pengaman jika layar HP sangat pendek */
+    @media (max-height: 520px) {
+      .app-shell {
+        height: auto;
+        min-height: 100dvh;
+      }
+      .menu-grid {
+        grid-template-rows: repeat(4, 82px);
+      }
     }
   </style>
 </head>
 <body>
 
   <div class="app-shell">
+    <!-- HEADER -->
     <header class="topbar">
       <div class="brand-group">
         <img src="./icons/icon-192.png" alt="Logo" class="brand-logo">
-        <div class="brand-text">
-          <h1 id="appName">KeyStore Manager</h1>
-          <span>Home Screen</span>
-        </div>
+        <h1 class="brand-title" id="appName">KEYSTORE MANAGER</h1>
       </div>
 
       <div class="header-right">
@@ -300,53 +319,172 @@
           <span class="update-dot"></span> Update
         </button>
         <span class="role-badge" id="roleBadge">SUPER_ADMIN</span>
+        <button type="button" class="btn-logout-icon" id="btnLogout" title="Kunci / Keluar Akun" aria-label="Keluar Akun">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+            <polyline points="16 17 21 12 16 7"></polyline>
+            <line x1="21" y1="12" x2="9" y2="12"></line>
+          </svg>
+        </button>
       </div>
     </header>
 
-    <section class="session-card">
-      <div class="session-greeting">Halo, <span id="valUser">-</span></div>
-      <div class="session-row">
-        <span class="session-label">Email Toko</span>
-        <span class="session-value" id="valEmail">-</span>
-      </div>
-      <div class="session-row">
-        <span class="session-label">Database GS</span>
-        <span class="session-value" id="valFile">-</span>
-      </div>
-    </section>
-
-    <main class="home-workspace" id="homeWorkspace">
-      <div class="empty-state" id="emptyState">
-        <h2>Halaman Home Siap</h2>
-        <p>Area utama ini masih kosong dan siap diisi tampilan atau tombol sesuai kebutuhan Anda.</p>
-      </div>
-
-      <div class="menu-grid" id="menuGrid">
-        <!-- Tombol Histori Costumer (hanya tombol, belum ada fungsi) -->
-        <button type="button" class="menu-btn" id="btnHistoriCostumer" data-release="1.0.1">
-          <span class="menu-icon" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="10"></circle>
-              <polyline points="12 6 12 12 16 14"></polyline>
-            </svg>
-          </span>
-          <span class="menu-label">Histori Costumer</span>
-        </button>
-      </div>
-    </main>
-
-    <div class="bottom-actions">
-      <button type="button" class="btn-logout" id="btnLogout">Kunci / Keluar Akun</button>
-      <button type="button" class="btn-reset" id="btnResetAll">Reset Sesi Tes (Ulang dari Disclaimer)</button>
+    <!-- INFO AKUN RINGKAS -->
+    <div class="account-strip">
+      <span class="account-user" id="valUser">-</span>
+      <span class="account-db" id="valFile">-</span>
     </div>
 
-    <div class="version-note" id="appVersion">v1.0.2</div>
+    <!-- JUDUL MENU -->
+    <div class="menu-heading">HOME MENU</div>
+
+    <!-- GRID 3 x 4 (12 SLOT) -->
+    <main class="menu-grid" id="menuGrid">
+      <!-- Slot 1: Aktif (Belum ada fungsi klik) -->
+      <button type="button" class="menu-slot active" id="btnHistoriService" data-release="1.0.1">
+        <span class="slot-icon" aria-hidden="true">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+        </span>
+        <span class="slot-label">Histori Service</span>
+      </button>
+
+      <!-- Slot 2 sampai Slot 12: Cadangan (Not Available) -->
+      <button type="button" class="menu-slot locked" id="slot2" disabled>
+        <span class="slot-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+            <line x1="12" y1="9" x2="12" y2="13"></line>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+        </span>
+        <span class="slot-label">Not Available</span>
+      </button>
+
+      <button type="button" class="menu-slot locked" id="slot3" disabled>
+        <span class="slot-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+            <line x1="12" y1="9" x2="12" y2="13"></line>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+        </span>
+        <span class="slot-label">Not Available</span>
+      </button>
+
+      <button type="button" class="menu-slot locked" id="slot4" disabled>
+        <span class="slot-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+            <line x1="12" y1="9" x2="12" y2="13"></line>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+        </span>
+        <span class="slot-label">Not Available</span>
+      </button>
+
+      <button type="button" class="menu-slot locked" id="slot5" disabled>
+        <span class="slot-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+            <line x1="12" y1="9" x2="12" y2="13"></line>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+        </span>
+        <span class="slot-label">Not Available</span>
+      </button>
+
+      <button type="button" class="menu-slot locked" id="slot6" disabled>
+        <span class="slot-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+            <line x1="12" y1="9" x2="12" y2="13"></line>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+        </span>
+        <span class="slot-label">Not Available</span>
+      </button>
+
+      <button type="button" class="menu-slot locked" id="slot7" disabled>
+        <span class="slot-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+            <line x1="12" y1="9" x2="12" y2="13"></line>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+        </span>
+        <span class="slot-label">Not Available</span>
+      </button>
+
+      <button type="button" class="menu-slot locked" id="slot8" disabled>
+        <span class="slot-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+            <line x1="12" y1="9" x2="12" y2="13"></line>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+        </span>
+        <span class="slot-label">Not Available</span>
+      </button>
+
+      <button type="button" class="menu-slot locked" id="slot9" disabled>
+        <span class="slot-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+            <line x1="12" y1="9" x2="12" y2="13"></line>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+        </span>
+        <span class="slot-label">Not Available</span>
+      </button>
+
+      <button type="button" class="menu-slot locked" id="slot10" disabled>
+        <span class="slot-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+            <line x1="12" y1="9" x2="12" y2="13"></line>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+        </span>
+        <span class="slot-label">Not Available</span>
+      </button>
+
+      <button type="button" class="menu-slot locked" id="slot11" disabled>
+        <span class="slot-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+            <line x1="12" y1="9" x2="12" y2="13"></line>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+        </span>
+        <span class="slot-label">Not Available</span>
+      </button>
+
+      <button type="button" class="menu-slot locked" id="slot12" disabled>
+        <span class="slot-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+            <line x1="12" y1="9" x2="12" y2="13"></line>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+        </span>
+        <span class="slot-label">Not Available</span>
+      </button>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="app-footer">
+      <span>&copy; Copyright 2026 - KD.TECH PABUARAN</span>
+      <span id="appVersion">v1.0.3</span>
+    </footer>
   </div>
 
   <script src="./config.js"></script>
   <script>
-    // Naikkan angka ini setiap kali Anda merilis fitur baru di homescreen.html
-    const PAGE_VERSION = '1.0.2';
+    // Naikkan angka ini setiap kali Anda merilis perubahan di homescreen.html
+    const PAGE_VERSION = '1.0.3';
 
     function compareVersion(v1, v2) {
       const a = String(v1 || '0').split('.').map(Number);
@@ -367,14 +505,13 @@
       window.location.replace('./login.html');
     } else {
       const session = JSON.parse(rawSession);
-      document.getElementById('valUser').textContent = session.username || '-';
+      document.getElementById('valUser').textContent = 'Halo, ' + (session.username || '-');
       document.getElementById('roleBadge').textContent = session.role || 'SUPER_ADMIN';
-      document.getElementById('valEmail').textContent = localStorage.getItem('ks_email') || '-';
       document.getElementById('valFile').textContent = localStorage.getItem('ks_file_name') || '-';
     }
 
     if (typeof APP_CONFIG !== 'undefined') {
-      document.getElementById('appName').textContent = APP_CONFIG.APP_NAME;
+      document.getElementById('appName').textContent = APP_CONFIG.APP_NAME.toUpperCase();
     }
 
     let savedVersion = localStorage.getItem('ks_app_version');
@@ -383,14 +520,12 @@
       localStorage.setItem('ks_app_version', savedVersion);
     }
 
-    // Pengaman otomatis: jika halaman cache lama terbuka padahal versi tersimpan lebih baru, alihkan ke URL versi baru
     const urlParams = new URLSearchParams(window.location.search);
     const currentUrlVer = urlParams.get('v');
     if (compareVersion(savedVersion, PAGE_VERSION) > 0 && currentUrlVer !== savedVersion) {
       window.location.replace('./homescreen.html?v=' + encodeURIComponent(savedVersion));
     }
 
-    // Timpa cache HTTP browser untuk alamat polos agar saat app ditutup & dibuka ulang tidak kembali ke file lama
     if (currentUrlVer) {
       fetch('./homescreen.html', { cache: 'reload' }).catch(() => {});
       fetch('./login.html', { cache: 'reload' }).catch(() => {});
@@ -398,18 +533,17 @@
 
     document.getElementById('appVersion').textContent = 'v' + savedVersion;
 
-    // Tahan tombol baru berdasarkan data-release sampai user menekan tombol Update
+    // Tahan slot aktif baru sampai pengguna menekan tombol Update
     document.querySelectorAll('[data-release]').forEach((el) => {
       const releaseVer = el.getAttribute('data-release');
       if (compareVersion(releaseVer, savedVersion) > 0) {
-        el.style.display = 'none';
+        el.classList.remove('active');
+        el.classList.add('locked');
+        el.disabled = true;
+        const lbl = el.querySelector('.slot-label');
+        if (lbl) lbl.textContent = 'Not Available';
       }
     });
-
-    const menuButtons = Array.from(document.querySelectorAll('#menuGrid .menu-btn'));
-    const hasVisibleMenu = menuButtons.some((btn) => btn.style.display !== 'none');
-    document.getElementById('emptyState').style.display = hasVisibleMenu ? 'none' : 'flex';
-    document.getElementById('menuGrid').style.display = hasVisibleMenu ? 'grid' : 'none';
 
     const btnUpdate = document.getElementById('btnUpdate');
     let latestRemoteVersion = null;
@@ -455,7 +589,6 @@
           const regs = await navigator.serviceWorker.getRegistrations();
           await Promise.all(regs.map((reg) => reg.update()));
         }
-        // Paksa browser mengunduh ulang file inti & menimpa cache HTTP lama
         await Promise.all([
           fetch('./homescreen.html', { cache: 'reload' }).catch(() => {}),
           fetch('./login.html', { cache: 'reload' }).catch(() => {})
@@ -474,18 +607,8 @@
       }
     });
 
+    // Keluar akun aplikasi (kembali ke halaman login)
     document.getElementById('btnLogout').addEventListener('click', () => {
-      localStorage.removeItem('ks_session');
-      window.location.replace('./login.html');
-    });
-
-    document.getElementById('btnResetAll').addEventListener('click', () => {
-      const ok = confirm('Reset total sesi tes di HP ini agar mengulang dari Disclaimer & Gmail?');
-      if (!ok) return;
-      localStorage.removeItem('ks_email');
-      localStorage.removeItem('ks_file_name');
-      localStorage.removeItem('ks_ss_id');
-      localStorage.removeItem('ks_has_admin');
       localStorage.removeItem('ks_session');
       window.location.replace('./login.html');
     });
