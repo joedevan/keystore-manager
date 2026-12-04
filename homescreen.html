@@ -194,28 +194,32 @@
       flex-shrink: 0;
     }
 
-    /* Grid 3 x 4 (12 Slot Penuh 1 Layar) */
+    /* Grid 3 x 4 (12 Slot Penuh 1 Layar dengan Jarak Lebih Lega) */
     .menu-grid {
       flex: 1;
       min-height: 0;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       grid-template-rows: repeat(4, 1fr);
-      gap: 8px;
+      grid-row-gap: 14px;
+      grid-column-gap: 12px;
+      row-gap: 14px;
+      column-gap: 12px;
+      padding: 6px 4px;
     }
 
     .menu-slot {
       width: 100%;
       height: 100%;
-      min-height: 72px;
-      border-radius: 13px;
+      min-height: 0;
+      border-radius: 14px;
       padding: 8px 6px;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
       text-align: center;
-      gap: 6px;
+      gap: 5px;
       transition: transform 0.12s, border-color 0.2s;
     }
 
