@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#0B192C">
+  <title>Home - KeyStore Manager</title>
+
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" href="./icons/icon-192.png">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background-color: #0B192C;
+      background-image: radial-gradient(circle at top, #132C4E 0%, #0B192C 70%);
+      color: #F8FAFC;
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding: 18px 18px 28px;
+    }
+
+    .app-shell {
+      max-width: 480px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      min-height: calc(100dvh - 46px);
+    }
+
+    /* Header Atas */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      object-fit: contain;
+      filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.25));
+    }
+
+    .brand-text h1 {
+      font-size: 16px;
+      font-weight: 700;
+      color: #F8FAFC;
+    }
+
+    .brand-text span {
+      font-size: 11.5px;
+      color: #94A3B8;
+    }
+
+    .role-badge {
+      padding: 5px 10px;
+      border-radius: 99px;
+      background: rgba(34, 197, 94, 0.16);
+      border: 1px solid rgba(34, 197, 94, 0.38);
+      color: #86EFAC;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+    }
+
+    /* Kartu Info Sesi */
+    .session-card {
+      background: rgba(17, 34, 64, 0.88);
+      border: 1px solid rgba(125, 211, 252, 0.16);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+
+    .session-greeting {
+      font-size: 15px;
+      font-weight: 700;
+      color: #38BDF8;
+      margin-bottom: 10px;
+    }
+
+    .session-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12.5px;
+      padding: 6px 0;
+      border-bottom: 1px dashed rgba(148, 163, 184, 0.14);
+    }
+
+    .session-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .session-label {
+      color: #94A3B8;
+      flex-shrink: 0;
+    }
+
+    .session-value {
+      color: #F8FAFC;
+      font-weight: 600;
+      text-align: right;
+      word-break: break-all;
+    }
+
+    /* Area Konten Utama Home (Kosong, siap diisi nanti) */
+    .home-workspace {
+      flex: 1;
+      background: rgba(17, 34, 64, 0.45);
+      border: 1px dashed rgba(148, 163, 184, 0.25);
+      border-radius: 16px;
+      padding: 28px 18px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      gap: 6px;
+    }
+
+    .home-workspace h2 {
+      font-size: 14.5px;
+      color: #E2E8F0;
+    }
+
+    .home-workspace p {
+      font-size: 12px;
+      color: #94A3B8;
+      line-height: 1.5;
+      max-width: 280px;
+    }
+
+    /* Tombol Aksi Bawah */
+    .bottom-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn-logout {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      background: rgba(56, 189, 248, 0.12);
+      color: #7DD3FC;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-reset {
+      width: 100%;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px dashed rgba(248, 113, 113, 0.38);
+      background: rgba(239, 68, 68, 0.08);
+      color: #FCA5A5;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .version-note {
+      text-align: center;
+      font-size: 11px;
+      color: #64748B;
+      margin-top: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-group">
+        <img src="./icons/icon-192.png" alt="Logo" class="brand-logo">
+        <div class="brand-text">
+          <h1 id="appName">KeyStore Manager</h1>
+          <span>Home Screen</span>
+        </div>
+      </div>
+      <span class="role-badge" id="roleBadge">SUPER_ADMIN</span>
+    </header>
+
+    <section class="session-card">
+      <div class="session-greeting">Halo, <span id="valUser">-</span></div>
+      <div class="session-row">
+        <span class="session-label">Email Toko</span>
+        <span class="session-value" id="valEmail">-</span>
+      </div>
+      <div class="session-row">
+        <span class="session-label">Database GS</span>
+        <span class="session-value" id="valFile">-</span>
+      </div>
+    </section>
+
+    <main class="home-workspace" id="homeWorkspace">
+      <h2>Halaman Home Siap</h2>
+      <p>Area utama ini masih kosong dan siap diisi tampilan atau tombol sesuai kebutuhan Anda.</p>
+    </main>
+
+    <div class="bottom-actions">
+      <button type="button" class="btn-logout" id="btnLogout">Kunci / Keluar Akun</button>
+      <button type="button" class="btn-reset" id="btnResetAll">Reset Sesi Tes (Ulang dari Disclaimer)</button>
+    </div>
+
+    <div class="version-note" id="appVersion">v1.0.0</div>
+  </div>
+
+  <script src="./config.js"></script>
+  <script>
+    if (typeof APP_CONFIG !== 'undefined') {
+      document.getElementById('appName').textContent = APP_CONFIG.APP_NAME;
+      document.getElementById('appVersion').textContent = 'v' + APP_CONFIG.APP_VERSION;
+    }
+
+    // Lindungi halaman: wajib punya sesi login & ID spreadsheet
+    const rawSession = localStorage.getItem('ks_session');
+    const ssId = localStorage.getItem('ks_ss_id');
+
+    if (!rawSession || !ssId) {
+      window.location.replace('./login.html');
+    } else {
+      const session = JSON.parse(rawSession);
+      document.getElementById('valUser').textContent = session.username || '-';
+      document.getElementById('roleBadge').textContent = session.role || 'SUPER_ADMIN';
+      document.getElementById('valEmail').textContent = localStorage.getItem('ks_email') || '-';
+      document.getElementById('valFile').textContent = localStorage.getItem('ks_file_name') || '-';
+    }
+
+    // Keluar akun aplikasi (koneksi database GS tetap tersimpan)
+    document.getElementById('btnLogout').addEventListener('click', () => {
+      localStorage.removeItem('ks_session');
+      window.location.replace('./login.html');
+    });
+
+    // Reset total sesi tes di HP
+    document.getElementById('btnResetAll').addEventListener('click', () => {
+      const ok = confirm('Reset total sesi tes di HP ini agar mengulang dari Disclaimer & Gmail?');
+      if (!ok) return;
+      localStorage.removeItem('ks_email');
+      localStorage.removeItem('ks_file_name');
+      localStorage.removeItem('ks_ss_id');
+      localStorage.removeItem('ks_has_admin');
+      localStorage.removeItem('ks_session');
+      window.location.replace('./login.html');
+    });
+  </script>
+
+</body>
+</html>
