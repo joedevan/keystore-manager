@@ -179,12 +179,10 @@
       });
     }
 
-    // 3. Jalankan transisi setelah animasi selesai (2,2 detik)
+    // 3. Jalankan transisi setelah animasi selesai (5 detik)
     setTimeout(() => {
-      document.getElementById('statusText').textContent = 'Splash Screen & PWA Siap';
-
-      // Nanti setelah login.html dibuat, baris di bawah ini kita aktifkan:
-      // window.location.replace('./login.html');
+      document.getElementById('statusText').textContent = 'Membuka halaman login...';
+      window.location.replace('./login.html');
     }, 5000);
   </script>
 
