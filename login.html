@@ -211,6 +211,31 @@
       cursor: not-allowed;
     }
 
+    /* Pemisah & Tombol Pindah Login / Daftar */
+    .auth-switch {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(148, 163, 184, 0.16);
+      text-align: center;
+      font-size: 12.5px;
+      color: #94A3B8;
+    }
+
+    .btn-switch-link {
+      background: none;
+      border: none;
+      color: #38BDF8;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 2px 4px;
+      text-decoration: underline;
+    }
+
+    .btn-switch-link:active {
+      color: #7DD3FC;
+    }
+
     .alert-box {
       display: none;
       margin-top: 14px;
@@ -279,11 +304,11 @@
     <div class="brand-header">
       <img src="./icons/icon-192.png" alt="Logo" class="brand-logo">
       <h1 class="brand-title" id="appName">KeyStore Manager</h1>
-      <p class="brand-subtitle" id="headerSubtitle">Aktivasi Akun Toko (Mode Simulasi)</p>
+      <p class="brand-subtitle" id="headerSubtitle">Pendaftaran Akun Toko Baru</p>
       <span class="shop-pill" id="shopPill" style="display: none;"></span>
     </div>
 
-    <!-- TAHAP 1: DISCLAIMER + AKTIVASI GMAIL -->
+    <!-- TAHAP 1: DAFTAR DENGAN EMAIL (USER BARU) -->
     <form id="viewInit" class="view-section" autocomplete="off">
       <div class="disclaimer-box">
         <strong>Persetujuan Penggunaan KeyStore Manager</strong>
@@ -301,11 +326,16 @@
       </label>
 
       <div class="form-group">
-        <label class="form-label" for="initEmail">Alamat Gmail (Simulasi)</label>
-        <input type="email" id="initEmail" class="form-input" placeholder="contoh: devan123@gmail.com" required>
+        <label class="form-label" for="initEmail">Alamat Email untuk Mendaftar</label>
+        <input type="email" id="initEmail" class="form-input" placeholder="contoh: tokoanda@gmail.com" required>
       </div>
 
-      <button type="submit" class="btn-primary" id="btnInit" disabled>Setuju &amp; Aktifkan Toko</button>
+      <button type="submit" class="btn-primary" id="btnInit" disabled>Setuju &amp; Daftar Toko</button>
+
+      <div class="auth-switch">
+        Sudah memiliki akun?
+        <button type="button" class="btn-switch-link" id="btnGoLogin">Login</button>
+      </div>
     </form>
 
     <!-- TAHAP 2: BUAT AKUN SUPER ADMIN -->
@@ -334,9 +364,14 @@
       </div>
 
       <button type="submit" class="btn-primary" id="btnCreateAdmin">Simpan Akun Super Admin</button>
+
+      <div class="auth-switch">
+        Sudah memiliki akun?
+        <button type="button" class="btn-switch-link" id="btnGoLoginFromAdmin">Login</button>
+      </div>
     </form>
 
-    <!-- TAHAP 3: LOGIN APLIKASI -->
+    <!-- TAHAP 3: LOGIN LANGSUNG (USER & PASSWORD) -->
     <form id="viewLogin" class="view-section" autocomplete="off">
       <div class="form-group">
         <label class="form-label" for="loginUsername">Username</label>
@@ -357,6 +392,11 @@
       </div>
 
       <button type="submit" class="btn-primary" id="btnLogin">Masuk Aplikasi</button>
+
+      <div class="auth-switch">
+        Belum memiliki akun?
+        <button type="button" class="btn-switch-link" id="btnGoRegister">Daftar dengan Email</button>
+      </div>
     </form>
 
     <div class="alert-box" id="alertBox"></div>
@@ -411,18 +451,26 @@
 
       if (stepName === 'init') {
         viewInit.classList.add('active');
-        headerSubtitle.textContent = 'Aktivasi Akun Toko (Mode Simulasi)';
+        headerSubtitle.textContent = 'Belum punya akun? Daftar dengan email';
         shopPill.style.display = 'none';
       } else if (stepName === 'create_admin') {
         viewCreateAdmin.classList.add('active');
         headerSubtitle.textContent = 'Buat Akun Super Admin Toko Anda';
-        shopPill.textContent = 'DB: ' + (fileName || '-');
-        shopPill.style.display = 'inline-block';
+        if (fileName) {
+          shopPill.textContent = 'DB: ' + fileName;
+          shopPill.style.display = 'inline-block';
+        } else {
+          shopPill.style.display = 'none';
+        }
       } else if (stepName === 'login') {
         viewLogin.classList.add('active');
-        headerSubtitle.textContent = 'Silakan masuk untuk melanjutkan';
-        shopPill.textContent = 'DB: ' + (fileName || '-');
-        shopPill.style.display = 'inline-block';
+        headerSubtitle.textContent = 'Masukkan username dan password Anda';
+        if (fileName) {
+          shopPill.textContent = 'DB: ' + fileName;
+          shopPill.style.display = 'inline-block';
+        } else {
+          shopPill.style.display = 'none';
+        }
       }
     }
 
@@ -438,6 +486,26 @@
         showView('login');
       }
     }
+
+    // Tombol pindah langsung ke Login (Username & Password)
+    document.getElementById('btnGoLogin').addEventListener('click', () => {
+      clearAlert();
+      showView('login');
+      document.getElementById('loginUsername').focus();
+    });
+
+    document.getElementById('btnGoLoginFromAdmin').addEventListener('click', () => {
+      clearAlert();
+      showView('login');
+      document.getElementById('loginUsername').focus();
+    });
+
+    // Tombol pindah ke Pendaftaran Email (User Baru)
+    document.getElementById('btnGoRegister').addEventListener('click', () => {
+      clearAlert();
+      showView('init');
+      document.getElementById('initEmail').focus();
+    });
 
     async function callAPI(payload) {
       if (typeof APP_CONFIG === 'undefined' || !APP_CONFIG.API_URL || APP_CONFIG.API_URL.includes('TEMPEL_URL')) {
@@ -472,7 +540,7 @@
       });
     });
 
-    // PROSES TAHAP 1: Aktivasi Email & Buat GS Otomatis
+    // PROSES TAHAP 1: Daftar Email & Buat GS Otomatis
     viewInit.addEventListener('submit', async (e) => {
       e.preventDefault();
       clearAlert();
@@ -495,9 +563,9 @@
         });
 
         if (res.status !== 'success') {
-          showAlert(res.message || 'Aktivasi gagal.', 'error');
+          showAlert(res.message || 'Pendaftaran gagal.', 'error');
           btnInit.disabled = false;
-          btnInit.textContent = 'Setuju & Aktifkan Toko';
+          btnInit.textContent = 'Setuju & Daftar Toko';
           return;
         }
 
@@ -508,15 +576,16 @@
 
         if (res.has_admin) {
           showView('login');
-          showAlert('Database "' + res.file_name + '" ditemukan. Silakan masuk.', 'success');
+          showAlert('Email sudah terdaftar ("' + res.file_name + '"). Silakan masukkan username & password.', 'success');
         } else {
           showView('create_admin');
           showAlert('File GS "' + res.file_name + '" berhasil dibuat! Sekarang buat akun Super Admin.', 'success');
         }
       } catch (err) {
         showAlert('Gagal terhubung: ' + err.message, 'error');
-        btnInit.disabled = false;
-        btnInit.textContent = 'Setuju & Aktifkan Toko';
+      } finally {
+        btnInit.disabled = !agreeCheck.checked;
+        btnInit.textContent = 'Setuju & Daftar Toko';
       }
     });
 
@@ -568,7 +637,7 @@
       }
     });
 
-    // PROSES TAHAP 3: Login Aplikasi
+    // PROSES TAHAP 3: Login Aplikasi (Bisa langsung tanpa email)
     const btnLogin = document.getElementById('btnLogin');
     viewLogin.addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -583,7 +652,7 @@
       try {
         const res = await callAPI({
           action: 'login',
-          spreadsheet_id: localStorage.getItem('ks_ss_id'),
+          spreadsheet_id: localStorage.getItem('ks_ss_id') || '',
           username: username,
           password: password
         });
@@ -594,6 +663,12 @@
           btnLogin.textContent = 'Masuk Aplikasi';
           return;
         }
+
+        // Simpan info database jika login dilakukan langsung dari perangkat/sesi baru
+        if (res.email) localStorage.setItem('ks_email', res.email);
+        if (res.file_name) localStorage.setItem('ks_file_name', res.file_name);
+        if (res.spreadsheet_id) localStorage.setItem('ks_ss_id', res.spreadsheet_id);
+        localStorage.setItem('ks_has_admin', 'true');
 
         localStorage.setItem('ks_session', JSON.stringify({
           id: res.user.id,
@@ -615,7 +690,7 @@
 
     // TOMBOL RESET SESI TES
     document.getElementById('btnResetTest').addEventListener('click', () => {
-      const ok = confirm('Reset sesi tes di HP ini? Anda akan kembali ke layar Disclaimer & aktivasi Gmail dari awal (file GS di Drive tetap aman).');
+      const ok = confirm('Reset sesi tes di HP ini? Anda akan kembali ke layar pendaftaran awal (file GS di Drive tetap aman).');
       if (!ok) return;
 
       localStorage.removeItem('ks_email');
@@ -627,11 +702,11 @@
       document.getElementById('initEmail').value = '';
       agreeCheck.checked = false;
       btnInit.disabled = true;
-      btnInit.textContent = 'Setuju & Aktifkan Toko';
+      btnInit.textContent = 'Setuju & Daftar Toko';
 
       clearAlert();
       showView('init');
-      showAlert('Sesi tes berhasil direset. Silakan uji ulang dari awal.', 'info');
+      showAlert('Sesi tes berhasil direset. Anda bisa mendaftar baru atau langsung klik Login.', 'info');
     });
 
     initPageState();
