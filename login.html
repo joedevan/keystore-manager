@@ -371,7 +371,7 @@
   <script>
     // Jika sesi login aplikasi sudah aktif, langsung lompat ke dashboard
     if (localStorage.getItem('ks_session')) {
-      window.location.replace('./dashboard.html');
+      window.location.replace('./homescreen.html');
     }
 
     if (typeof APP_CONFIG !== 'undefined') {
@@ -603,7 +603,7 @@
 
         showAlert('Login berhasil! Membuka Dashboard...', 'success');
         setTimeout(() => {
-          window.location.replace('./dashboard.html');
+          window.location.replace('./homescreen.html');
         }, 600);
       } catch (err) {
         showAlert('Gagal terhubung: ' + err.message, 'error');
