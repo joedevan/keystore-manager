@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#0B192C">
+  <title>AI Nota Scanning - KeyStore Manager</title>
+
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" href="./icons/icon-192.png">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      height: 100%;
+    }
+
+    body {
+      background-color: #0B192C;
+      background-image: radial-gradient(circle at top, #132C4E 0%, #0B192C 70%);
+      color: #F8FAFC;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      justify-content: center;
+      overflow-x: hidden;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 480px;
+      height: 100vh;
+      height: 100dvh;
+      padding: 12px 14px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* Header Atas */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+      flex-shrink: 0;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .btn-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: rgba(17, 34, 64, 0.85);
+      color: #E2E8F0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .btn-icon:active {
+      border-color: #38BDF8;
+      color: #38BDF8;
+      transform: scale(0.95);
+    }
+
+    .page-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      color: #F8FAFC;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .btn-reset-mini {
+      padding: 6px 10px;
+      border-radius: 9px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: rgba(17, 34, 64, 0.85);
+      color: #CBD5E1;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .btn-reset-mini:active {
+      border-color: #38BDF8;
+      color: #38BDF8;
+    }
+
+    /* Konten Scrollable */
+    .scroll-body {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-bottom: 16px;
+    }
+
+    /* Kartu Bagian */
+    .panel-card {
+      background: rgba(17, 34, 64, 0.84);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .panel-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.7px;
+      color: #38BDF8;
+      text-transform: uppercase;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .size-info {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #94A3B8;
+      text-transform: none;
+      letter-spacing: 0;
+    }
+
+    /* Tombol Pilih Kamera & Galeri */
+    .photo-btn-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .btn-photo-pick {
+      padding: 10px 8px;
+      border-radius: 11px;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: rgba(11, 25, 44, 0.9);
+      color: #E2E8F0;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      cursor: pointer;
+    }
+
+    .btn-photo-pick:active {
+      transform: scale(0.97);
+      border-color: #38BDF8;
+      color: #38BDF8;
+    }
+
+    /* Area Preview Foto + Animasi Laser Scan */
+    .preview-box {
+      position: relative;
+      width: 100%;
+      min-height: 150px;
+      max-height: 270px;
+      border-radius: 11px;
+      background: #081221;
+      border: 1px dashed rgba(148, 163, 184, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .preview-placeholder {
+      color: #64748B;
+      font-size: 12px;
+      text-align: center;
+      padding: 20px;
+      line-height: 1.5;
+    }
+
+    .preview-img {
+      display: none;
+      width: 100%;
+      max-height: 270px;
+      object-fit: contain;
+    }
+
+    .scan-laser {
+      display: none;
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: #38BDF8;
+      box-shadow: 0 0 14px 4px rgba(56, 189, 248, 0.75);
+      animation: laserMove 1.6s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+
+    .preview-box.scanning .scan-laser {
+      display: block;
+    }
+
+    @keyframes laserMove {
+      from { top: 8%; }
+      to { top: 90%; }
+    }
+
+    /* Tombol Aksi Utama */
+    .btn-primary {
+      width: 100%;
+      padding: 12px 14px;
+      border: none;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #0284C7, #38BDF8);
+      color: #061325;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(56, 189, 248, 0.25);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary:disabled,
+    .btn-save:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-save {
+      width: 100%;
+      padding: 13px 14px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #16A34A, #22C55E);
+      color: #052E16;
+      font-size: 13.5px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(34, 197, 94, 0.25);
+    }
+
+    .btn-save:active {
+      transform: scale(0.98);
+    }
+
+    /* Status Banner */
+    .status-banner {
+      display: none;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      line-height: 1.45;
+      flex-shrink: 0;
+    }
+
+    .status-banner.info {
+      display: block;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      color: #7DD3FC;
+    }
+
+    .status-banner.success {
+      display: block;
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.32);
+      color: #86EFAC;
+    }
+
+    .status-banner.error {
+      display: block;
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: #FCA5A5;
+    }
+
+    /* Form Wadah Revisi */
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .form-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #CBD5E1;
+    }
+
+    .btn-today {
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: rgba(56, 189, 248, 0.12);
+      color: #7DD3FC;
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .form-input,
+    .form-textarea {
+      width: 100%;
+      padding: 10px 11px;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: #0B192C;
+      color: #F8FAFC;
+      font-size: 13px;
+      line-height: 1.45;
+      outline: none;
+    }
+
+    .form-input:focus,
+    .form-textarea:focus {
+      border-color: #38BDF8;
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.16);
+    }
+
+    .form-textarea {
+      resize: vertical;
+      min-height: 110px;
+    }
+
+    .form-textarea.short {
+      min-height: 74px;
+    }
+
+    .hidden-file {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-shell">
+    <!-- HEADER -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button type="button" class="btn-icon" id="btnBack" title="Kembali" aria-label="Kembali">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+        <h1 class="page-title">AI NOTA SCANNING</h1>
+      </div>
+
+      <button type="button" class="btn-reset-mini" id="btnBersihkan">Reset Form</button>
+    </header>
+
+    <!-- STATUS BANNER -->
+    <div class="status-banner" id="statusBanner"></div>
+
+    <!-- KONTEN UTAMA -->
+    <main class="scroll-body">
+
+      <!-- BAGIAN 1: AMBIL / PILIH FOTO & SCAN AI -->
+      <section class="panel-card">
+        <div class="panel-title">
+          <span>1. Foto Nota Bengkel</span>
+          <span class="size-info" id="photoSizeInfo">Belum ada foto</span>
+        </div>
+
+        <input type="file" id="inputCamera" class="hidden-file" accept="image/*" capture="environment">
+        <input type="file" id="inputGallery" class="hidden-file" accept="image/*">
+
+        <div class="photo-btn-grid">
+          <button type="button" class="btn-photo-pick" id="btnKamera">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+              <circle cx="12" cy="13" r="4"></circle>
+            </svg>
+            <span>Kamera</span>
+          </button>
+
+          <button type="button" class="btn-photo-pick" id="btnGaleri">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+              <circle cx="8.5" cy="8.5" r="1.5"></circle>
+              <polyline points="21 15 16 10 5 21"></polyline>
+            </svg>
+            <span>Galeri</span>
+          </button>
+        </div>
+
+        <div class="preview-box" id="previewBox">
+          <div class="preview-placeholder" id="previewPlaceholder">
+            Ambil foto nota atau pilih dari galeri.<br>Foto otomatis dikompres agar proses Scan AI cepat.
+          </div>
+          <img id="previewImg" class="preview-img" alt="Preview Foto Nota">
+          <div class="scan-laser"></div>
+        </div>
+
+        <button type="button" class="btn-primary" id="btnScanAI" disabled>
+          Scan AI (Ekstrak Teks Nota)
+        </button>
+      </section>
+
+      <!-- BAGIAN 2: WADAH REVISI & SIMPAN -->
+      <section class="panel-card">
+        <div class="panel-title">
+          <span>2. Wadah Revisi Data Nota</span>
+          <span class="size-info">Cek sebelum simpan</span>
+        </div>
+
+        <div class="form-group">
+          <div class="label-row">
+            <label class="form-label" for="inputTanggal">Tanggal</label>
+            <button type="button" class="btn-today" id="btnTanggalHariIni">Isi Hari Ini</button>
+          </div>
+          <input type="text" id="inputTanggal" class="form-input" placeholder="Contoh: Sabtu, 05/12/2026">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="inputNama">Nama Customer</label>
+          <input type="text" id="inputNama" class="form-input" placeholder="Nama pemilik motor">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="inputAlamat">Alamat & No. HP</label>
+          <input type="text" id="inputAlamat" class="form-input" placeholder="Alamat / nomor telepon">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="inputMotor">Type Motor</label>
+          <input type="text" id="inputMotor" class="form-input" placeholder="Contoh: Vario 125">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="inputPartJasa">Rincian Part, Oli, Jasa & Total</label>
+          <textarea id="inputPartJasa" class="form-textarea" placeholder="1. Oli mesin - 55.000&#10;2. Jasa service - 35.000&#10;TOTAL: 90.000"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="inputGaransi">Garansi</label>
+          <input type="text" id="inputGaransi" class="form-input" placeholder="Keterangan garansi atau -">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="inputSaran">Saran / Rekomendasi Mekanik</label>
+          <textarea id="inputSaran" class="form-textarea short" placeholder="Daftar saran pergantian part..."></textarea>
+        </div>
+
+        <button type="button" class="btn-save" id="btnSimpan">
+          Simpan Nota ke Histori Service
+        </button>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="./config.js"></script>
+  <script>
+    const rawSession = localStorage.getItem('ks_session');
+    const ssId = localStorage.getItem('ks_ss_id');
+    const userFileName = localStorage.getItem('ks_file_name') || 'user';
+
+    if (!rawSession || !ssId) {
+      window.location.replace('./login.html');
+    }
+
+    const statusBanner = document.getElementById('statusBanner');
+    const inputCamera = document.getElementById('inputCamera');
+    const inputGallery = document.getElementById('inputGallery');
+    const previewBox = document.getElementById('previewBox');
+    const previewImg = document.getElementById('previewImg');
+    const previewPlaceholder = document.getElementById('previewPlaceholder');
+    const photoSizeInfo = document.getElementById('photoSizeInfo');
+
+    const btnKamera = document.getElementById('btnKamera');
+    const btnGaleri = document.getElementById('btnGaleri');
+    const btnScanAI = document.getElementById('btnScanAI');
+    const btnSimpan = document.getElementById('btnSimpan');
+    const btnBersihkan = document.getElementById('btnBersihkan');
+
+    const inputTanggal = document.getElementById('inputTanggal');
+    const inputNama = document.getElementById('inputNama');
+    const inputAlamat = document.getElementById('inputAlamat');
+    const inputMotor = document.getElementById('inputMotor');
+    const inputPartJasa = document.getElementById('inputPartJasa');
+    const inputGaransi = document.getElementById('inputGaransi');
+    const inputSaran = document.getElementById('inputSaran');
+
+    let compressedBase64 = '';
+    let isBusy = false;
+
+    function setBanner(msg, type) {
+      if (!msg) {
+        statusBanner.className = 'status-banner';
+        statusBanner.textContent = '';
+        return;
+      }
+      statusBanner.className = 'status-banner ' + type;
+      statusBanner.textContent = msg;
+    }
+
+    function getTanggalIndonesiaHariIni() {
+      const hari = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+      const now = new Date();
+      const dd = String(now.getDate()).padStart(2, '0');
+      const mm = String(now.getMonth() + 1).padStart(2, '0');
+      const yyyy = now.getFullYear();
+      return hari[now.getDay()] + ', ' + dd + '/' + mm + '/' + yyyy;
+    }
+
+    // Kompresi gambar langsung di browser via Canvas (tajam untuk OCR, ukuran ringan)
+    function compressImageFile(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('Gagal membaca file gambar.'));
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onerror = () => reject(new Error('File bukan gambar yang valid.'));
+          img.onload = () => {
+            const maxDim = 1280;
+            let width = img.width;
+            let height = img.height;
+
+            if (width > maxDim || height > maxDim) {
+              if (width > height) {
+                height = Math.round((height * maxDim) / width);
+                width = maxDim;
+              } else {
+                width = Math.round((width * maxDim) / height);
+                height = maxDim;
+              }
+            }
+
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillRect(0, 0, width, height);
+            ctx.drawImage(img, 0, 0, width, height);
+
+            const dataUrl = canvas.toDataURL('image/jpeg', 0.78);
+            const approxKB = Math.round((dataUrl.length * 3) / 4 / 1024);
+            resolve({ dataUrl, approxKB });
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleFileSelected(file) {
+      if (!file) return;
+      setBanner('Mengompres foto nota...', 'info');
+      try {
+        const result = await compressImageFile(file);
+        compressedBase64 = result.dataUrl;
+        previewImg.src = compressedBase64;
+        previewImg.style.display = 'block';
+        previewPlaceholder.style.display = 'none';
+        photoSizeInfo.textContent = 'Siap (' + result.approxKB + ' KB)';
+        btnScanAI.disabled = false;
+        setBanner('Foto siap. Ketuk tombol "Scan AI" untuk mengekstrak teks nota.', 'success');
+      } catch (err) {
+        setBanner(err.message, 'error');
+      }
+    }
+
+    btnKamera.addEventListener('click', () => {
+      if (isBusy) return;
+      inputCamera.value = '';
+      inputCamera.click();
+    });
+
+    btnGaleri.addEventListener('click', () => {
+      if (isBusy) return;
+      inputGallery.value = '';
+      inputGallery.click();
+    });
+
+    inputCamera.addEventListener('change', (e) => handleFileSelected(e.target.files[0]));
+    inputGallery.addEventListener('change', (e) => handleFileSelected(e.target.files[0]));
+
+    document.getElementById('btnTanggalHariIni').addEventListener('click', () => {
+      inputTanggal.value = getTanggalIndonesiaHariIni();
+    });
+
+    // 1. PROSES SCAN AI (HANYA EKSTRAK TEKS KE WADAH REVISI)
+    btnScanAI.addEventListener('click', async () => {
+      if (isBusy || !compressedBase64) return;
+      if (typeof APP_CONFIG === 'undefined' || !APP_CONFIG.API_URL) {
+        setBanner('Konfigurasi API_URL di config.js tidak ditemukan.', 'error');
+        return;
+      }
+
+      isBusy = true;
+      btnScanAI.disabled = true;
+      btnSimpan.disabled = true;
+      btnScanAI.textContent = 'Sedang Memindai Nota...';
+      previewBox.classList.add('scanning');
+      setBanner('AI sedang membaca tulisan pada nota. Mohon tunggu sebentar...', 'info');
+
+      try {
+        const response = await fetch(APP_CONFIG.API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'scan_nota_ai',
+            fileBase64: compressedBase64
+          })
+        });
+
+        if (!response.ok) {
+          throw new Error('Server error (' + response.status + ')');
+        }
+
+        const res = await response.json();
+        if (res.status !== 'success' || !res.data) {
+          throw new Error(res.message || 'Gagal membaca teks nota.');
+        }
+
+        const d = res.data;
+        inputTanggal.value  = d.tanggal || getTanggalIndonesiaHariIni();
+        inputNama.value     = d.nama || '';
+        inputAlamat.value   = d.alamat || '';
+        inputMotor.value    = d.typeMotor || '';
+        inputPartJasa.value = d.partJasa || '';
+        inputGaransi.value  = d.garansi || '-';
+        inputSaran.value    = d.saran || '-';
+
+        setBanner('Scan AI selesai! Periksa & perbaiki jika ada salah baca, lalu tekan Simpan Nota.', 'success');
+      } catch (err) {
+        // Foto tetap utuh di preview agar bisa langsung coba ulang tanpa foto ulang
+        setBanner('Gagal Scan AI: ' + err.message, 'error');
+      } finally {
+        isBusy = false;
+        previewBox.classList.remove('scanning');
+        btnScanAI.textContent = 'Scan AI (Ekstrak Teks Nota)';
+        btnScanAI.disabled = !compressedBase64;
+        btnSimpan.disabled = false;
+      }
+    });
+
+    // 2. PROSES SIMPAN FINAL (UPLOAD FOTO DRIVE + TULIS KE SHEET historiservice BARIS KE-2)
+    btnSimpan.addEventListener('click', async () => {
+      if (isBusy) return;
+
+      const nama = inputNama.value.trim();
+      const partJasa = inputPartJasa.value.trim();
+      if (!nama && !partJasa) {
+        setBanner('Minimal isi Nama Customer atau Rincian Part & Jasa sebelum menyimpan.', 'error');
+        return;
+      }
+
+      isBusy = true;
+      btnScanAI.disabled = true;
+      btnSimpan.disabled = true;
+      btnSimpan.textContent = 'Menyimpan Nota & Foto...';
+      setBanner('Mengunggah foto ke Drive & menyimpan data ke sheet historiservice...', 'info');
+
+      try {
+        const response = await fetch(APP_CONFIG.API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'simpan_nota_revisi',
+            spreadsheet_id: ssId,
+            file_name: userFileName,
+            tanpaCooldown: true,
+            tanggal: inputTanggal.value.trim() || getTanggalIndonesiaHariIni(),
+            nama: nama || '-',
+            alamat: inputAlamat.value.trim() || '-',
+            typeMotor: inputMotor.value.trim() || '-',
+            partJasa: partJasa,
+            garansi: inputGaransi.value.trim() || '-',
+            saran: inputSaran.value.trim() || '-',
+            fileBase64: compressedBase64 || ''
+          })
+        });
+
+        if (!response.ok) {
+          throw new Error('Server error (' + response.status + ')');
+        }
+
+        const res = await response.json();
+        if (res.status !== 'success') {
+          throw new Error(res.message || 'Gagal menyimpan nota.');
+        }
+
+        setBanner('Berhasil disimpan! Mengalihkan ke Histori Service...', 'success');
+        setTimeout(() => {
+          window.location.href = './screenbtnhistoriservice.html';
+        }, 900);
+      } catch (err) {
+        setBanner('Gagal menyimpan: ' + err.message, 'error');
+        isBusy = false;
+        btnScanAI.disabled = !compressedBase64;
+        btnSimpan.disabled = false;
+        btnSimpan.textContent = 'Simpan Nota ke Histori Service';
+      }
+    });
+
+    // Reset Form
+    btnBersihkan.addEventListener('click', () => {
+      if (isBusy) return;
+      compressedBase64 = '';
+      previewImg.src = '';
+      previewImg.style.display = 'none';
+      previewPlaceholder.style.display = 'block';
+      photoSizeInfo.textContent = 'Belum ada foto';
+      btnScanAI.disabled = true;
+
+      inputTanggal.value = '';
+      inputNama.value = '';
+      inputAlamat.value = '';
+      inputMotor.value = '';
+      inputPartJasa.value = '';
+      inputGaransi.value = '';
+      inputSaran.value = '';
+      setBanner('', '');
+    });
+
+    // Kembali ke Screen Histori Service
+    document.getElementById('btnBack').addEventListener('click', () => {
+      if (isBusy) return;
+      window.location.href = './screenbtnhistoriservice.html';
+    });
+  </script>
+
+</body>
+</html>
