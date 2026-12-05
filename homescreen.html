@@ -557,10 +557,18 @@
       }
     });
 
+    // Saklar fitur tombol Update: false = mati sementara saat pengembangan, true = aktif saat rilis
+    const ENABLE_UPDATE_CHECK = false;
+
     const btnUpdate = document.getElementById('btnUpdate');
     let latestRemoteVersion = null;
 
     async function checkAppUpdate() {
+      if (!ENABLE_UPDATE_CHECK) {
+        btnUpdate.style.display = 'none';
+        return;
+      }
+
       try {
         const response = await fetch('./version.json?t=' + Date.now(), { cache: 'no-store' });
         if (!response.ok) return;
@@ -569,10 +577,8 @@
         const remoteVersion = String(data.version || '').trim();
         if (!remoteVersion) return;
 
-        const isPageOutdated = compareVersion(remoteVersion, PAGE_VERSION) > 0;
-        const isSavedOutdated = compareVersion(remoteVersion, savedVersion) > 0;
-
-        if (isPageOutdated || isSavedOutdated) {
+        // Cukup bandingkan dengan versi tersimpan agar tidak nyangkut berulang
+        if (compareVersion(remoteVersion, savedVersion) > 0) {
           latestRemoteVersion = remoteVersion;
           btnUpdate.style.display = 'inline-flex';
           btnUpdate.title = data.notes ? 'v' + remoteVersion + ': ' + data.notes : 'Update v' + remoteVersion;
