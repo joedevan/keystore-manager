@@ -619,6 +619,15 @@
       }
     });
 
+    // Buka halaman Histori Service (otomatis cek/buat sheet historicostumer)
+    const btnHistoriService = document.getElementById('btnHistoriService');
+    if (btnHistoriService) {
+      btnHistoriService.addEventListener('click', () => {
+        if (btnHistoriService.disabled) return;
+        window.location.href = './screenbtnhistoriservice.html';
+      });
+    }
+    
     // Keluar akun aplikasi (kembali ke halaman login)
     document.getElementById('btnLogout').addEventListener('click', () => {
       localStorage.removeItem('ks_session');
