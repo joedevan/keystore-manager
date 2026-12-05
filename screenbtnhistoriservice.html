@@ -44,22 +44,14 @@
       gap: 12px;
     }
 
-    /* Header Atas */
+    /* Header Atas: [<] [HISTORI SERVICE / Input Cari] [Lup] */
     .topbar {
       display: flex;
-      justify-content: space-between;
       align-items: center;
       gap: 10px;
       padding-bottom: 10px;
       border-bottom: 1px solid rgba(148, 163, 184, 0.16);
       flex-shrink: 0;
-    }
-
-    .topbar-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
     }
 
     .btn-icon {
@@ -74,6 +66,7 @@
       justify-content: center;
       cursor: pointer;
       flex-shrink: 0;
+      transition: transform 0.12s, border-color 0.2s, color 0.2s;
     }
 
     .btn-icon:active {
@@ -82,7 +75,27 @@
       transform: scale(0.95);
     }
 
-    .page-title {
+    /* Tombol Lup (btnriwayat) di pojok kanan atas */
+    .btn-search-top {
+      border-color: rgba(56, 189, 248, 0.35);
+      color: #38BDF8;
+    }
+
+    /* Area Tengah Header (Judul yang bisa berubah jadi kolom pencarian) */
+    .topbar-center {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+    }
+
+    .page-title-btn {
+      width: 100%;
+      background: none;
+      border: 1px solid transparent;
+      border-radius: 9px;
+      padding: 6px 4px;
+      text-align: left;
       font-size: 14.5px;
       font-weight: 800;
       letter-spacing: 0.4px;
@@ -90,14 +103,70 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      cursor: text;
+      transition: background-color 0.15s, border-color 0.15s;
     }
 
-    /* 2 Tombol Utama (Gaya & Spasi Seragam dengan Home Screen) */
-    .action-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      grid-column-gap: 16px;
-      column-gap: 16px;
+    .page-title-btn:active {
+      background: rgba(56, 189, 248, 0.08);
+      border-color: rgba(56, 189, 248, 0.25);
+    }
+
+    /* Kotak Input saat tulisan HISTORI SERVICE diklik */
+    .header-search-wrap {
+      display: none;
+      width: 100%;
+      align-items: center;
+      background: #0B192C;
+      border: 1px solid #38BDF8;
+      border-radius: 10px;
+      padding: 0 6px 0 10px;
+      height: 34px;
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.16);
+    }
+
+    .header-search-wrap.active {
+      display: flex;
+    }
+
+    .header-search-input {
+      flex: 1;
+      min-width: 0;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #F8FAFC;
+      font-size: 13.5px;
+      font-weight: 500;
+    }
+
+    .header-search-input::placeholder {
+      color: #64748B;
+      font-weight: 400;
+    }
+
+    .btn-clear-search {
+      width: 24px;
+      height: 24px;
+      border: none;
+      background: rgba(148, 163, 184, 0.14);
+      color: #94A3B8;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      margin-left: 4px;
+    }
+
+    .btn-clear-search:active {
+      color: #F8FAFC;
+      background: rgba(56, 189, 248, 0.28);
+    }
+
+    /* Area Tombol Utama (Scan Nota) */
+    .action-area {
       padding: 6px 6px 4px;
       flex-shrink: 0;
     }
@@ -126,25 +195,10 @@
     }
 
     .menu-slot.active:active {
-      transform: scale(0.96);
+      transform: scale(0.97);
       border-color: #38BDF8;
     }
 
-    /* Wadah Ikon Default (SVG) */
-    .slot-icon {
-      width: 46px;
-      height: 46px;
-      border-radius: 12px;
-      background: rgba(56, 189, 248, 0.16);
-      border: 1px solid rgba(56, 189, 248, 0.32);
-      color: #38BDF8;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    /* Siap Pakai Jika Nanti Dipasang Gambar Logo PNG Custom */
     .slot-logo {
       flex: 1;
       min-height: 0;
@@ -196,7 +250,7 @@
       color: #FCA5A5;
     }
 
-    /* Area Daftar Data Riwayat di Bawah 2 Tombol */
+    /* Area Daftar Data Riwayat Costumer */
     .data-section {
       flex: 1;
       min-height: 0;
@@ -317,15 +371,6 @@
       line-height: 1.5;
       gap: 8px;
     }
-
-    .spin {
-      animation: rotateSpin 0.9s linear infinite;
-    }
-
-    @keyframes rotateSpin {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
   </style>
 </head>
 <body>
@@ -333,33 +378,50 @@
   <div class="app-shell">
     <!-- HEADER -->
     <header class="topbar">
-      <div class="topbar-left">
-        <button type="button" class="btn-icon" id="btnBack" title="Kembali ke Home" aria-label="Kembali">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="15 18 9 12 15 6"></polyline>
-          </svg>
+      <!-- Tombol Back (<) terpisah -->
+      <button type="button" class="btn-icon" id="btnBack" title="Kembali ke Home" aria-label="Kembali">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </button>
+
+      <!-- Judul HISTORI SERVICE (klik tepat di teks untuk berubah jadi kolom cari) -->
+      <div class="topbar-center">
+        <button type="button" class="page-title-btn" id="titleSearchTrigger" title="Ketuk untuk mencari nama costumer">
+          HISTORI SERVICE
         </button>
-        <h1 class="page-title">HISTORI SERVICE</h1>
+
+        <div class="header-search-wrap" id="headerSearchWrap">
+          <input
+            type="text"
+            id="inputCariRiwayat"
+            class="header-search-input"
+            placeholder="Cari nama (misal: hadi)..."
+            autocomplete="off"
+          >
+          <button type="button" class="btn-clear-search" id="btnCloseSearch" title="Tutup Pencarian" aria-label="Tutup Pencarian">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
       </div>
 
-      <button type="button" class="btn-icon" id="btnRefresh" title="Muat Ulang Data" aria-label="Muat Ulang">
-        <svg id="refreshIcon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="23 4 23 10 17 10"></polyline>
-          <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+      <!-- Tombol Riwayat (Ikon Lup Kecil di pojok kanan atas) -->
+      <button type="button" class="btn-icon btn-search-top" id="btnriwayat" title="Cari Riwayat" aria-label="Cari Riwayat">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
         </svg>
       </button>
     </header>
 
-    <!-- 2 TOMBOL UTAMA -->
-    <section class="action-grid">
+    <!-- TOMBOL UTAMA: SCAN NOTA -->
+    <section class="action-area">
       <button type="button" class="menu-slot active" id="btnscannota">
         <img src="./icons/scannota578x578.png" alt="Scan Nota" class="slot-logo">
         <span class="slot-label">Scan Nota</span>
-      </button>
-
-      <button type="button" class="menu-slot active" id="btnriwayat">
-        <img src="./icons/riwayat.png" alt="Riwayat" class="slot-logo">
-        <span class="slot-label">Riwayat</span>
       </button>
     </section>
 
@@ -391,8 +453,11 @@
     const statusBanner = document.getElementById('statusBanner');
     const historyList = document.getElementById('historyList');
     const dataCount = document.getElementById('dataCount');
-    const refreshIcon = document.getElementById('refreshIcon');
-    const btnRefresh = document.getElementById('btnRefresh');
+
+    const titleSearchTrigger = document.getElementById('titleSearchTrigger');
+    const headerSearchWrap = document.getElementById('headerSearchWrap');
+    const inputCariRiwayat = document.getElementById('inputCariRiwayat');
+    const btnCloseSearch = document.getElementById('btnCloseSearch');
 
     function setBanner(msg, type) {
       if (!msg) {
@@ -416,6 +481,32 @@
     function formatHeaderLabel(key) {
       return String(key || '').replace(/_/g, ' ');
     }
+
+    // Ubah tulisan "HISTORI SERVICE" menjadi kotak input pencarian
+    function openHeaderSearch() {
+      titleSearchTrigger.style.display = 'none';
+      headerSearchWrap.classList.add('active');
+      inputCariRiwayat.focus();
+    }
+
+    // Kembalikan kotak input menjadi tulisan "HISTORI SERVICE"
+    function closeHeaderSearch() {
+      inputCariRiwayat.value = '';
+      headerSearchWrap.classList.remove('active');
+      titleSearchTrigger.style.display = 'block';
+    }
+
+    titleSearchTrigger.addEventListener('click', openHeaderSearch);
+    btnCloseSearch.addEventListener('click', closeHeaderSearch);
+
+    // Jika input kosong dan fokus keluar dari header, otomatis kembali ke judul
+    inputCariRiwayat.addEventListener('blur', () => {
+      setTimeout(() => {
+        if (inputCariRiwayat.value.trim() === '' && document.activeElement !== btnCloseSearch) {
+          closeHeaderSearch();
+        }
+      }, 160);
+    });
 
     function renderRows(headers, rows) {
       dataCount.textContent = rows.length + ' Data';
@@ -465,8 +556,6 @@
         return;
       }
 
-      btnRefresh.disabled = true;
-      refreshIcon.classList.add('spin');
       setBanner('Memeriksa sheet historicostumer & memuat data...', 'info');
 
       try {
@@ -500,28 +589,28 @@
         historyList.innerHTML =
           '<div class="empty-state">' +
             '<strong>Gagal terhubung ke Google Sheets.</strong>' +
-            '<span>Ketuk tombol muat ulang di pojok kanan atas untuk mencoba lagi.</span>' +
+            '<span>Buka ulang halaman ini untuk mencoba memuat data kembali.</span>' +
           '</div>';
-      } finally {
-        btnRefresh.disabled = false;
-        refreshIcon.classList.remove('spin');
       }
     }
 
-    // Navigasi Kembali ke Home Screen
+    // Navigasi Kembali ke Home Screen (khusus tombol <)
     document.getElementById('btnBack').addEventListener('click', () => {
       window.location.href = './homescreen.html';
     });
 
-    btnRefresh.addEventListener('click', loadHistoriCostumer);
-
-    // Placeholder klik untuk 2 tombol utama (fungsi menyusul)
+    // Placeholder klik untuk Scan Nota & Riwayat (fungsi menyusul)
     document.getElementById('btnscannota').addEventListener('click', () => {
       setBanner('Tombol Scan Nota siap diprogram pada tahap berikutnya.', 'info');
     });
 
     document.getElementById('btnriwayat').addEventListener('click', () => {
-      setBanner('Tombol Riwayat siap diprogram pada tahap berikutnya.', 'info');
+      const keyword = inputCariRiwayat.value.trim();
+      if (keyword) {
+        setBanner('Fungsi pencarian "' + keyword + '" siap diprogram pada tahap berikutnya.', 'info');
+      } else {
+        setBanner('Tombol cari (Lup) siap diprogram. Ketuk teks HISTORI SERVICE untuk mengetik nama.', 'info');
+      }
     });
 
     // Jalankan otomatis saat halaman dibuka
