@@ -51,7 +51,7 @@
       justify-content: space-between;
       gap: 10px;
       padding-bottom: 10px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
       border-bottom: 1px solid rgba(148, 163, 184, 0.16);
       flex-shrink: 0;
     }
@@ -114,7 +114,7 @@
     .status-banner {
       display: none;
       padding: 10px 12px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
       border-radius: 10px;
       font-size: 12px;
       font-weight: 600;
@@ -143,26 +143,26 @@
       color: #FCA5A5;
     }
 
-    /* Konten Scrollable */
+    /* Konten Scrollable (Padding bawah lega agar keyboard HP selalu tampil di bawah textbox) */
     .scroll-body {
       flex: 1;
       min-height: 0;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
       display: block;
-      padding-bottom: 24px;
+      padding-bottom: 180px;
     }
 
-    /* Kartu Bagian */
+    /* Kartu Bagian dengan jarak lega agar elemen tidak menyatu */
     .panel-card {
       background: rgba(17, 34, 64, 0.88);
-      border: 1px solid rgba(148, 163, 184, 0.2);
+      border: 1px solid rgba(148, 163, 184, 0.22);
       border-radius: 14px;
-      padding: 13px;
-      margin-bottom: 14px;
+      padding: 15px 14px;
+      margin-bottom: 16px;
       display: flex;
       flex-direction: column;
-      gap: 11px;
+      gap: 16px;
     }
 
     .panel-title {
@@ -175,12 +175,14 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
     }
 
     .panel-title-right {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
     }
 
     .size-info {
@@ -192,7 +194,7 @@
     }
 
     .btn-rotate-mini {
-      padding: 3px 8px;
+      padding: 4px 9px;
       border-radius: 6px;
       border: 1px solid rgba(56, 189, 248, 0.4);
       background: rgba(56, 189, 248, 0.14);
@@ -213,26 +215,28 @@
       cursor: not-allowed;
     }
 
-    /* Tombol Pilih Kamera & Galeri */
+    /* Tombol Pilih Kamera & Galeri (lebih renggang & jelas terpisah) */
     .photo-btn-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
+      gap: 14px;
+      margin: 2px 0;
     }
 
     .btn-photo-pick {
-      padding: 11px 8px;
-      border-radius: 11px;
-      border: 1px solid rgba(56, 189, 248, 0.38);
-      background: rgba(11, 25, 44, 0.92);
+      padding: 13px 10px;
+      border-radius: 12px;
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      background: rgba(11, 25, 44, 0.94);
       color: #E2E8F0;
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 700;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
+      gap: 8px;
       cursor: pointer;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
       transition: transform 0.12s, opacity 0.2s, border-color 0.2s;
     }
 
@@ -250,34 +254,37 @@
       pointer-events: none;
     }
 
-    /* Area Preview Foto (Lebih lega untuk tampilan portrait) */
+    /* Area Preview Foto (terpisah tegas dari tombol kamera/galeri) */
     .preview-box {
       position: relative;
       width: 100%;
-      min-height: 220px;
+      min-height: 225px;
       max-height: 380px;
-      border-radius: 12px;
-      background: #081221;
-      border: 1px dashed rgba(148, 163, 184, 0.3);
+      margin-top: 2px;
+      border-radius: 13px;
+      background: #071120;
+      border: 1.5px dashed rgba(56, 189, 248, 0.32);
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
+      padding: 6px;
     }
 
     .preview-placeholder {
       color: #64748B;
       font-size: 12px;
       text-align: center;
-      padding: 22px 16px;
-      line-height: 1.55;
+      padding: 24px 16px;
+      line-height: 1.6;
     }
 
     .preview-img {
       display: none;
       width: 100%;
-      max-height: 380px;
+      max-height: 368px;
       object-fit: contain;
+      border-radius: 8px;
     }
 
     .scan-laser {
@@ -305,6 +312,7 @@
     .btn-primary {
       width: 100%;
       padding: 13px 14px;
+      margin-top: 2px;
       border: none;
       border-radius: 11px;
       background: linear-gradient(135deg, #0284C7, #38BDF8);
@@ -349,10 +357,14 @@
     }
 
     /* Form Wadah Revisi */
+    .panel-revisi {
+      gap: 13px;
+    }
+
     .form-group {
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 6px;
     }
 
     .label-row {
@@ -391,10 +403,14 @@
       outline: none;
     }
 
+    .form-input.force-upper {
+      text-transform: uppercase;
+    }
+
     .form-input:focus,
     .form-textarea:focus {
       border-color: #38BDF8;
-      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.16);
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.18);
     }
 
     .form-textarea {
@@ -406,6 +422,65 @@
       min-height: 76px;
     }
 
+    /* Loading Overlay Memutar untuk seluruh proses */
+    .loading-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 15, 29, 0.8);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      padding: 20px;
+    }
+
+    .loading-overlay.active {
+      display: flex;
+    }
+
+    .loading-card {
+      background: #112240;
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      border-radius: 16px;
+      padding: 22px 24px;
+      min-width: 230px;
+      max-width: 310px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 12px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.48);
+    }
+
+    .spinner-ring {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 4px solid rgba(56, 189, 248, 0.2);
+      border-top-color: #38BDF8;
+      animation: spinRing 0.8s linear infinite;
+    }
+
+    .loading-text {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #F8FAFC;
+      line-height: 1.4;
+    }
+
+    .loading-sub {
+      font-size: 11.5px;
+      color: #94A3B8;
+      line-height: 1.4;
+    }
+
+    @keyframes spinRing {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
     .hidden-file,
     .is-hidden {
       display: none !important;
@@ -414,7 +489,16 @@
 </head>
 <body>
 
-  <div class="app-shell">
+  <!-- LOADING OVERLAY MEMUTAR -->
+  <div class="loading-overlay" id="loadingOverlay" aria-live="polite">
+    <div class="loading-card">
+      <div class="spinner-ring"></div>
+      <div class="loading-text" id="loadingText">Memproses...</div>
+      <div class="loading-sub" id="loadingSub">Mohon tunggu sebentar</div>
+    </div>
+  </div>
+
+  <div class="app-shell" id="appShell">
     <!-- HEADER -->
     <header class="topbar">
       <div class="topbar-left">
@@ -450,7 +534,7 @@
 
         <div class="photo-btn-grid">
           <button type="button" class="btn-photo-pick" id="btnKamera">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
               <circle cx="12" cy="13" r="4"></circle>
             </svg>
@@ -458,7 +542,7 @@
           </button>
 
           <button type="button" class="btn-photo-pick" id="btnGaleri">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
               <circle cx="8.5" cy="8.5" r="1.5"></circle>
               <polyline points="21 15 16 10 5 21"></polyline>
@@ -482,7 +566,7 @@
       </section>
 
       <!-- BAGIAN 2: WADAH REVISI & SIMPAN (Tersembunyi sampai scan AI sukses) -->
-      <section class="panel-card is-hidden" id="panelRevisi">
+      <section class="panel-card panel-revisi is-hidden" id="panelRevisi">
         <div class="panel-title">
           <span>Wadah Revisi Data Nota</span>
           <span class="size-info">Cek sebelum simpan</span>
@@ -490,25 +574,25 @@
 
         <div class="form-group">
           <div class="label-row">
-            <label class="form-label" for="inputTanggal">Tanggal</label>
+            <label class="form-label" for="inputTanggal">Hari / Tanggal</label>
             <button type="button" class="btn-today" id="btnTanggalHariIni">Isi Hari Ini</button>
           </div>
-          <input type="text" id="inputTanggal" class="form-input" placeholder="Contoh: Sabtu, 05/12/2026">
+          <input type="text" id="inputTanggal" class="form-input force-upper" placeholder="CONTOH: MINGGU, 06/12/2026">
         </div>
 
         <div class="form-group">
           <label class="form-label" for="inputNama">Nama Customer</label>
-          <input type="text" id="inputNama" class="form-input" placeholder="Nama pemilik motor">
+          <input type="text" id="inputNama" class="form-input force-upper" placeholder="NAMA PEMILIK MOTOR">
         </div>
 
         <div class="form-group">
           <label class="form-label" for="inputAlamat">Alamat & No. HP</label>
-          <input type="text" id="inputAlamat" class="form-input" placeholder="Alamat / nomor telepon">
+          <input type="text" id="inputAlamat" class="form-input force-upper" placeholder="ALAMAT / NOMOR TELEPON">
         </div>
 
         <div class="form-group">
           <label class="form-label" for="inputMotor">Type Motor</label>
-          <input type="text" id="inputMotor" class="form-input" placeholder="Contoh: Vario 125">
+          <input type="text" id="inputMotor" class="form-input force-upper" placeholder="CONTOH: VARIO 125">
         </div>
 
         <div class="form-group">
@@ -545,7 +629,14 @@
       window.location.replace('./login.html');
     }
 
+    const appShell = document.getElementById('appShell');
+    const scrollBody = document.getElementById('scrollBody');
     const statusBanner = document.getElementById('statusBanner');
+
+    const loadingOverlay = document.getElementById('loadingOverlay');
+    const loadingText = document.getElementById('loadingText');
+    const loadingSub = document.getElementById('loadingSub');
+
     const inputCamera = document.getElementById('inputCamera');
     const inputGallery = document.getElementById('inputGallery');
     const previewBox = document.getElementById('previewBox');
@@ -573,6 +664,17 @@
     let currentRotation = 0;
     let compressedBase64 = '';
     let isBusy = false;
+    let activeInputEl = null;
+
+    function showLoading(text, sub) {
+      loadingText.textContent = text || 'Memproses...';
+      loadingSub.textContent = sub || 'Mohon tunggu sebentar';
+      loadingOverlay.classList.add('active');
+    }
+
+    function hideLoading() {
+      loadingOverlay.classList.remove('active');
+    }
 
     function setBanner(msg, type) {
       if (!msg) {
@@ -584,8 +686,12 @@
       statusBanner.textContent = msg;
     }
 
+    function toUpperClean(val) {
+      return String(val || '').trim().toUpperCase();
+    }
+
     function getTanggalIndonesiaHariIni() {
-      const hari = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+      const hari = ['MINGGU', 'SENIN', 'SELASA', 'RABU', 'KAMIS', 'JUMAT', 'SABTU'];
       const now = new Date();
       const dd = String(now.getDate()).padStart(2, '0');
       const mm = String(now.getMonth() + 1).padStart(2, '0');
@@ -593,13 +699,69 @@
       return hari[now.getDay()] + ', ' + dd + '/' + mm + '/' + yyyy;
     }
 
+    // Paksa HURUF BESAR otomatis saat mengetik/revisi di 4 kolom khusus
+    [inputTanggal, inputNama, inputAlamat, inputMotor].forEach((el) => {
+      el.addEventListener('input', () => {
+        const start = el.selectionStart;
+        const end = el.selectionEnd;
+        const upper = el.value.toUpperCase();
+        if (el.value !== upper) {
+          el.value = upper;
+          if (typeof start === 'number' && typeof end === 'number') {
+            el.setSelectionRange(start, end);
+          }
+        }
+      });
+    });
+
+    // Pastikan keyboard HP selalu berada di bawah textbox yang dipilih user
+    function scrollFieldAboveKeyboard(el) {
+      if (!el || !scrollBody) return;
+      const elRect = el.getBoundingClientRect();
+      const contRect = scrollBody.getBoundingClientRect();
+      const targetScroll = scrollBody.scrollTop + (elRect.top - contRect.top) - 24;
+      scrollBody.scrollTo({
+        top: Math.max(0, targetScroll),
+        behavior: 'smooth'
+      });
+    }
+
+    function syncViewportForKeyboard() {
+      if (!window.visualViewport) return;
+      appShell.style.height = window.visualViewport.height + 'px';
+      if (activeInputEl) {
+        setTimeout(() => scrollFieldAboveKeyboard(activeInputEl), 80);
+      }
+    }
+
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', syncViewportForKeyboard);
+    }
+
+    document.querySelectorAll('.form-input, .form-textarea').forEach((field) => {
+      field.addEventListener('focus', () => {
+        activeInputEl = field;
+        setTimeout(() => scrollFieldAboveKeyboard(field), 280);
+      });
+      field.addEventListener('blur', () => {
+        if (activeInputEl === field) {
+          activeInputEl = null;
+        }
+        setTimeout(() => {
+          if (!activeInputEl && window.visualViewport) {
+            appShell.style.height = window.visualViewport.height + 'px';
+          }
+        }, 120);
+      });
+    });
+
     function getBase64ByteSize(dataUrl) {
       const base64 = dataUrl.split(',')[1] || '';
       const padding = (base64.match(/=+$/) || [''])[0].length;
       return Math.floor((base64.length * 3) / 4) - padding;
     }
 
-    // Baca gambar dengan EXIF orientation asli agar foto kamera portrait tidak berubah jadi landscape
+    // Baca gambar dengan EXIF orientation asli agar portrait tidak berubah jadi landscape
     async function loadImageWithOrientation(file) {
       if (typeof createImageBitmap === 'function') {
         try {
@@ -608,7 +770,7 @@
           try {
             return await createImageBitmap(file);
           } catch (err2) {
-            // Lanjut ke fallback Image()
+            // Lanjut fallback Image()
           }
         }
       }
@@ -628,7 +790,7 @@
       });
     }
 
-    // Kompresi warna asli (tanpa grayscale) <= 49 KB + dukung rotasi manual 90 derajat
+    // Kompresi warna asli <= 49 KB + dukung rotasi manual 90 derajat
     async function compressImageFile(file, rotationDeg = 0, maxKB = 49) {
       const targetBytes = maxKB * 1024;
       const source = await loadImageWithOrientation(file);
@@ -698,7 +860,10 @@
     }
 
     async function renderCompressedPhoto(file, rotationDeg) {
-      setBanner('Memproses & mengompres foto nota...', 'info');
+      isBusy = true;
+      showLoading('Mengompres Foto Nota', 'Menyesuaikan ukuran di bawah 50 KB...');
+      setBanner('', '');
+
       try {
         const result = await compressImageFile(file, rotationDeg, 49);
         compressedBase64 = result.dataUrl;
@@ -718,6 +883,9 @@
         setBanner('Foto siap dipindai (' + result.approxKB + ' KB). Ketuk "Start Scan AI".', 'info');
       } catch (err) {
         setBanner(err.message, 'error');
+      } finally {
+        isBusy = false;
+        hideLoading();
       }
     }
 
@@ -728,7 +896,6 @@
       await renderCompressedPhoto(file, currentRotation);
     }
 
-    // Tombol Putar 90° jika foto dari kamera/galeri masih miring
     btnPutarFoto.addEventListener('click', async () => {
       if (isBusy || !lastSelectedFile || btnPutarFoto.disabled) return;
       currentRotation = (currentRotation + 90) % 360;
@@ -772,7 +939,8 @@
 
       panelRevisi.classList.add('is-hidden');
       btnSimpan.classList.add('is-hidden');
-      setBanner('Proses scan AI sedang berlangsung. Mohon tunggu sebentar...', 'info');
+      setBanner('', '');
+      showLoading('AI Sedang Memindai Nota', 'Membaca tulisan tanggal, nama, part & jasa...');
 
       try {
         const response = await fetch(APP_CONFIG.API_URL, {
@@ -794,10 +962,10 @@
         }
 
         const d = res.data;
-        inputTanggal.value  = d.tanggal || getTanggalIndonesiaHariIni();
-        inputNama.value     = d.nama || '';
-        inputAlamat.value   = d.alamat || '';
-        inputMotor.value    = d.typeMotor || '';
+        inputTanggal.value  = toUpperClean(d.tanggal) || getTanggalIndonesiaHariIni();
+        inputNama.value     = toUpperClean(d.nama);
+        inputAlamat.value   = toUpperClean(d.alamat);
+        inputMotor.value    = toUpperClean(d.typeMotor);
         inputPartJasa.value = d.partJasa || '';
         inputGaransi.value  = d.garansi || '-';
         inputSaran.value    = d.saran || '-';
@@ -825,6 +993,7 @@
       } finally {
         isBusy = false;
         previewBox.classList.remove('scanning');
+        hideLoading();
       }
     });
 
@@ -832,17 +1001,23 @@
     btnSimpan.addEventListener('click', async () => {
       if (isBusy) return;
 
-      const nama = inputNama.value.trim();
+      const nama = toUpperClean(inputNama.value);
       const partJasa = inputPartJasa.value.trim();
       if (!nama && !partJasa) {
         setBanner('Minimal isi Nama Customer atau Rincian Part & Jasa sebelum menyimpan.', 'error');
         return;
       }
 
+      // Tutup keyboard HP terlebih dahulu sebelum loading muncul
+      if (document.activeElement) {
+        document.activeElement.blur();
+      }
+
       isBusy = true;
       btnSimpan.disabled = true;
       btnSimpan.textContent = 'Menyimpan Data & Foto...';
-      setBanner('Menyimpan data nota ke historiservice & mengunggah foto ke Drive...', 'info');
+      setBanner('', '');
+      showLoading('Menyimpan Nota', 'Mengunggah foto ke Drive & menulis ke historiservice...');
 
       try {
         const response = await fetch(APP_CONFIG.API_URL, {
@@ -853,10 +1028,10 @@
             spreadsheet_id: ssId,
             file_name: userFileName,
             tanpaCooldown: true,
-            tanggal: inputTanggal.value.trim() || getTanggalIndonesiaHariIni(),
+            tanggal: toUpperClean(inputTanggal.value) || getTanggalIndonesiaHariIni(),
             nama: nama || '-',
-            alamat: inputAlamat.value.trim() || '-',
-            typeMotor: inputMotor.value.trim() || '-',
+            alamat: toUpperClean(inputAlamat.value) || '-',
+            typeMotor: toUpperClean(inputMotor.value) || '-',
             partJasa: partJasa,
             garansi: inputGaransi.value.trim() || '-',
             saran: inputSaran.value.trim() || '-',
@@ -873,12 +1048,14 @@
           throw new Error(res.message || 'Gagal menyimpan nota.');
         }
 
+        hideLoading();
         setBanner('Data berhasil disimpan! Mengalihkan ke Histori Service...', 'success');
 
         setTimeout(() => {
           window.location.replace('./screenbtnhistoriservice.html?refresh=' + Date.now());
-        }, 1100);
+        }, 1000);
       } catch (err) {
+        hideLoading();
         setBanner('Gagal menyimpan: ' + err.message, 'error');
         isBusy = false;
         btnSimpan.disabled = false;
@@ -920,9 +1097,9 @@
       inputGaransi.value = '';
       inputSaran.value = '';
       setBanner('', '');
+      scrollBody.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
-    // Kembali ke Screen Histori Service
     document.getElementById('btnBack').addEventListener('click', () => {
       if (isBusy) return;
       window.location.href = './screenbtnhistoriservice.html';
