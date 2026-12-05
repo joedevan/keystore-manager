@@ -219,7 +219,9 @@
     .photo-btn-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 20px;
+      column-gap: 24px;  /* Jarak kiri-kanan antar tombol Kamera & Galeri (naikkan misal 24px - 32px) */
+      gap: 24px;
+      padding: 0 6px;    /* Opsional: memberi ruang kiri-kanan dari tepi kartu */
       margin: 6px 0;
     }
 
@@ -234,7 +236,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 12px;
       cursor: pointer;
       box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
       transition: transform 0.12s, opacity 0.2s, border-color 0.2s;
