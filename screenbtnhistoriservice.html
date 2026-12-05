@@ -10,13 +10,13 @@
   <link rel="icon" type="image/png" href="./icons/icon-192.png">
 
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      -webkit-tap-highlight-color: transparent;
-    }
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
 
     html, body {
       height: 100%;
@@ -515,7 +515,7 @@
         historyList.innerHTML =
           '<div class="empty-state">' +
             '<strong>Belum ada data riwayat costumer.</strong>' +
-            '<span>Sheet <b>historicostumer</b> sudah siap digunakan. Data yang tersimpan nanti akan otomatis tampil di sini.</span>' +
+            '<span>Sheet <b>historiservice</b> sudah siap digunakan. Data yang tersimpan nanti akan otomatis tampil di sini.</span>' +
           '</div>';
         return;
       }
@@ -528,11 +528,17 @@
         let detailsHtml = '';
         for (let i = 2; i < headers.length; i++) {
           const val = vals[i] || '';
-          if (!val) continue;
+          if (!val || val === '-') continue;
+
+          const isLink = /^https?:\/\//i.test(val);
+          const valHtml = isLink
+            ? '<a href="' + escapeHtml(val) + '" target="_blank" rel="noopener noreferrer" style="color:#38BDF8;text-decoration:underline;">Lihat Foto Nota</a>'
+            : escapeHtml(val).replace(/\n/g, '<br>');
+
           detailsHtml +=
             '<div class="field-row">' +
               '<span class="field-key">' + escapeHtml(formatHeaderLabel(headers[i])) + '</span>' +
-              '<span class="field-val">' + escapeHtml(val) + '</span>' +
+              '<span class="field-val">' + valHtml + '</span>' +
             '</div>';
         }
 
@@ -550,13 +556,13 @@
       historyList.innerHTML = html;
     }
 
-    async function loadHistoriCostumer() {
+    async function loadHistoriservice() {
       if (typeof APP_CONFIG === 'undefined' || !APP_CONFIG.API_URL) {
         setBanner('Konfigurasi API_URL di config.js tidak ditemukan.', 'error');
         return;
       }
 
-      setBanner('Memeriksa sheet historicostumer & memuat data...', 'info');
+      setBanner('Memeriksa sheet historiservice & memuat data...', 'info');
 
       try {
         const response = await fetch(APP_CONFIG.API_URL, {
@@ -580,7 +586,7 @@
         renderRows(res.headers || [], res.rows || []);
 
         if (res.created_now) {
-          setBanner('Sheet "historicostumer" berhasil dibuat otomatis di file Google Sheets Anda.', 'success');
+          setBanner('Sheet "historiservice" berhasil dibuat otomatis di file Google Sheets Anda.', 'success');
         } else {
           setBanner('', '');
         }
@@ -599,9 +605,9 @@
       window.location.href = './homescreen.html';
     });
 
-    // Placeholder klik untuk Scan Nota & Riwayat (fungsi menyusul)
+    // Buka halaman AI Nota Scanning
     document.getElementById('btnscannota').addEventListener('click', () => {
-      setBanner('Tombol Scan Nota siap diprogram pada tahap berikutnya.', 'info');
+      window.location.href = './AINotaScaning.html';
     });
 
     document.getElementById('btnriwayat').addEventListener('click', () => {
@@ -614,7 +620,7 @@
     });
 
     // Jalankan otomatis saat halaman dibuka
-    loadHistoriCostumer();
+    loadHistoriservice();
   </script>
 
 </body>
