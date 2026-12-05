@@ -243,7 +243,7 @@
       color: #FCA5A5;
     }
 
-    /* Area Daftar Data Riwayat Costumer (Scroll ke bawah rapi, anti gepeng) */
+    /* Area Daftar Data Riwayat Costumer */
     .data-section {
       flex: 1;
       min-height: 0;
@@ -281,7 +281,6 @@
       font-weight: 700;
     }
 
-    /* Block scroll agar setiap kartu punya tinggi alami dan bisa digulir mulus */
     .history-list {
       flex: 1;
       min-height: 0;
@@ -338,7 +337,6 @@
       gap: 7px;
     }
 
-    /* Baris pendek (Alamat, Type Motor, Garansi) */
     .field-row {
       display: flex;
       justify-content: space-between;
@@ -361,7 +359,6 @@
       word-break: break-word;
     }
 
-    /* Blok penuh untuk teks banyak baris (Rincian Part & Jasa, Saran) */
     .field-block {
       display: flex;
       flex-direction: column;
@@ -394,23 +391,25 @@
     }
 
     .btn-photo-link {
+      width: 100%;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
       margin-top: 2px;
-      padding: 8px 12px;
+      padding: 9px 12px;
       border-radius: 9px;
       background: rgba(56, 189, 248, 0.14);
       border: 1px solid rgba(56, 189, 248, 0.35);
       color: #7DD3FC;
       font-size: 12px;
       font-weight: 700;
-      text-decoration: none;
+      cursor: pointer;
     }
 
     .btn-photo-link:active {
       background: rgba(56, 189, 248, 0.25);
+      transform: scale(0.98);
     }
 
     .empty-state {
@@ -487,6 +486,114 @@
       from { transform: rotate(0deg); }
       to { transform: rotate(360deg); }
     }
+
+    /* Popup Viewer Foto Nota (Hanya Lihat, Tanpa Link Drive / Email Developer) */
+    .photo-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 11, 22, 0.9);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 9998;
+      padding: 16px;
+    }
+
+    .photo-modal.active {
+      display: flex;
+    }
+
+    .photo-modal-box {
+      width: 100%;
+      max-width: 440px;
+      max-height: 90dvh;
+      background: #112240;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55);
+    }
+
+    .photo-modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+      flex-shrink: 0;
+    }
+
+    .photo-modal-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: #F8FAFC;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .btn-close-modal {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      background: rgba(11, 25, 44, 0.9);
+      color: #E2E8F0;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .btn-close-modal:active {
+      border-color: #38BDF8;
+      color: #38BDF8;
+    }
+
+    .photo-modal-body {
+      flex: 1;
+      min-height: 260px;
+      overflow: auto;
+      background: #071120;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      gap: 12px;
+    }
+
+    .photo-modal-img {
+      display: none;
+      max-width: 100%;
+      max-height: 72dvh;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+
+    .photo-modal-status {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+      color: #94A3B8;
+      font-size: 12px;
+      line-height: 1.45;
+      padding: 16px;
+    }
+
+    .photo-modal-error {
+      color: #FCA5A5;
+      font-size: 12.5px;
+      font-weight: 600;
+      text-align: center;
+      padding: 16px;
+      line-height: 1.5;
+    }
   </style>
 </head>
 <body>
@@ -497,6 +604,24 @@
       <div class="spinner-ring"></div>
       <div class="loading-text" id="loadingText">Memuat data...</div>
       <div class="loading-sub" id="loadingSub">Mohon tunggu sebentar</div>
+    </div>
+  </div>
+
+  <!-- POPUP VIEWER FOTO NOTA (HANYA LIHAT, TANPA EMAIL DEVELOPER) -->
+  <div class="photo-modal" id="photoModal" role="dialog" aria-modal="true" aria-labelledby="photoModalTitle">
+    <div class="photo-modal-box">
+      <div class="photo-modal-head">
+        <div class="photo-modal-title" id="photoModalTitle">FOTO NOTA</div>
+        <button type="button" class="btn-close-modal" id="btnClosePhotoModal">Tutup</button>
+      </div>
+      <div class="photo-modal-body">
+        <div class="photo-modal-status" id="photoModalLoading">
+          <div class="spinner-ring"></div>
+          <span>Memuat foto nota...</span>
+        </div>
+        <div class="photo-modal-error" id="photoModalError" style="display:none;"></div>
+        <img id="photoModalImg" class="photo-modal-img" alt="Foto Nota">
+      </div>
     </div>
   </div>
 
@@ -580,6 +705,13 @@
     const loadingText = document.getElementById('loadingText');
     const loadingSub = document.getElementById('loadingSub');
 
+    const photoModal = document.getElementById('photoModal');
+    const photoModalTitle = document.getElementById('photoModalTitle');
+    const photoModalLoading = document.getElementById('photoModalLoading');
+    const photoModalError = document.getElementById('photoModalError');
+    const photoModalImg = document.getElementById('photoModalImg');
+    const btnClosePhotoModal = document.getElementById('btnClosePhotoModal');
+
     const titleSearchTrigger = document.getElementById('titleSearchTrigger');
     const headerSearchWrap = document.getElementById('headerSearchWrap');
     const inputCariRiwayat = document.getElementById('inputCariRiwayat');
@@ -590,6 +722,8 @@
       'las', 'bubut', 'stel', 'modif', 'bongkar', 'press', 'tambal',
       'total', 'jumlah'
     ];
+
+    let activePhotoRequestId = 0;
 
     function showLoading(text, sub) {
       loadingText.textContent = text || 'Memproses...';
@@ -624,6 +758,15 @@
       return String(key || '').replace(/_/g, ' ');
     }
 
+    function extractDriveFileId(url) {
+      const str = String(url || '').trim();
+      const matchD = str.match(/\/d\/([a-zA-Z0-9_-]{15,})/);
+      if (matchD) return matchD[1];
+      const matchId = str.match(/[?&]id=([a-zA-Z0-9_-]{15,})/);
+      if (matchId) return matchId[1];
+      return '';
+    }
+
     function formatRincianHtml(rawText, highlightMerah) {
       const lines = String(rawText || '').split(/\r?\n/);
       return lines.map((line) => {
@@ -636,6 +779,98 @@
           : '<div>' + escapeHtml(clean) + '</div>';
       }).join('');
     }
+
+    // POPUP VIEWER FOTO NOTA (Tanpa membuka halaman Google Drive / email developer)
+    function closePhotoModal() {
+      activePhotoRequestId++;
+      photoModal.classList.remove('active');
+      photoModalImg.onload = null;
+      photoModalImg.onerror = null;
+      photoModalImg.src = '';
+      photoModalImg.style.display = 'none';
+      photoModalError.style.display = 'none';
+      photoModalLoading.style.display = 'flex';
+    }
+
+    async function loadPhotoViaServer(fileUrl, reqId) {
+      try {
+        const response = await fetch(APP_CONFIG.API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'get_foto_nota',
+            spreadsheet_id: ssId,
+            file_url: fileUrl
+          })
+        });
+
+        if (reqId !== activePhotoRequestId) return;
+        if (!response.ok) throw new Error('Server error (' + response.status + ')');
+
+        const res = await response.json();
+        if (reqId !== activePhotoRequestId) return;
+        if (res.status !== 'success' || !res.dataUrl) {
+          throw new Error(res.message || 'Foto nota tidak dapat dibuka.');
+        }
+
+        photoModalImg.onload = () => {
+          if (reqId !== activePhotoRequestId) return;
+          photoModalLoading.style.display = 'none';
+          photoModalError.style.display = 'none';
+          photoModalImg.style.display = 'block';
+        };
+        photoModalImg.onerror = () => {
+          if (reqId !== activePhotoRequestId) return;
+          photoModalLoading.style.display = 'none';
+          photoModalError.textContent = 'Format gambar tidak dapat ditampilkan.';
+          photoModalError.style.display = 'block';
+        };
+        photoModalImg.src = res.dataUrl;
+      } catch (err) {
+        if (reqId !== activePhotoRequestId) return;
+        photoModalLoading.style.display = 'none';
+        photoModalError.textContent = err.message || 'Gagal memuat foto nota.';
+        photoModalError.style.display = 'block';
+      }
+    }
+
+    function openPhotoModal(fileUrl, customerName) {
+      const reqId = ++activePhotoRequestId;
+      photoModalTitle.textContent = 'NOTA - ' + (customerName || 'COSTUMER');
+      photoModalImg.style.display = 'none';
+      photoModalImg.src = '';
+      photoModalError.style.display = 'none';
+      photoModalLoading.style.display = 'flex';
+      photoModal.classList.add('active');
+
+      const fileId = extractDriveFileId(fileUrl);
+      if (!fileId) {
+        loadPhotoViaServer(fileUrl, reqId);
+        return;
+      }
+
+      // Coba muat gambar langsung (cepat & tanpa UI Drive); jika gagal, otomatis lewat jalur server
+      photoModalImg.onload = () => {
+        if (reqId !== activePhotoRequestId) return;
+        photoModalLoading.style.display = 'none';
+        photoModalError.style.display = 'none';
+        photoModalImg.style.display = 'block';
+      };
+
+      photoModalImg.onerror = () => {
+        if (reqId !== activePhotoRequestId) return;
+        photoModalImg.onload = null;
+        photoModalImg.onerror = null;
+        loadPhotoViaServer(fileUrl, reqId);
+      };
+
+      photoModalImg.src = 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(fileId) + '&sz=w1200';
+    }
+
+    btnClosePhotoModal.addEventListener('click', closePhotoModal);
+    photoModal.addEventListener('click', (e) => {
+      if (e.target === photoModal) closePhotoModal();
+    });
 
     function openHeaderSearch() {
       titleSearchTrigger.style.display = 'none';
@@ -691,9 +926,9 @@
 
           if (isLink) {
             photoBtnHtml +=
-              '<a href="' + escapeHtml(val) + '" target="_blank" rel="noopener noreferrer" class="btn-photo-link">' +
+              '<button type="button" class="btn-photo-link" data-photo-url="' + escapeHtml(val) + '" data-customer="' + escapeHtml(colNama) + '">' +
                 'Lihat Foto Nota' +
-              '</a>';
+              '</button>';
             continue;
           }
 
@@ -712,7 +947,7 @@
                 '<div class="field-block-box">' + formatRincianHtml(val, isPartJasa) + '</div>' +
               '</div>';
           } else {
-            const shouldUpper = (i === 2 || i === 3); // Alamat & Type Motor
+            const shouldUpper = (i === 2 || i === 3);
             const displayVal = shouldUpper ? val.toUpperCase() : val;
             shortRowsHtml +=
               '<div class="field-row">' +
@@ -740,6 +975,17 @@
       historyList.innerHTML = html;
       historyList.scrollTop = 0;
     }
+
+    // Delegasi klik tombol "Lihat Foto Nota" pada setiap kartu
+    historyList.addEventListener('click', (e) => {
+      const btn = e.target.closest('.btn-photo-link');
+      if (!btn) return;
+      const url = btn.getAttribute('data-photo-url');
+      const customer = btn.getAttribute('data-customer');
+      if (url) {
+        openPhotoModal(url, customer);
+      }
+    });
 
     async function loadHistoriservice() {
       if (typeof APP_CONFIG === 'undefined' || !APP_CONFIG.API_URL) {
