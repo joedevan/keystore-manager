@@ -143,7 +143,7 @@
       color: #FCA5A5;
     }
 
-    /* Konten Scrollable (Block layout agar kartu tidak pernah gepeng/bertumpuk) */
+    /* Konten Scrollable */
     .scroll-body {
       flex: 1;
       min-height: 0;
@@ -177,12 +177,40 @@
       gap: 8px;
     }
 
+    .panel-title-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
     .size-info {
       font-size: 10.5px;
       font-weight: 600;
       color: #94A3B8;
       text-transform: none;
       letter-spacing: 0;
+    }
+
+    .btn-rotate-mini {
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      background: rgba(56, 189, 248, 0.14);
+      color: #7DD3FC;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: none;
+      letter-spacing: 0;
+      cursor: pointer;
+    }
+
+    .btn-rotate-mini:active:not(:disabled) {
+      transform: scale(0.95);
+    }
+
+    .btn-rotate-mini:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
     }
 
     /* Tombol Pilih Kamera & Galeri */
@@ -222,12 +250,12 @@
       pointer-events: none;
     }
 
-    /* Area Preview Foto + Animasi Laser Scan */
+    /* Area Preview Foto (Lebih lega untuk tampilan portrait) */
     .preview-box {
       position: relative;
       width: 100%;
-      min-height: 190px;
-      max-height: 290px;
+      min-height: 220px;
+      max-height: 380px;
       border-radius: 12px;
       background: #081221;
       border: 1px dashed rgba(148, 163, 184, 0.3);
@@ -248,7 +276,7 @@
     .preview-img {
       display: none;
       width: 100%;
-      max-height: 290px;
+      max-height: 380px;
       object-fit: contain;
     }
 
@@ -411,7 +439,10 @@
       <section class="panel-card" id="panelFoto">
         <div class="panel-title">
           <span>Foto Nota Bengkel</span>
-          <span class="size-info" id="photoSizeInfo">Belum ada foto</span>
+          <div class="panel-title-right">
+            <span class="size-info" id="photoSizeInfo">Belum ada foto</span>
+            <button type="button" class="btn-rotate-mini is-hidden" id="btnPutarFoto">Putar 90°</button>
+          </div>
         </div>
 
         <input type="file" id="inputCamera" class="hidden-file" accept="image/*" capture="environment">
@@ -438,7 +469,7 @@
 
         <div class="preview-box" id="previewBox">
           <div class="preview-placeholder" id="previewPlaceholder">
-            Ambil foto nota dari Kamera atau pilih dari Galeri.<br>Foto otomatis dikompres agar proses scan cepat.
+            Ambil foto nota dari Kamera atau pilih dari Galeri.<br>Foto berwarna otomatis dikompres di bawah 50 KB.
           </div>
           <img id="previewImg" class="preview-img" alt="Preview Foto Nota">
           <div class="scan-laser"></div>
@@ -521,6 +552,7 @@
     const previewImg = document.getElementById('previewImg');
     const previewPlaceholder = document.getElementById('previewPlaceholder');
     const photoSizeInfo = document.getElementById('photoSizeInfo');
+    const btnPutarFoto = document.getElementById('btnPutarFoto');
 
     const btnKamera = document.getElementById('btnKamera');
     const btnGaleri = document.getElementById('btnGaleri');
@@ -537,6 +569,8 @@
     const inputGaransi = document.getElementById('inputGaransi');
     const inputSaran = document.getElementById('inputSaran');
 
+    let lastSelectedFile = null;
+    let currentRotation = 0;
     let compressedBase64 = '';
     let isBusy = false;
 
@@ -559,103 +593,147 @@
       return hari[now.getDay()] + ', ' + dd + '/' + mm + '/' + yyyy;
     }
 
-    // Kompresi gambar langsung di browser via Canvas
     function getBase64ByteSize(dataUrl) {
       const base64 = dataUrl.split(',')[1] || '';
       const padding = (base64.match(/=+$/) || [''])[0].length;
       return Math.floor((base64.length * 3) / 4) - padding;
     }
 
-    // Kompresi otomatis <= 49 KB (berlaku untuk Kamera & Galeri)
-    function compressImageFile(file, maxKB = 49) {
-      const PAKAI_GRAYSCALE = true; // Ubah ke false jika ingin tetap berwarna
-      const targetBytes = maxKB * 1024;
+    // Baca gambar dengan EXIF orientation asli agar foto kamera portrait tidak berubah jadi landscape
+    async function loadImageWithOrientation(file) {
+      if (typeof createImageBitmap === 'function') {
+        try {
+          return await createImageBitmap(file, { imageOrientation: 'from-image' });
+        } catch (err1) {
+          try {
+            return await createImageBitmap(file);
+          } catch (err2) {
+            // Lanjut ke fallback Image()
+          }
+        }
+      }
 
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onerror = () => reject(new Error('Gagal membaca file gambar.'));
-        reader.onload = (ev) => {
-          const img = new Image();
-          img.onerror = () => reject(new Error('File bukan gambar yang valid.'));
-          img.onload = () => {
-            let maxDim = 1000;
-            let dataUrl = '';
-            let byteSize = Infinity;
-
-            while (maxDim >= 480) {
-              let width = img.width;
-              let height = img.height;
-
-              if (width > maxDim || height > maxDim) {
-                if (width > height) {
-                  height = Math.round((height * maxDim) / width);
-                  width = maxDim;
-                } else {
-                  width = Math.round((width * maxDim) / height);
-                  height = maxDim;
-                }
-              }
-
-              const canvas = document.createElement('canvas');
-              canvas.width = width;
-              canvas.height = height;
-              const ctx = canvas.getContext('2d');
-
-              ctx.fillStyle = '#FFFFFF';
-              ctx.fillRect(0, 0, width, height);
-
-              if (PAKAI_GRAYSCALE && 'filter' in ctx) {
-                ctx.filter = 'grayscale(100%) contrast(112%)';
-              }
-              ctx.drawImage(img, 0, 0, width, height);
-
-              // Turunkan kualitas bertahap sebelum memperkecil resolusi
-              for (let q = 0.72; q >= 0.36; q -= 0.06) {
-                dataUrl = canvas.toDataURL('image/jpeg', Number(q.toFixed(2)));
-                byteSize = getBase64ByteSize(dataUrl);
-                if (byteSize <= targetBytes) {
-                  const approxKB = Number((byteSize / 1024).toFixed(1));
-                  return resolve({ dataUrl, approxKB });
-                }
-              }
-
-              // Jika masih > 49 KB, perkecil dimensi 85% lalu ulangi
-              maxDim = Math.round(maxDim * 0.85);
-            }
-
-            // Fallback terakhir jika nota sangat padat detail
-            const approxKB = Number((byteSize / 1024).toFixed(1));
-            resolve({ dataUrl, approxKB });
-          };
-          img.src = ev.target.result;
+      return await new Promise((resolve, reject) => {
+        const objectUrl = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => {
+          URL.revokeObjectURL(objectUrl);
+          resolve(img);
         };
-        reader.readAsDataURL(file);
+        img.onerror = () => {
+          URL.revokeObjectURL(objectUrl);
+          reject(new Error('File bukan gambar yang valid.'));
+        };
+        img.src = objectUrl;
       });
     }
 
-    // TAHAP 2: Setelah user memilih gambar -> masuk ke wadah image -> munculkan btnStartScan
-    async function handleFileSelected(file) {
-      if (!file) return;
-      setBanner('Mengompres foto nota...', 'info');
+    // Kompresi warna asli (tanpa grayscale) <= 49 KB + dukung rotasi manual 90 derajat
+    async function compressImageFile(file, rotationDeg = 0, maxKB = 49) {
+      const targetBytes = maxKB * 1024;
+      const source = await loadImageWithOrientation(file);
+
       try {
-        const result = await compressImageFile(file);
+        const srcW = source.width;
+        const srcH = source.height;
+        const isSwap = rotationDeg === 90 || rotationDeg === 270;
+        const rotW = isSwap ? srcH : srcW;
+        const rotH = isSwap ? srcW : srcH;
+
+        let maxDim = 960;
+        let dataUrl = '';
+        let byteSize = Infinity;
+
+        while (maxDim >= 400) {
+          let outW = rotW;
+          let outH = rotH;
+
+          if (outW > maxDim || outH > maxDim) {
+            if (outW > outH) {
+              outH = Math.round((outH * maxDim) / outW);
+              outW = maxDim;
+            } else {
+              outW = Math.round((outW * maxDim) / outH);
+              outH = maxDim;
+            }
+          }
+
+          const canvas = document.createElement('canvas');
+          canvas.width = outW;
+          canvas.height = outH;
+          const ctx = canvas.getContext('2d');
+
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(0, 0, outW, outH);
+
+          ctx.save();
+          ctx.translate(outW / 2, outH / 2);
+          ctx.rotate((rotationDeg * Math.PI) / 180);
+          if (isSwap) {
+            ctx.drawImage(source, -outH / 2, -outW / 2, outH, outW);
+          } else {
+            ctx.drawImage(source, -outW / 2, -outH / 2, outW, outH);
+          }
+          ctx.restore();
+
+          for (let q = 0.72; q >= 0.32; q -= 0.06) {
+            dataUrl = canvas.toDataURL('image/jpeg', Number(q.toFixed(2)));
+            byteSize = getBase64ByteSize(dataUrl);
+            if (byteSize <= targetBytes) {
+              const approxKB = Number((byteSize / 1024).toFixed(1));
+              return { dataUrl, approxKB };
+            }
+          }
+
+          maxDim = Math.round(maxDim * 0.85);
+        }
+
+        const approxKB = Number((byteSize / 1024).toFixed(1));
+        return { dataUrl, approxKB };
+      } finally {
+        if (source && typeof source.close === 'function') {
+          source.close();
+        }
+      }
+    }
+
+    async function renderCompressedPhoto(file, rotationDeg) {
+      setBanner('Memproses & mengompres foto nota...', 'info');
+      try {
+        const result = await compressImageFile(file, rotationDeg, 49);
         compressedBase64 = result.dataUrl;
         previewImg.src = compressedBase64;
         previewImg.style.display = 'block';
         previewPlaceholder.style.display = 'none';
         photoSizeInfo.textContent = 'Siap (' + result.approxKB + ' KB)';
 
-        // Munculkan btnStartScan, pastikan wadah revisi & btnsimpan tetap tersembunyi
+        btnPutarFoto.classList.remove('is-hidden');
+        btnPutarFoto.disabled = false;
+
         btnStartScan.classList.remove('is-hidden');
         btnStartScan.disabled = false;
         panelRevisi.classList.add('is-hidden');
         btnSimpan.classList.add('is-hidden');
 
-        setBanner('Foto siap dipindai. Ketuk tombol "Start Scan AI".', 'info');
+        setBanner('Foto siap dipindai (' + result.approxKB + ' KB). Ketuk "Start Scan AI".', 'info');
       } catch (err) {
         setBanner(err.message, 'error');
       }
     }
+
+    async function handleFileSelected(file) {
+      if (!file) return;
+      lastSelectedFile = file;
+      currentRotation = 0;
+      await renderCompressedPhoto(file, currentRotation);
+    }
+
+    // Tombol Putar 90° jika foto dari kamera/galeri masih miring
+    btnPutarFoto.addEventListener('click', async () => {
+      if (isBusy || !lastSelectedFile || btnPutarFoto.disabled) return;
+      currentRotation = (currentRotation + 90) % 360;
+      await renderCompressedPhoto(lastSelectedFile, currentRotation);
+    });
 
     btnKamera.addEventListener('click', () => {
       if (isBusy || btnKamera.disabled) return;
@@ -676,7 +754,7 @@
       inputTanggal.value = getTanggalIndonesiaHariIni();
     });
 
-    // TAHAP 3 & 4: KLIK START SCAN -> PROSES SCAN -> SUKSES MUNCULKAN WADAH REVISI + BTNSIMPAN
+    // PROSES SCAN AI
     btnStartScan.addEventListener('click', async () => {
       if (isBusy || !compressedBase64) return;
       if (typeof APP_CONFIG === 'undefined' || !APP_CONFIG.API_URL) {
@@ -687,11 +765,11 @@
       isBusy = true;
       btnKamera.disabled = true;
       btnGaleri.disabled = true;
+      btnPutarFoto.disabled = true;
       btnStartScan.disabled = true;
       btnStartScan.textContent = 'Sedang Memindai Nota...';
       previewBox.classList.add('scanning');
 
-      // Wadah revisi & btnsimpan tetap tersembunyi selama proses scan berjalan
       panelRevisi.classList.add('is-hidden');
       btnSimpan.classList.add('is-hidden');
       setBanner('Proses scan AI sedang berlangsung. Mohon tunggu sebentar...', 'info');
@@ -715,7 +793,6 @@
           throw new Error(res.message || 'Gagal membaca teks nota.');
         }
 
-        // Isi wadah revisi dengan hasil scan AI
         const d = res.data;
         inputTanggal.value  = d.tanggal || getTanggalIndonesiaHariIni();
         inputNama.value     = d.nama || '';
@@ -725,27 +802,23 @@
         inputGaransi.value  = d.garansi || '-';
         inputSaran.value    = d.saran || '-';
 
-        // Scan selesai & berhasil:
-        // - Hide btnStartScan
-        // - Disable btnKamera & btnGaleri
-        // - Tampilkan Wadah Revisi & btnSimpan
         btnStartScan.classList.add('is-hidden');
         btnKamera.disabled = true;
         btnGaleri.disabled = true;
+        btnPutarFoto.disabled = true;
         panelRevisi.classList.remove('is-hidden');
         btnSimpan.classList.remove('is-hidden');
         btnSimpan.disabled = false;
 
         setBanner('Success - silakan cek & revisi kembali jika perlu', 'success');
 
-        // Gulir halus ke Wadah Revisi agar langsung terlihat
         setTimeout(() => {
           panelRevisi.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }, 120);
       } catch (err) {
-        // Jika scan gagal: foto tetap aman, tombol kembali aktif untuk coba ulang
         btnKamera.disabled = false;
         btnGaleri.disabled = false;
+        btnPutarFoto.disabled = false;
         btnStartScan.disabled = false;
         btnStartScan.textContent = 'Start Scan AI';
         setBanner('Gagal Scan AI: ' + err.message, 'error');
@@ -755,7 +828,7 @@
       }
     });
 
-    // TAHAP 5: SIMPAN NOTA -> NOTIFIKASI SUKSES -> OTOMATIS BERALIH KE SCREEN HISTORI SERVICE
+    // SIMPAN NOTA FINAL
     btnSimpan.addEventListener('click', async () => {
       if (isBusy) return;
 
@@ -802,7 +875,6 @@
 
         setBanner('Data berhasil disimpan! Mengalihkan ke Histori Service...', 'success');
 
-        // Otomatis beralih ke screenbtnhistoriservice (data baru otomatis di paling atas)
         setTimeout(() => {
           window.location.replace('./screenbtnhistoriservice.html?refresh=' + Date.now());
         }, 1100);
@@ -814,14 +886,19 @@
       }
     });
 
-    // Reset Form kembali ke Tahap 1 (awal)
+    // Reset Form
     btnBersihkan.addEventListener('click', () => {
       if (isBusy) return;
+      lastSelectedFile = null;
+      currentRotation = 0;
       compressedBase64 = '';
       previewImg.src = '';
       previewImg.style.display = 'none';
       previewPlaceholder.style.display = 'block';
       photoSizeInfo.textContent = 'Belum ada foto';
+
+      btnPutarFoto.classList.add('is-hidden');
+      btnPutarFoto.disabled = false;
 
       btnKamera.disabled = false;
       btnGaleri.disabled = false;
