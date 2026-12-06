@@ -44,7 +44,7 @@
       overflow: hidden;
     }
 
-    /* Header Atas: [<] [HISTORI SERVICE / Input Cari] [Lup] */
+    /* Header Atas: [<] [Kotak Panjang HISTORI SERVICE / Input Cari] [Lup] */
     .topbar {
       display: flex;
       align-items: center;
@@ -66,18 +66,29 @@
       justify-content: center;
       cursor: pointer;
       flex-shrink: 0;
-      transition: transform 0.12s, border-color 0.2s, color 0.2s;
+      transition: transform 0.12s, border-color 0.2s, color 0.2s, opacity 0.2s;
     }
 
-    .btn-icon:active {
+    .btn-icon:active:not(:disabled) {
       border-color: #38BDF8;
       color: #38BDF8;
       transform: scale(0.95);
     }
 
     .btn-search-top {
-      border-color: rgba(56, 189, 248, 0.35);
+      border-color: rgba(56, 189, 248, 0.5);
+      background: rgba(56, 189, 248, 0.15);
       color: #38BDF8;
+    }
+
+    /* Kondisi Disable awal sebelum kotak HISTORI SERVICE diklik */
+    .btn-search-top:disabled {
+      opacity: 0.32;
+      border-color: rgba(148, 163, 184, 0.22);
+      background: rgba(17, 34, 64, 0.65);
+      color: #64748B;
+      cursor: not-allowed;
+      pointer-events: none;
     }
 
     .topbar-center {
@@ -88,26 +99,31 @@
       margin: 0 10px;
     }
 
+    /* Kotak panjang HISTORI SERVICE menyerupai tempat isian */
     .page-title-btn {
       width: 100%;
-      background: none;
-      border: 1px solid transparent;
-      border-radius: 9px;
-      padding: 6px 4px;
+      height: 34px;
+      background: rgba(11, 25, 44, 0.92);
+      border: 1px solid rgba(148, 163, 184, 0.36);
+      border-radius: 10px;
+      padding: 0 12px;
+      display: flex;
+      align-items: center;
       text-align: left;
-      font-size: 14.5px;
+      font-size: 13px;
       font-weight: 800;
-      letter-spacing: 0.4px;
-      color: #F8FAFC;
+      letter-spacing: 0.6px;
+      color: #CBD5E1;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
       cursor: text;
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.28);
     }
 
     .page-title-btn:active {
-      background: rgba(56, 189, 248, 0.08);
-      border-color: rgba(56, 189, 248, 0.25);
+      border-color: #38BDF8;
+      color: #F8FAFC;
     }
 
     .header-search-wrap {
@@ -146,8 +162,8 @@
       width: 24px;
       height: 24px;
       border: none;
-      background: rgba(148, 163, 184, 0.14);
-      color: #94A3B8;
+      background: rgba(148, 163, 184, 0.18);
+      color: #CBD5E1;
       border-radius: 50%;
       display: flex;
       align-items: center;
@@ -155,6 +171,11 @@
       cursor: pointer;
       flex-shrink: 0;
       margin-left: 4px;
+    }
+
+    .btn-clear-search:active {
+      background: rgba(239, 68, 68, 0.28);
+      color: #FCA5A5;
     }
 
     /* Area Tombol Utama (Scan Nota) */
@@ -289,7 +310,7 @@
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
       display: block;
-      padding: 2px 2px 24px;
+      padding: 2px 2px 20px;
     }
 
     .history-card {
@@ -478,6 +499,46 @@
 
     .btn-reset-search:active {
       transform: scale(0.97);
+    }
+
+    /* Area Tombol PDF di Paling Bawah */
+    .pdf-footer-bar {
+      display: none;
+      padding-top: 10px;
+      padding-bottom: 2px;
+      border-top: 1px solid rgba(148, 163, 184, 0.18);
+      flex-shrink: 0;
+    }
+
+    .pdf-footer-bar.active {
+      display: block;
+    }
+
+    .btn-pdf-export {
+      width: 100%;
+      padding: 12px 14px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #DC2626, #EF4444);
+      color: #FFFFFF;
+      font-size: 13.5px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(239, 68, 68, 0.3);
+    }
+
+    .btn-pdf-export svg {
+      margin-right: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn-pdf-export:active {
+      transform: scale(0.98);
     }
 
     /* Loading Overlay Memutar */
@@ -776,6 +837,122 @@
       opacity: 0.5;
       cursor: not-allowed;
     }
+
+    /* Area Khusus Cetak / Ekspor PDF (Tersembunyi di Layar HP) */
+    .print-report {
+      display: none;
+    }
+
+    @media print {
+      @page {
+        margin: 12mm;
+      }
+
+      html, body {
+        height: auto !important;
+        min-height: 0 !important;
+        overflow: visible !important;
+        background: #FFFFFF !important;
+        color: #0F172A !important;
+        display: block !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .app-shell,
+      .loading-overlay,
+      .photo-modal,
+      .edit-modal {
+        display: none !important;
+      }
+
+      .print-report {
+        display: block !important;
+        width: 100%;
+        color: #0F172A;
+      }
+
+      .print-header {
+        border-bottom: 2px solid #0F172A;
+        padding-bottom: 8px;
+        margin-bottom: 14px;
+      }
+
+      .print-title {
+        font-size: 17px;
+        font-weight: 800;
+        letter-spacing: 0.5px;
+      }
+
+      .print-meta {
+        margin-top: 4px;
+        font-size: 11px;
+        color: #475569;
+      }
+
+      .print-card {
+        border: 1px solid #CBD5E1;
+        border-radius: 8px;
+        padding: 10px 12px;
+        margin-bottom: 12px;
+        page-break-inside: avoid;
+        break-inside: avoid;
+      }
+
+      .print-card-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        border-bottom: 1px solid #E2E8F0;
+        padding-bottom: 6px;
+        margin-bottom: 7px;
+      }
+
+      .print-name {
+        font-size: 13.5px;
+        font-weight: 800;
+      }
+
+      .print-date {
+        font-size: 11px;
+        font-weight: 700;
+        color: #0369A1;
+      }
+
+      .print-row {
+        font-size: 11.5px;
+        margin-bottom: 4px;
+        line-height: 1.4;
+      }
+
+      .print-label {
+        font-weight: 700;
+        color: #334155;
+      }
+
+      .print-box {
+        margin-top: 6px;
+        padding: 7px 9px;
+        background: #F8FAFC;
+        border: 1px solid #E2E8F0;
+        border-radius: 6px;
+        font-size: 11.5px;
+        line-height: 1.5;
+      }
+
+      .print-box-title {
+        font-size: 10.5px;
+        font-weight: 800;
+        color: #475569;
+        text-transform: uppercase;
+        margin-bottom: 4px;
+      }
+
+      .print-jasa {
+        color: #DC2626 !important;
+        font-weight: 700;
+      }
+    }
   </style>
 </head>
 <body>
@@ -860,6 +1037,9 @@
     </div>
   </div>
 
+  <!-- AREA KHUSUS CETAK / SIMPAN PDF -->
+  <div class="print-report" id="printReportArea"></div>
+
   <div class="app-shell">
     <!-- HEADER -->
     <header class="topbar">
@@ -870,6 +1050,7 @@
       </button>
 
       <div class="topbar-center">
+        <!-- Kotak panjang terlihat seperti tempat isian -->
         <button type="button" class="page-title-btn" id="titleSearchTrigger" title="Ketuk untuk mencari nama, alamat, atau motor">
           HISTORI SERVICE
         </button>
@@ -879,7 +1060,7 @@
             type="search"
             id="inputCariRiwayat"
             class="header-search-input"
-            placeholder="Cari nama, alamat, atau motor..."
+            placeholder="Cari nama, alamat, motor..."
             autocomplete="off"
             enterkeyhint="search"
           >
@@ -892,7 +1073,8 @@
         </div>
       </div>
 
-      <button type="button" class="btn-icon btn-search-top" id="btnriwayat" title="Cari Riwayat" aria-label="Cari Riwayat">
+      <!-- Disable secara default sampai kotak HISTORI SERVICE diklik -->
+      <button type="button" class="btn-icon btn-search-top" id="btnriwayat" title="Cari Riwayat" aria-label="Cari Riwayat" disabled>
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="11" cy="11" r="7"></circle>
           <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
@@ -922,6 +1104,19 @@
         <div class="empty-state">Menghubungkan ke Google Sheets...</div>
       </div>
     </section>
+
+    <!-- TOMBOL PDF DI PALING BAWAH (Muncul saat btncari diklik, hilang saat klik X) -->
+    <div class="pdf-footer-bar" id="pdfFooterBar">
+      <button type="button" class="btn-pdf-export" id="btnExportPdf">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+          <polyline points="14 2 14 8 20 8"></polyline>
+          <line x1="16" y1="13" x2="8" y2="13"></line>
+          <line x1="16" y1="17" x2="8" y2="17"></line>
+        </svg>
+        <span>PDF</span>
+      </button>
+    </div>
   </div>
 
   <script src="./config.js"></script>
@@ -937,6 +1132,9 @@
     const historyList = document.getElementById('historyList');
     const dataCount = document.getElementById('dataCount');
     const sectionTitleText = document.getElementById('sectionTitleText');
+    const pdfFooterBar = document.getElementById('pdfFooterBar');
+    const btnExportPdf = document.getElementById('btnExportPdf');
+    const printReportArea = document.getElementById('printReportArea');
 
     const loadingOverlay = document.getElementById('loadingOverlay');
     const loadingText = document.getElementById('loadingText');
@@ -979,7 +1177,9 @@
     let activePhotoRequestId = 0;
     let allHeaders = [];
     let allRows = [];
+    let currentFilteredRows = [];
     let rowsByNumber = {};
+    let isPdfModeActive = false;
     let editingRowNumber = null;
     let isSavingEdit = false;
     let activeEditField = null;
@@ -1030,7 +1230,8 @@
       return '';
     }
 
-    function formatRincianHtml(rawText, highlightMerah) {
+    function formatRincianHtml(rawText, highlightMerah, redClassName) {
+      const cls = redClassName || 'line-jasa';
       const lines = String(rawText || '').split(/\r?\n/);
       return lines.map((line) => {
         const clean = line.trim();
@@ -1038,27 +1239,37 @@
         const lower = clean.toLowerCase();
         const isMerah = highlightMerah && KATA_KUNCI_MERAH.some((kw) => lower.indexOf(kw) !== -1);
         return isMerah
-          ? '<div class="line-jasa">' + escapeHtml(clean) + '</div>'
+          ? '<div class="' + cls + '">' + escapeHtml(clean) + '</div>'
           : '<div>' + escapeHtml(clean) + '</div>';
       }).join('');
     }
 
+    function syncPdfButtonVisibility() {
+      const hasQuery = inputCariRiwayat.value.trim() !== '';
+      if (isPdfModeActive && hasQuery && currentFilteredRows.length > 0) {
+        pdfFooterBar.classList.add('active');
+      } else {
+        pdfFooterBar.classList.remove('active');
+      }
+    }
+
     // =====================================================================
-    // FUNGSI PENCARIAN STABIL (KHUSUS 3 KOLOM: NAMA, ALAMAT, TYPE MOTOR)
+    // FUNGSI PENCARIAN (KHUSUS 3 KOLOM: NAMA, ALAMAT, TYPE MOTOR)
     // =====================================================================
     function applySearchFilter() {
       const rawQuery = inputCariRiwayat.value.trim();
 
       if (!rawQuery) {
+        currentFilteredRows = allRows.slice();
         sectionTitleText.textContent = 'Data Riwayat Costumer';
-        renderRows(allHeaders, allRows, '');
+        renderRows(allHeaders, currentFilteredRows, '');
+        syncPdfButtonVisibility();
         return;
       }
 
-      // Mendukung pencarian multi-kata (misal: "hadi vario" atau "pabuaran beat")
       const terms = rawQuery.toLowerCase().split(/\s+/).filter(Boolean);
 
-      const filtered = allRows.filter((item) => {
+      currentFilteredRows = allRows.filter((item) => {
         const vals = item.values || [];
         const nama   = String(vals[1] || '').toLowerCase(); // Kolom B: Nama
         const alamat = String(vals[2] || '').toLowerCase(); // Kolom C: Alamat
@@ -1069,68 +1280,142 @@
       });
 
       sectionTitleText.textContent = 'Hasil Pencarian';
-      renderRows(allHeaders, filtered, rawQuery);
+      renderRows(allHeaders, currentFilteredRows, rawQuery);
+      syncPdfButtonVisibility();
     }
 
+    // Klik kotak panjang "HISTORI SERVICE" -> aktifkan input & enable btncari
     function openHeaderSearch() {
       titleSearchTrigger.style.display = 'none';
       headerSearchWrap.classList.add('active');
+      btnriwayat.disabled = false;
+      setBanner('', '');
       inputCariRiwayat.focus();
     }
 
+    // Klik tombol X -> tutup input, disable btncari lagi, dan hilangkan tombol PDF
     function closeHeaderSearch() {
       inputCariRiwayat.value = '';
       headerSearchWrap.classList.remove('active');
-      titleSearchTrigger.style.display = 'block';
+      titleSearchTrigger.style.display = 'flex';
+      btnriwayat.disabled = true;
+      isPdfModeActive = false;
+      pdfFooterBar.classList.remove('active');
+      setBanner('', '');
       applySearchFilter();
+    }
+
+    // Klik tombol Cari (Lup) saat aktif -> kunci hasil & munculkan tombol PDF di bawah
+    function confirmSearchForPdf() {
+      if (btnriwayat.disabled) return;
+      const keyword = inputCariRiwayat.value.trim();
+      if (!keyword) {
+        isPdfModeActive = false;
+        syncPdfButtonVisibility();
+        setBanner('Ketik nama, alamat, atau type motor terlebih dahulu.', 'info');
+        inputCariRiwayat.focus();
+        return;
+      }
+
+      inputCariRiwayat.blur();
+      setBanner('', '');
+      isPdfModeActive = true;
+      applySearchFilter();
+
+      if (!currentFilteredRows.length) {
+        setBanner('Tidak ada data yang cocok untuk "' + keyword + '".', 'info');
+      }
     }
 
     titleSearchTrigger.addEventListener('click', openHeaderSearch);
     btnCloseSearch.addEventListener('click', closeHeaderSearch);
+    btnriwayat.addEventListener('click', confirmSearchForPdf);
 
-    // Filter real-time saat mengetik
-    inputCariRiwayat.addEventListener('input', applySearchFilter);
+    // Filter real-time saat mengetik; tombol PDF menunggu konfirmasi klik btncari
+    inputCariRiwayat.addEventListener('input', () => {
+      isPdfModeActive = false;
+      setBanner('', '');
+      applySearchFilter();
+    });
 
-    // Tekan Enter di keyboard HP -> jalankan pencarian & sembunyikan keyboard
+    // Tekan Enter di keyboard HP -> sama seperti klik btncari
     inputCariRiwayat.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') {
         e.preventDefault();
-        applySearchFilter();
-        inputCariRiwayat.blur();
+        confirmSearchForPdf();
       }
     });
 
-    // Tutup kotak cari hanya jika kosong dan user tidak sedang menekan tombol X atau Lup
-    inputCariRiwayat.addEventListener('blur', (e) => {
-      if (e.relatedTarget === btnCloseSearch || e.relatedTarget === btnriwayat) {
+    // =====================================================================
+    // EKSPOR / CETAK PDF DARI HASIL PENCARIAN
+    // =====================================================================
+    function exportFilteredToPdf() {
+      if (!currentFilteredRows.length) {
+        setBanner('Tidak ada data untuk dijadikan PDF.', 'info');
         return;
       }
+
+      const keyword = inputCariRiwayat.value.trim().toUpperCase();
+      const nowStr = new Date().toLocaleString('id-ID', {
+        day: '2-digit', month: '2-digit', year: 'numeric',
+        hour: '2-digit', minute: '2-digit'
+      });
+
+      const cardsHtml = currentFilteredRows.map((item, idx) => {
+        const vals = item.values || [];
+        const tgl     = toUpperClean(vals[0]) || '-';
+        const nama    = toUpperClean(vals[1]) || '-';
+        const alamat  = toUpperClean(vals[2]) || '-';
+        const motor   = toUpperClean(vals[3]) || '-';
+        const rincian = String(vals[4] || '').trim();
+        const garansi = String(vals[5] || '-').trim() || '-';
+        const saran   = String(vals[6] || '-').trim() || '-';
+
+        return (
+          '<div class="print-card">' +
+            '<div class="print-card-head">' +
+              '<div class="print-name">' + (idx + 1) + '. ' + escapeHtml(nama) + '</div>' +
+              '<div class="print-date">' + escapeHtml(tgl) + '</div>' +
+            '</div>' +
+            '<div class="print-row"><span class="print-label">Type Motor: </span>' + escapeHtml(motor) + '</div>' +
+            '<div class="print-row"><span class="print-label">Alamat: </span>' + escapeHtml(alamat) + '</div>' +
+            '<div class="print-row"><span class="print-label">Garansi: </span>' + escapeHtml(garansi) + '</div>' +
+            (rincian
+              ? '<div class="print-box">' +
+                  '<div class="print-box-title">Rincian Part, Oli, Jasa &amp; Total</div>' +
+                  formatRincianHtml(rincian, true, 'print-jasa') +
+                '</div>'
+              : '') +
+            (saran && saran !== '-'
+              ? '<div class="print-box">' +
+                  '<div class="print-box-title">Saran / Rekomendasi Mekanik</div>' +
+                  formatRincianHtml(saran, false, '') +
+                '</div>'
+              : '') +
+          '</div>'
+        );
+      }).join('');
+
+      printReportArea.innerHTML =
+        '<div class="print-header">' +
+          '<div class="print-title">RIWAYAT SERVICE CUSTOMER</div>' +
+          '<div class="print-meta">Pencarian: <b>' + escapeHtml(keyword || 'SEMUA') + '</b> &bull; Total: <b>' + currentFilteredRows.length + ' Data</b> &bull; Dicetak: ' + escapeHtml(nowStr) + '</div>' +
+        '</div>' +
+        cardsHtml;
+
+      const originalTitle = document.title;
+      const safeFileSuffix = keyword.replace(/[^A-Z0-9]+/g, '_').replace(/^_+|_+$/g, '') || 'CUSTOMER';
+      document.title = 'Riwayat_Service_' + safeFileSuffix;
+
       setTimeout(() => {
-        if (
-          inputCariRiwayat.value.trim() === '' &&
-          document.activeElement !== inputCariRiwayat &&
-          document.activeElement !== btnCloseSearch &&
-          document.activeElement !== btnriwayat
-        ) {
-          headerSearchWrap.classList.remove('active');
-          titleSearchTrigger.style.display = 'block';
-        }
-      }, 160);
-    });
+        window.print();
+        setTimeout(() => {
+          document.title = originalTitle;
+        }, 500);
+      }, 120);
+    }
 
-    // Tombol Lup: buka kotak cari jika tertutup; jika sudah terbuka, saring & tutup keyboard
-    btnriwayat.addEventListener('click', () => {
-      if (!headerSearchWrap.classList.contains('active')) {
-        openHeaderSearch();
-        return;
-      }
-      if (inputCariRiwayat.value.trim() === '') {
-        inputCariRiwayat.focus();
-      } else {
-        applySearchFilter();
-        inputCariRiwayat.blur();
-      }
-    });
+    btnExportPdf.addEventListener('click', exportFilteredToPdf);
 
     // =====================================================================
     // Paksa HURUF BESAR otomatis saat edit 4 kolom khusus
@@ -1531,7 +1816,6 @@
           rowsByNumber[String(item.row_number)] = item;
         });
 
-        // Tetap pertahankan filter pencarian jika user baru saja selesai Edit
         applySearchFilter();
 
         if (successNotice) {
