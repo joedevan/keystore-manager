@@ -133,7 +133,7 @@
       border: none;
       outline: none;
       color: #F8FAFC;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 500;
     }
 
@@ -324,7 +324,6 @@
       line-height: 1.3;
     }
 
-    /* Tombol Edit di tengah antara Nama dan Hari/Tanggal */
     .btn-edit-card {
       display: inline-flex;
       align-items: center;
@@ -463,6 +462,22 @@
     .empty-state strong {
       margin-bottom: 6px;
       color: #E2E8F0;
+    }
+
+    .btn-reset-search {
+      margin-top: 12px;
+      padding: 8px 14px;
+      border-radius: 9px;
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      background: rgba(56, 189, 248, 0.14);
+      color: #7DD3FC;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-reset-search:active {
+      transform: scale(0.97);
     }
 
     /* Loading Overlay Memutar */
@@ -813,8 +828,8 @@
         </div>
 
         <div class="edit-form-group">
-          <label class="edit-form-label" for="editAlamat">Alamat & No. HP</label>
-          <input type="text" id="editAlamat" class="edit-input force-upper" placeholder="ALAMAT / NOMOR TELEPON">
+          <label class="edit-form-label" for="editAlamat">Alamat</label>
+          <input type="text" id="editAlamat" class="edit-input force-upper" placeholder="ALAMAT CUSTOMER">
         </div>
 
         <div class="edit-form-group">
@@ -855,17 +870,18 @@
       </button>
 
       <div class="topbar-center">
-        <button type="button" class="page-title-btn" id="titleSearchTrigger" title="Ketuk untuk mencari nama costumer">
+        <button type="button" class="page-title-btn" id="titleSearchTrigger" title="Ketuk untuk mencari nama, alamat, atau motor">
           HISTORI SERVICE
         </button>
 
         <div class="header-search-wrap" id="headerSearchWrap">
           <input
-            type="text"
+            type="search"
             id="inputCariRiwayat"
             class="header-search-input"
-            placeholder="Cari nama (misal: hadi)..."
+            placeholder="Cari nama, alamat, atau motor..."
             autocomplete="off"
+            enterkeyhint="search"
           >
           <button type="button" class="btn-clear-search" id="btnCloseSearch" title="Tutup Pencarian" aria-label="Tutup Pencarian">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
@@ -898,7 +914,7 @@
     <!-- DAFTAR DATA RIWAYAT COSTUMER -->
     <section class="data-section">
       <div class="section-head">
-        <span class="section-title">Data Riwayat Costumer</span>
+        <span class="section-title" id="sectionTitleText">Data Riwayat Costumer</span>
         <span class="count-pill" id="dataCount">0 Data</span>
       </div>
 
@@ -920,6 +936,7 @@
     const statusBanner = document.getElementById('statusBanner');
     const historyList = document.getElementById('historyList');
     const dataCount = document.getElementById('dataCount');
+    const sectionTitleText = document.getElementById('sectionTitleText');
 
     const loadingOverlay = document.getElementById('loadingOverlay');
     const loadingText = document.getElementById('loadingText');
@@ -951,6 +968,7 @@
     const headerSearchWrap = document.getElementById('headerSearchWrap');
     const inputCariRiwayat = document.getElementById('inputCariRiwayat');
     const btnCloseSearch = document.getElementById('btnCloseSearch');
+    const btnriwayat = document.getElementById('btnriwayat');
 
     const KATA_KUNCI_MERAH = [
       'pasang', 'jasa', 'ongkos', 'service', 'servis', 'ganti',
@@ -959,6 +977,8 @@
     ];
 
     let activePhotoRequestId = 0;
+    let allHeaders = [];
+    let allRows = [];
     let rowsByNumber = {};
     let editingRowNumber = null;
     let isSavingEdit = false;
@@ -1023,7 +1043,98 @@
       }).join('');
     }
 
+    // =====================================================================
+    // FUNGSI PENCARIAN STABIL (KHUSUS 3 KOLOM: NAMA, ALAMAT, TYPE MOTOR)
+    // =====================================================================
+    function applySearchFilter() {
+      const rawQuery = inputCariRiwayat.value.trim();
+
+      if (!rawQuery) {
+        sectionTitleText.textContent = 'Data Riwayat Costumer';
+        renderRows(allHeaders, allRows, '');
+        return;
+      }
+
+      // Mendukung pencarian multi-kata (misal: "hadi vario" atau "pabuaran beat")
+      const terms = rawQuery.toLowerCase().split(/\s+/).filter(Boolean);
+
+      const filtered = allRows.filter((item) => {
+        const vals = item.values || [];
+        const nama   = String(vals[1] || '').toLowerCase(); // Kolom B: Nama
+        const alamat = String(vals[2] || '').toLowerCase(); // Kolom C: Alamat
+        const motor  = String(vals[3] || '').toLowerCase(); // Kolom D: Type Motor
+        const combined = nama + ' ' + alamat + ' ' + motor;
+
+        return terms.every((term) => combined.indexOf(term) !== -1);
+      });
+
+      sectionTitleText.textContent = 'Hasil Pencarian';
+      renderRows(allHeaders, filtered, rawQuery);
+    }
+
+    function openHeaderSearch() {
+      titleSearchTrigger.style.display = 'none';
+      headerSearchWrap.classList.add('active');
+      inputCariRiwayat.focus();
+    }
+
+    function closeHeaderSearch() {
+      inputCariRiwayat.value = '';
+      headerSearchWrap.classList.remove('active');
+      titleSearchTrigger.style.display = 'block';
+      applySearchFilter();
+    }
+
+    titleSearchTrigger.addEventListener('click', openHeaderSearch);
+    btnCloseSearch.addEventListener('click', closeHeaderSearch);
+
+    // Filter real-time saat mengetik
+    inputCariRiwayat.addEventListener('input', applySearchFilter);
+
+    // Tekan Enter di keyboard HP -> jalankan pencarian & sembunyikan keyboard
+    inputCariRiwayat.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        applySearchFilter();
+        inputCariRiwayat.blur();
+      }
+    });
+
+    // Tutup kotak cari hanya jika kosong dan user tidak sedang menekan tombol X atau Lup
+    inputCariRiwayat.addEventListener('blur', (e) => {
+      if (e.relatedTarget === btnCloseSearch || e.relatedTarget === btnriwayat) {
+        return;
+      }
+      setTimeout(() => {
+        if (
+          inputCariRiwayat.value.trim() === '' &&
+          document.activeElement !== inputCariRiwayat &&
+          document.activeElement !== btnCloseSearch &&
+          document.activeElement !== btnriwayat
+        ) {
+          headerSearchWrap.classList.remove('active');
+          titleSearchTrigger.style.display = 'block';
+        }
+      }, 160);
+    });
+
+    // Tombol Lup: buka kotak cari jika tertutup; jika sudah terbuka, saring & tutup keyboard
+    btnriwayat.addEventListener('click', () => {
+      if (!headerSearchWrap.classList.contains('active')) {
+        openHeaderSearch();
+        return;
+      }
+      if (inputCariRiwayat.value.trim() === '') {
+        inputCariRiwayat.focus();
+      } else {
+        applySearchFilter();
+        inputCariRiwayat.blur();
+      }
+    });
+
+    // =====================================================================
     // Paksa HURUF BESAR otomatis saat edit 4 kolom khusus
+    // =====================================================================
     [editTanggal, editNama, editAlamat, editMotor].forEach((el) => {
       el.addEventListener('input', () => {
         const start = el.selectionStart;
@@ -1263,44 +1374,31 @@
       if (e.target === photoModal) closePhotoModal();
     });
 
-    function openHeaderSearch() {
-      titleSearchTrigger.style.display = 'none';
-      headerSearchWrap.classList.add('active');
-      inputCariRiwayat.focus();
-    }
-
-    function closeHeaderSearch() {
-      inputCariRiwayat.value = '';
-      headerSearchWrap.classList.remove('active');
-      titleSearchTrigger.style.display = 'block';
-    }
-
-    titleSearchTrigger.addEventListener('click', openHeaderSearch);
-    btnCloseSearch.addEventListener('click', closeHeaderSearch);
-
-    inputCariRiwayat.addEventListener('blur', () => {
-      setTimeout(() => {
-        if (inputCariRiwayat.value.trim() === '' && document.activeElement !== btnCloseSearch) {
-          closeHeaderSearch();
-        }
-      }, 160);
-    });
-
-    function renderRows(headers, rows) {
-      dataCount.textContent = rows.length + ' Data';
-      rowsByNumber = {};
+    function renderRows(headers, rows, activeQuery) {
+      const queryStr = String(activeQuery || '').trim();
+      dataCount.textContent = queryStr
+        ? rows.length + ' / ' + allRows.length + ' Data'
+        : rows.length + ' Data';
 
       if (!rows.length) {
-        historyList.innerHTML =
-          '<div class="empty-state">' +
-            '<strong>Belum ada data riwayat costumer.</strong>' +
-            '<span>Sheet <b>historiservice</b> sudah siap digunakan. Data yang tersimpan nanti akan otomatis tampil di sini.</span>' +
-          '</div>';
+        if (queryStr) {
+          historyList.innerHTML =
+            '<div class="empty-state">' +
+              '<strong>Data tidak ditemukan.</strong>' +
+              '<span>Tidak ada Nama, Alamat, atau Type Motor yang cocok dengan <b>"' + escapeHtml(queryStr) + '"</b>.</span>' +
+              '<button type="button" class="btn-reset-search" id="btnResetSearchEmpty">Tampilkan Semua Data</button>' +
+            '</div>';
+        } else {
+          historyList.innerHTML =
+            '<div class="empty-state">' +
+              '<strong>Belum ada data riwayat costumer.</strong>' +
+              '<span>Sheet <b>historiservice</b> sudah siap digunakan. Data yang tersimpan nanti akan otomatis tampil di sini.</span>' +
+            '</div>';
+        }
         return;
       }
 
       const html = rows.map((item) => {
-        rowsByNumber[String(item.row_number)] = item;
         const vals = item.values || [];
         const colTanggal = String(vals[0] || '-').toUpperCase();
         const colNama = String(vals[1] || ('COSTUMER #' + item.row_number)).toUpperCase();
@@ -1376,8 +1474,13 @@
       historyList.scrollTop = 0;
     }
 
-    // Delegasi klik tombol "Edit" dan "Lihat Foto Nota" pada setiap kartu
+    // Delegasi klik tombol "Edit", "Lihat Foto Nota", dan "Tampilkan Semua Data"
     historyList.addEventListener('click', (e) => {
+      if (e.target.closest('#btnResetSearchEmpty')) {
+        closeHeaderSearch();
+        return;
+      }
+
       const editBtn = e.target.closest('.btn-edit-card');
       if (editBtn) {
         const rowNum = editBtn.getAttribute('data-edit-row');
@@ -1421,7 +1524,15 @@
           throw new Error(res.message || 'Gagal memuat data.');
         }
 
-        renderRows(res.headers || [], res.rows || []);
+        allHeaders = res.headers || [];
+        allRows = res.rows || [];
+        rowsByNumber = {};
+        allRows.forEach((item) => {
+          rowsByNumber[String(item.row_number)] = item;
+        });
+
+        // Tetap pertahankan filter pencarian jika user baru saja selesai Edit
+        applySearchFilter();
 
         if (successNotice) {
           setBanner(successNotice, 'success');
@@ -1448,15 +1559,6 @@
 
     document.getElementById('btnscannota').addEventListener('click', () => {
       window.location.href = './AINotaScaning.html';
-    });
-
-    document.getElementById('btnriwayat').addEventListener('click', () => {
-      const keyword = inputCariRiwayat.value.trim();
-      if (keyword) {
-        setBanner('Fungsi pencarian "' + keyword + '" siap diprogram pada tahap berikutnya.', 'info');
-      } else {
-        setBanner('Tombol cari (Lup) siap diprogram. Ketuk teks HISTORI SERVICE untuk mengetik nama.', 'info');
-      }
     });
 
     loadHistoriservice();
