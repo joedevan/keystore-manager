@@ -153,7 +153,7 @@
       padding-bottom: 180px;
     }
 
-    /* Kartu Bagian (pakai margin anak agar konsisten di semua browser HP) */
+    /* Kartu Bagian */
     .panel-card {
       background: rgba(17, 34, 64, 0.88);
       border: 1px solid rgba(148, 163, 184, 0.22);
@@ -431,7 +431,7 @@
       min-height: 76px;
     }
 
-    /* Loading Overlay Memutar untuk seluruh proses */
+    /* Loading Overlay Memutar */
     .loading-overlay {
       position: fixed;
       inset: 0;
@@ -491,7 +491,7 @@
       to { transform: rotate(360deg); }
     }
 
-    /* Popup Peringatan Khusus Jalur Galeri */
+    /* Popup Peringatan (Galeri & Duplikat) */
     .notice-modal {
       position: fixed;
       inset: 0;
@@ -510,13 +510,17 @@
 
     .notice-card {
       width: 100%;
-      max-width: 340px;
+      max-width: 350px;
       background: #112240;
       border: 1px solid rgba(34, 197, 94, 0.45);
       border-radius: 16px;
       padding: 20px 18px;
       text-align: center;
       box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
+    }
+
+    .notice-card.warning {
+      border-color: rgba(245, 158, 11, 0.55);
     }
 
     .notice-badge {
@@ -530,6 +534,12 @@
       font-weight: 800;
       letter-spacing: 0.4px;
       text-transform: uppercase;
+    }
+
+    .notice-badge.warning {
+      background: rgba(245, 158, 11, 0.16);
+      border-color: rgba(245, 158, 11, 0.48);
+      color: #FCD34D;
     }
 
     .notice-title {
@@ -558,6 +568,36 @@
       word-break: break-all;
     }
 
+    .dup-summary-box {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #081221;
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      text-align: left;
+      font-size: 12px;
+      line-height: 1.55;
+      color: #E2E8F0;
+    }
+
+    .dup-summary-row {
+      margin-bottom: 4px;
+    }
+
+    .dup-summary-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .dup-summary-label {
+      color: #94A3B8;
+      font-weight: 600;
+    }
+
+    .dup-summary-val {
+      color: #FCD34D;
+      font-weight: 700;
+    }
+
     .notice-tip {
       margin-top: 10px;
       font-size: 11px;
@@ -582,6 +622,58 @@
 
     .btn-notice-ok:active {
       transform: scale(0.98);
+    }
+
+    .dup-btn-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      grid-column-gap: 10px;
+      column-gap: 10px;
+      margin-top: 16px;
+    }
+
+    .btn-dup-cek {
+      padding: 11px 8px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #0284C7, #38BDF8);
+      color: #061325;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .btn-dup-force {
+      padding: 11px 8px;
+      border-radius: 10px;
+      border: 1px solid rgba(245, 158, 11, 0.5);
+      background: rgba(245, 158, 11, 0.14);
+      color: #FCD34D;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .btn-dup-cek:active,
+    .btn-dup-force:active {
+      transform: scale(0.97);
+    }
+
+    .btn-dup-back {
+      width: 100%;
+      margin-top: 10px;
+      padding: 8px;
+      border: none;
+      background: transparent;
+      color: #94A3B8;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-decoration: underline;
+      cursor: pointer;
     }
 
     .hidden-file,
@@ -614,6 +706,42 @@
         Tips: Gunakan tombol <b>Kamera</b> lain kali agar foto tidak tersimpan di memori HP.
       </div>
       <button type="button" class="btn-notice-ok" id="btnOkGalleryNotice">OK, Mengerti</button>
+    </div>
+  </div>
+
+  <!-- POPUP PERINGATAN DATA DUPLIKAT (3 KOLOM KUNCI) -->
+  <div class="notice-modal" id="duplicateModal" role="dialog" aria-modal="true">
+    <div class="notice-card warning">
+      <div class="notice-badge warning">Data Sudah Ada</div>
+      <div class="notice-title">Nota Terdeteksi Duplikat</div>
+      <div class="notice-desc">
+        Data nota berikut sudah tercatat di riwayat. Silakan cek data di pencarian untuk melihat atau menyesuaikan:
+      </div>
+
+      <div class="dup-summary-box">
+        <div class="dup-summary-row">
+          <span class="dup-summary-label">Tanggal: </span>
+          <span class="dup-summary-val" id="dupTanggal">-</span>
+        </div>
+        <div class="dup-summary-row">
+          <span class="dup-summary-label">Nama: </span>
+          <span class="dup-summary-val" id="dupNama">-</span>
+        </div>
+        <div class="dup-summary-row">
+          <span class="dup-summary-label">Motor: </span>
+          <span class="dup-summary-val" id="dupMotor">-</span>
+        </div>
+      </div>
+
+      <div class="notice-tip" id="dupPhotoTip">
+        Silakan hapus foto nota di HP secara manual jika diambil dari Galeri.
+      </div>
+
+      <div class="dup-btn-grid">
+        <button type="button" class="btn-dup-cek" id="btnDupBatalCek">Batal &amp; Cek Data</button>
+        <button type="button" class="btn-dup-force" id="btnDupTetapSimpan">Tetap Simpan</button>
+      </div>
+      <button type="button" class="btn-dup-back" id="btnDupTutupRevisi">Kembali Edit Form</button>
     </div>
   </div>
 
@@ -755,9 +883,19 @@
     const loadingOverlay = document.getElementById('loadingOverlay');
     const loadingText = document.getElementById('loadingText');
     const loadingSub = document.getElementById('loadingSub');
+
     const galleryNoticeModal = document.getElementById('galleryNoticeModal');
     const galleryFileName = document.getElementById('galleryFileName');
     const btnOkGalleryNotice = document.getElementById('btnOkGalleryNotice');
+
+    const duplicateModal = document.getElementById('duplicateModal');
+    const dupTanggal = document.getElementById('dupTanggal');
+    const dupNama = document.getElementById('dupNama');
+    const dupMotor = document.getElementById('dupMotor');
+    const dupPhotoTip = document.getElementById('dupPhotoTip');
+    const btnDupBatalCek = document.getElementById('btnDupBatalCek');
+    const btnDupTetapSimpan = document.getElementById('btnDupTetapSimpan');
+    const btnDupTutupRevisi = document.getElementById('btnDupTutupRevisi');
 
     const inputCamera = document.getElementById('inputCamera');
     const inputGallery = document.getElementById('inputGallery');
@@ -1123,8 +1261,24 @@
       }
     });
 
-    // SIMPAN NOTA FINAL
-    btnSimpan.addEventListener('click', async () => {
+    // Tampilkan Popup Peringatan Duplikat
+    function showDuplicateModal(existing) {
+      const info = existing || {};
+      dupTanggal.textContent = info.tanggal || toUpperClean(inputTanggal.value) || '-';
+      dupNama.textContent = info.nama || toUpperClean(inputNama.value) || '-';
+      dupMotor.textContent = info.typeMotor || toUpperClean(inputMotor.value) || '-';
+
+      if (photoSource === 'gallery') {
+        dupPhotoTip.textContent = 'Silakan hapus manual foto "' + (selectedFileName || 'dari Galeri') + '" di HP agar memori tidak penuh.';
+      } else {
+        dupPhotoTip.textContent = 'Foto dari Kamera tidak tersimpan di memori HP.';
+      }
+
+      duplicateModal.classList.add('active');
+    }
+
+    // SIMPAN NOTA FINAL (dengan opsi forceSave jika user menekan "Tetap Simpan")
+    async function prosesSimpanNota(forceSave) {
       if (isBusy) return;
 
       const nama = toUpperClean(inputNama.value);
@@ -1134,7 +1288,6 @@
         return;
       }
 
-      // Tutup keyboard HP terlebih dahulu sebelum loading muncul
       if (document.activeElement) {
         document.activeElement.blur();
       }
@@ -1143,7 +1296,12 @@
       btnSimpan.disabled = true;
       btnSimpan.textContent = 'Menyimpan Data & Foto...';
       setBanner('', '');
-      showLoading('Menyimpan Nota', 'Mengunggah foto ke Drive & menulis ke historiservice...');
+      showLoading(
+        forceSave ? 'Menyimpan Nota' : 'Memeriksa & Menyimpan Nota',
+        forceSave
+          ? 'Mengunggah foto ke Drive & menulis ke historiservice...'
+          : 'Mengecek duplikat, mengunggah foto & menulis ke historiservice...'
+      );
 
       try {
         const response = await fetch(APP_CONFIG.API_URL, {
@@ -1154,6 +1312,7 @@
             spreadsheet_id: ssId,
             file_name: userFileName,
             tanpaCooldown: true,
+            forceSave: Boolean(forceSave),
             tanggal: toUpperClean(inputTanggal.value) || getTanggalIndonesiaHariIni(),
             nama: nama || '-',
             alamat: toUpperClean(inputAlamat.value) || '-',
@@ -1170,6 +1329,18 @@
         }
 
         const res = await response.json();
+
+        // Jika terdeteksi duplikat (sebelum upload foto)
+        if (res.status === 'duplicate') {
+          hideLoading();
+          isBusy = false;
+          btnSimpan.disabled = false;
+          btnSimpan.textContent = 'Simpan Nota ke Histori Service';
+          setBanner('Data nota sudah ada di riwayat. Silakan cek data di pencarian.', 'error');
+          showDuplicateModal(res.existing);
+          return;
+        }
+
         if (res.status !== 'success') {
           throw new Error(res.message || 'Gagal menyimpan nota.');
         }
@@ -1193,6 +1364,23 @@
         btnSimpan.disabled = false;
         btnSimpan.textContent = 'Simpan Nota ke Histori Service';
       }
+    }
+
+    btnSimpan.addEventListener('click', () => prosesSimpanNota(false));
+
+    // Aksi Tombol Popup Duplikat
+    btnDupBatalCek.addEventListener('click', () => {
+      duplicateModal.classList.remove('active');
+      window.location.replace('./screenbtnhistoriservice.html?refresh=' + Date.now());
+    });
+
+    btnDupTetapSimpan.addEventListener('click', () => {
+      duplicateModal.classList.remove('active');
+      prosesSimpanNota(true);
+    });
+
+    btnDupTutupRevisi.addEventListener('click', () => {
+      duplicateModal.classList.remove('active');
     });
 
     // Tombol OK pada popup peringatan jalur Galeri
