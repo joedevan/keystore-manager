@@ -41,7 +41,6 @@
       padding: 12px 14px 10px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
       overflow: hidden;
     }
 
@@ -49,8 +48,8 @@
     .topbar {
       display: flex;
       align-items: center;
-      gap: 10px;
       padding-bottom: 10px;
+      margin-bottom: 12px;
       border-bottom: 1px solid rgba(148, 163, 184, 0.16);
       flex-shrink: 0;
     }
@@ -86,6 +85,7 @@
       min-width: 0;
       display: flex;
       align-items: center;
+      margin: 0 10px;
     }
 
     .page-title-btn {
@@ -159,7 +159,8 @@
 
     /* Area Tombol Utama (Scan Nota) */
     .action-area {
-      padding: 4px 4px 2px;
+      padding: 2px 4px 4px;
+      margin-bottom: 10px;
       flex-shrink: 0;
     }
 
@@ -173,7 +174,6 @@
       justify-content: center;
       align-items: center;
       text-align: center;
-      gap: 7px;
       overflow: hidden;
       transition: transform 0.12s, border-color 0.2s;
     }
@@ -203,6 +203,7 @@
 
     .slot-label {
       flex-shrink: 0;
+      margin-top: 7px;
       font-size: 11px;
       font-weight: 700;
       letter-spacing: 0.4px;
@@ -215,6 +216,7 @@
     .status-banner {
       display: none;
       padding: 9px 12px;
+      margin-bottom: 10px;
       border-radius: 10px;
       font-size: 12px;
       font-weight: 600;
@@ -249,7 +251,6 @@
       min-height: 0;
       display: flex;
       flex-direction: column;
-      gap: 10px;
       padding-top: 12px;
       border-top: 1px solid rgba(148, 163, 184, 0.16);
       overflow: hidden;
@@ -260,6 +261,7 @@
       justify-content: space-between;
       align-items: center;
       padding: 0 2px;
+      margin-bottom: 10px;
       flex-shrink: 0;
     }
 
@@ -298,50 +300,80 @@
       margin-bottom: 12px;
       display: flex;
       flex-direction: column;
-      gap: 9px;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
     }
 
+    /* Baris Atas Kartu: [NAMA (kiri)] [BTN EDIT (tengah)] [TANGGAL (kanan)] */
     .card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-      padding-bottom: 8px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto auto;
+      grid-column-gap: 8px;
+      column-gap: 8px;
+      align-items: center;
+      padding-bottom: 9px;
+      margin-bottom: 9px;
       border-bottom: 1px solid rgba(148, 163, 184, 0.16);
     }
 
     .card-customer {
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 800;
       color: #F8FAFC;
-      letter-spacing: 0.3px;
+      letter-spacing: 0.2px;
       word-break: break-word;
+      line-height: 1.3;
+    }
+
+    /* Tombol Edit di tengah antara Nama dan Hari/Tanggal */
+    .btn-edit-card {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      color: #7DD3FC;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      cursor: pointer;
+      white-space: nowrap;
+      justify-self: center;
+    }
+
+    .btn-edit-card svg {
+      margin-right: 5px;
+      flex-shrink: 0;
+    }
+
+    .btn-edit-card:active {
+      background: rgba(56, 189, 248, 0.28);
+      transform: scale(0.95);
     }
 
     .card-date {
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 700;
       color: #38BDF8;
       background: rgba(56, 189, 248, 0.12);
       border: 1px solid rgba(56, 189, 248, 0.25);
-      padding: 3px 7px;
+      padding: 4px 7px;
       border-radius: 6px;
       white-space: nowrap;
-      flex-shrink: 0;
+      justify-self: end;
     }
 
     .card-fields {
       display: flex;
       flex-direction: column;
-      gap: 7px;
     }
 
     .field-row {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 12px;
+      margin-bottom: 7px;
       font-size: 12px;
       line-height: 1.4;
     }
@@ -350,6 +382,7 @@
       color: #94A3B8;
       font-weight: 600;
       flex-shrink: 0;
+      margin-right: 12px;
     }
 
     .field-val {
@@ -362,8 +395,8 @@
     .field-block {
       display: flex;
       flex-direction: column;
-      gap: 5px;
       margin-top: 2px;
+      margin-bottom: 8px;
     }
 
     .field-block-label {
@@ -372,6 +405,7 @@
       color: #94A3B8;
       text-transform: uppercase;
       letter-spacing: 0.4px;
+      margin-bottom: 5px;
     }
 
     .field-block-box {
@@ -395,7 +429,6 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
       margin-top: 2px;
       padding: 9px 12px;
       border-radius: 9px;
@@ -425,14 +458,18 @@
       color: #94A3B8;
       font-size: 12.5px;
       line-height: 1.5;
-      gap: 8px;
+    }
+
+    .empty-state strong {
+      margin-bottom: 6px;
+      color: #E2E8F0;
     }
 
     /* Loading Overlay Memutar */
     .loading-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(6, 15, 29, 0.78);
+      background: rgba(6, 15, 29, 0.8);
       backdrop-filter: blur(3px);
       display: none;
       align-items: center;
@@ -456,7 +493,6 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: 12px;
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
     }
 
@@ -470,6 +506,7 @@
     }
 
     .loading-text {
+      margin-top: 12px;
       font-size: 13px;
       font-weight: 700;
       color: #F8FAFC;
@@ -477,6 +514,7 @@
     }
 
     .loading-sub {
+      margin-top: 6px;
       font-size: 11px;
       color: #94A3B8;
       line-height: 1.35;
@@ -487,8 +525,9 @@
       to { transform: rotate(360deg); }
     }
 
-    /* Popup Viewer Foto Nota (Hanya Lihat, Tanpa Link Drive / Email Developer) */
-    .photo-modal {
+    /* Popup Umum (Foto Nota & Form Edit) */
+    .photo-modal,
+    .edit-modal {
       position: fixed;
       inset: 0;
       background: rgba(4, 11, 22, 0.9);
@@ -497,19 +536,21 @@
       align-items: center;
       justify-content: center;
       z-index: 9998;
-      padding: 16px;
+      padding: 14px;
     }
 
-    .photo-modal.active {
+    .photo-modal.active,
+    .edit-modal.active {
       display: flex;
     }
 
-    .photo-modal-box {
+    .photo-modal-box,
+    .edit-modal-box {
       width: 100%;
       max-width: 440px;
-      max-height: 90dvh;
+      max-height: 92dvh;
       background: #112240;
-      border: 1px solid rgba(56, 189, 248, 0.35);
+      border: 1px solid rgba(56, 189, 248, 0.38);
       border-radius: 16px;
       display: flex;
       flex-direction: column;
@@ -517,23 +558,26 @@
       box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55);
     }
 
-    .photo-modal-head {
+    .photo-modal-head,
+    .edit-modal-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
       padding: 12px 14px;
       border-bottom: 1px solid rgba(148, 163, 184, 0.16);
       flex-shrink: 0;
     }
 
-    .photo-modal-title {
+    .photo-modal-title,
+    .edit-modal-title {
       font-size: 13px;
       font-weight: 800;
       color: #F8FAFC;
+      letter-spacing: 0.4px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      margin-right: 10px;
     }
 
     .btn-close-modal {
@@ -563,7 +607,6 @@
       align-items: center;
       justify-content: center;
       padding: 12px;
-      gap: 12px;
     }
 
     .photo-modal-img {
@@ -579,11 +622,14 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: 10px;
       color: #94A3B8;
       font-size: 12px;
       line-height: 1.45;
       padding: 16px;
+    }
+
+    .photo-modal-status span {
+      margin-top: 10px;
     }
 
     .photo-modal-error {
@@ -593,6 +639,127 @@
       text-align: center;
       padding: 16px;
       line-height: 1.5;
+    }
+
+    /* Isi Form Edit */
+    .edit-modal-body {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 12px 14px 120px;
+      background: #0B192C;
+    }
+
+    .edit-error-msg {
+      display: none;
+      padding: 9px 11px;
+      margin-bottom: 12px;
+      border-radius: 9px;
+      background: rgba(239, 68, 68, 0.16);
+      border: 1px solid rgba(239, 68, 68, 0.38);
+      color: #FCA5A5;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    .edit-form-group {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 12px;
+    }
+
+    .edit-form-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #CBD5E1;
+      margin-bottom: 5px;
+    }
+
+    .edit-input,
+    .edit-textarea {
+      width: 100%;
+      padding: 10px 11px;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: #112240;
+      color: #F8FAFC;
+      font-size: 13px;
+      line-height: 1.45;
+      outline: none;
+    }
+
+    .edit-input.force-upper {
+      text-transform: uppercase;
+    }
+
+    .edit-input:focus,
+    .edit-textarea:focus {
+      border-color: #38BDF8;
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.18);
+    }
+
+    .edit-textarea {
+      resize: vertical;
+      min-height: 115px;
+    }
+
+    .edit-textarea.short {
+      min-height: 74px;
+    }
+
+    /* Footer Popup Edit: Tombol Batal & Simpan */
+    .edit-modal-footer {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      grid-column-gap: 12px;
+      column-gap: 12px;
+      padding: 12px 14px;
+      border-top: 1px solid rgba(148, 163, 184, 0.16);
+      background: #112240;
+      flex-shrink: 0;
+    }
+
+    .btn-edit-cancel {
+      padding: 12px 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(248, 113, 113, 0.45);
+      background: rgba(239, 68, 68, 0.14);
+      color: #FCA5A5;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .btn-edit-cancel:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    .btn-edit-save {
+      padding: 12px 10px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #16A34A, #22C55E);
+      color: #052E16;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(34, 197, 94, 0.25);
+    }
+
+    .btn-edit-save:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    .btn-edit-cancel:disabled,
+    .btn-edit-save:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
     }
   </style>
 </head>
@@ -607,7 +774,7 @@
     </div>
   </div>
 
-  <!-- POPUP VIEWER FOTO NOTA (HANYA LIHAT, TANPA EMAIL DEVELOPER) -->
+  <!-- POPUP VIEWER FOTO NOTA -->
   <div class="photo-modal" id="photoModal" role="dialog" aria-modal="true" aria-labelledby="photoModalTitle">
     <div class="photo-modal-box">
       <div class="photo-modal-head">
@@ -621,6 +788,59 @@
         </div>
         <div class="photo-modal-error" id="photoModalError" style="display:none;"></div>
         <img id="photoModalImg" class="photo-modal-img" alt="Foto Nota">
+      </div>
+    </div>
+  </div>
+
+  <!-- POPUP EDIT DATA RIWAYAT SERVICE -->
+  <div class="edit-modal" id="editModal" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
+    <div class="edit-modal-box" id="editModalBox">
+      <div class="edit-modal-head">
+        <div class="edit-modal-title" id="editModalTitle">EDIT DATA SERVICE</div>
+      </div>
+
+      <div class="edit-modal-body" id="editModalBody">
+        <div class="edit-error-msg" id="editErrorMsg"></div>
+
+        <div class="edit-form-group">
+          <label class="edit-form-label" for="editTanggal">Hari / Tanggal</label>
+          <input type="text" id="editTanggal" class="edit-input force-upper" placeholder="CONTOH: MINGGU, 06/12/2026">
+        </div>
+
+        <div class="edit-form-group">
+          <label class="edit-form-label" for="editNama">Nama Customer</label>
+          <input type="text" id="editNama" class="edit-input force-upper" placeholder="NAMA PEMILIK MOTOR">
+        </div>
+
+        <div class="edit-form-group">
+          <label class="edit-form-label" for="editAlamat">Alamat & No. HP</label>
+          <input type="text" id="editAlamat" class="edit-input force-upper" placeholder="ALAMAT / NOMOR TELEPON">
+        </div>
+
+        <div class="edit-form-group">
+          <label class="edit-form-label" for="editMotor">Type Motor</label>
+          <input type="text" id="editMotor" class="edit-input force-upper" placeholder="CONTOH: VARIO 125">
+        </div>
+
+        <div class="edit-form-group">
+          <label class="edit-form-label" for="editPartJasa">Rincian Part, Oli, Jasa & Total</label>
+          <textarea id="editPartJasa" class="edit-textarea" placeholder="Rincian part, jasa, dan total..."></textarea>
+        </div>
+
+        <div class="edit-form-group">
+          <label class="edit-form-label" for="editGaransi">Garansi</label>
+          <input type="text" id="editGaransi" class="edit-input" placeholder="Keterangan garansi atau -">
+        </div>
+
+        <div class="edit-form-group">
+          <label class="edit-form-label" for="editSaran">Saran / Rekomendasi Mekanik</label>
+          <textarea id="editSaran" class="edit-textarea short" placeholder="Daftar saran pergantian part..."></textarea>
+        </div>
+      </div>
+
+      <div class="edit-modal-footer">
+        <button type="button" class="btn-edit-cancel" id="btnBatalEdit">Batal</button>
+        <button type="button" class="btn-edit-save" id="btnSimpanEdit">Simpan</button>
       </div>
     </div>
   </div>
@@ -712,6 +932,21 @@
     const photoModalImg = document.getElementById('photoModalImg');
     const btnClosePhotoModal = document.getElementById('btnClosePhotoModal');
 
+    // Elemen Popup Edit
+    const editModal = document.getElementById('editModal');
+    const editModalBox = document.getElementById('editModalBox');
+    const editModalBody = document.getElementById('editModalBody');
+    const editErrorMsg = document.getElementById('editErrorMsg');
+    const editTanggal = document.getElementById('editTanggal');
+    const editNama = document.getElementById('editNama');
+    const editAlamat = document.getElementById('editAlamat');
+    const editMotor = document.getElementById('editMotor');
+    const editPartJasa = document.getElementById('editPartJasa');
+    const editGaransi = document.getElementById('editGaransi');
+    const editSaran = document.getElementById('editSaran');
+    const btnBatalEdit = document.getElementById('btnBatalEdit');
+    const btnSimpanEdit = document.getElementById('btnSimpanEdit');
+
     const titleSearchTrigger = document.getElementById('titleSearchTrigger');
     const headerSearchWrap = document.getElementById('headerSearchWrap');
     const inputCariRiwayat = document.getElementById('inputCariRiwayat');
@@ -724,6 +959,10 @@
     ];
 
     let activePhotoRequestId = 0;
+    let rowsByNumber = {};
+    let editingRowNumber = null;
+    let isSavingEdit = false;
+    let activeEditField = null;
 
     function showLoading(text, sub) {
       loadingText.textContent = text || 'Memproses...';
@@ -743,6 +982,10 @@
       }
       statusBanner.className = 'status-banner ' + type;
       statusBanner.textContent = msg;
+    }
+
+    function toUpperClean(val) {
+      return String(val || '').trim().toUpperCase();
     }
 
     function escapeHtml(text) {
@@ -779,6 +1022,155 @@
           : '<div>' + escapeHtml(clean) + '</div>';
       }).join('');
     }
+
+    // Paksa HURUF BESAR otomatis saat edit 4 kolom khusus
+    [editTanggal, editNama, editAlamat, editMotor].forEach((el) => {
+      el.addEventListener('input', () => {
+        const start = el.selectionStart;
+        const end = el.selectionEnd;
+        const upper = el.value.toUpperCase();
+        if (el.value !== upper) {
+          el.value = upper;
+          if (typeof start === 'number' && typeof end === 'number') {
+            el.setSelectionRange(start, end);
+          }
+        }
+      });
+    });
+
+    // Jaga agar keyboard HP selalu di bawah textbox saat mengedit
+    function scrollEditFieldIntoView(el) {
+      if (!el || !editModalBody) return;
+      const elRect = el.getBoundingClientRect();
+      const bodyRect = editModalBody.getBoundingClientRect();
+      const targetTop = editModalBody.scrollTop + (elRect.top - bodyRect.top) - 20;
+      editModalBody.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' });
+    }
+
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', () => {
+        if (!editModal.classList.contains('active')) return;
+        editModalBox.style.maxHeight = Math.max(260, window.visualViewport.height - 24) + 'px';
+        if (activeEditField) {
+          setTimeout(() => scrollEditFieldIntoView(activeEditField), 80);
+        }
+      });
+    }
+
+    document.querySelectorAll('.edit-input, .edit-textarea').forEach((field) => {
+      field.addEventListener('focus', () => {
+        activeEditField = field;
+        setTimeout(() => scrollEditFieldIntoView(field), 260);
+      });
+      field.addEventListener('blur', () => {
+        if (activeEditField === field) activeEditField = null;
+      });
+    });
+
+    // POPUP EDIT DATA
+    function setEditError(msg) {
+      if (!msg) {
+        editErrorMsg.style.display = 'none';
+        editErrorMsg.textContent = '';
+        return;
+      }
+      editErrorMsg.textContent = msg;
+      editErrorMsg.style.display = 'block';
+      editModalBody.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openEditModal(rowNumber) {
+      const item = rowsByNumber[String(rowNumber)];
+      if (!item) return;
+
+      const vals = item.values || [];
+      editingRowNumber = item.row_number;
+
+      editTanggal.value  = toUpperClean(vals[0]);
+      editNama.value     = toUpperClean(vals[1]);
+      editAlamat.value   = toUpperClean(vals[2]);
+      editMotor.value    = toUpperClean(vals[3]);
+      editPartJasa.value = String(vals[4] || '');
+      editGaransi.value  = String(vals[5] || '-');
+      editSaran.value    = String(vals[6] || '-');
+
+      setEditError('');
+      btnBatalEdit.disabled = false;
+      btnSimpanEdit.disabled = false;
+      btnSimpanEdit.textContent = 'Simpan';
+      editModalBox.style.maxHeight = '';
+      editModal.classList.add('active');
+      editModalBody.scrollTop = 0;
+    }
+
+    function closeEditModal() {
+      if (isSavingEdit) return;
+      if (document.activeElement) document.activeElement.blur();
+      editingRowNumber = null;
+      activeEditField = null;
+      editModal.classList.remove('active');
+      editModalBox.style.maxHeight = '';
+      setEditError('');
+    }
+
+    btnBatalEdit.addEventListener('click', closeEditModal);
+
+    btnSimpanEdit.addEventListener('click', async () => {
+      if (isSavingEdit || !editingRowNumber) return;
+
+      const nama = toUpperClean(editNama.value);
+      const partJasa = editPartJasa.value.trim();
+      if (!nama && !partJasa) {
+        setEditError('Minimal isi Nama Customer atau Rincian Part & Jasa.');
+        return;
+      }
+
+      if (document.activeElement) document.activeElement.blur();
+
+      isSavingEdit = true;
+      btnBatalEdit.disabled = true;
+      btnSimpanEdit.disabled = true;
+      btnSimpanEdit.textContent = 'Menyimpan...';
+      setEditError('');
+      showLoading('Menyimpan Perubahan', 'Memperbarui data pada sheet historiservice...');
+
+      try {
+        const response = await fetch(APP_CONFIG.API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'update_histori_service',
+            spreadsheet_id: ssId,
+            row_number: editingRowNumber,
+            tanggal: toUpperClean(editTanggal.value) || '-',
+            nama: nama || '-',
+            alamat: toUpperClean(editAlamat.value) || '-',
+            typeMotor: toUpperClean(editMotor.value) || '-',
+            partJasa: partJasa,
+            garansi: editGaransi.value.trim() || '-',
+            saran: editSaran.value.trim() || '-'
+          })
+        });
+
+        if (!response.ok) throw new Error('Server error (' + response.status + ')');
+
+        const res = await response.json();
+        if (res.status !== 'success') {
+          throw new Error(res.message || 'Gagal memperbarui data.');
+        }
+
+        isSavingEdit = false;
+        closeEditModal();
+        await loadHistoriservice('Data berhasil diperbarui.');
+      } catch (err) {
+        hideLoading();
+        isSavingEdit = false;
+        btnBatalEdit.disabled = false;
+        btnSimpanEdit.disabled = false;
+        btnSimpanEdit.textContent = 'Simpan';
+        setEditError('Gagal menyimpan: ' + err.message);
+      }
+    });
 
     // POPUP VIEWER FOTO NOTA (Tanpa membuka halaman Google Drive / email developer)
     function closePhotoModal() {
@@ -849,7 +1241,6 @@
         return;
       }
 
-      // Coba muat gambar langsung (cepat & tanpa UI Drive); jika gagal, otomatis lewat jalur server
       photoModalImg.onload = () => {
         if (reqId !== activePhotoRequestId) return;
         photoModalLoading.style.display = 'none';
@@ -897,6 +1288,7 @@
 
     function renderRows(headers, rows) {
       dataCount.textContent = rows.length + ' Data';
+      rowsByNumber = {};
 
       if (!rows.length) {
         historyList.innerHTML =
@@ -908,6 +1300,7 @@
       }
 
       const html = rows.map((item) => {
+        rowsByNumber[String(item.row_number)] = item;
         const vals = item.values || [];
         const colTanggal = String(vals[0] || '-').toUpperCase();
         const colNama = String(vals[1] || ('COSTUMER #' + item.row_number)).toUpperCase();
@@ -961,6 +1354,13 @@
           '<article class="history-card">' +
             '<div class="card-top">' +
               '<div class="card-customer">' + escapeHtml(colNama) + '</div>' +
+              '<button type="button" class="btn-edit-card" data-edit-row="' + escapeHtml(item.row_number) + '" title="Edit Data">' +
+                '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">' +
+                  '<path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>' +
+                  '<path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>' +
+                '</svg>' +
+                '<span>Edit</span>' +
+              '</button>' +
               '<div class="card-date">' + escapeHtml(colTanggal) + '</div>' +
             '</div>' +
             '<div class="card-fields">' +
@@ -976,18 +1376,24 @@
       historyList.scrollTop = 0;
     }
 
-    // Delegasi klik tombol "Lihat Foto Nota" pada setiap kartu
+    // Delegasi klik tombol "Edit" dan "Lihat Foto Nota" pada setiap kartu
     historyList.addEventListener('click', (e) => {
-      const btn = e.target.closest('.btn-photo-link');
-      if (!btn) return;
-      const url = btn.getAttribute('data-photo-url');
-      const customer = btn.getAttribute('data-customer');
-      if (url) {
-        openPhotoModal(url, customer);
+      const editBtn = e.target.closest('.btn-edit-card');
+      if (editBtn) {
+        const rowNum = editBtn.getAttribute('data-edit-row');
+        if (rowNum) openEditModal(rowNum);
+        return;
+      }
+
+      const photoBtn = e.target.closest('.btn-photo-link');
+      if (photoBtn) {
+        const url = photoBtn.getAttribute('data-photo-url');
+        const customer = photoBtn.getAttribute('data-customer');
+        if (url) openPhotoModal(url, customer);
       }
     });
 
-    async function loadHistoriservice() {
+    async function loadHistoriservice(successNotice) {
       if (typeof APP_CONFIG === 'undefined' || !APP_CONFIG.API_URL) {
         setBanner('Konfigurasi API_URL di config.js tidak ditemukan.', 'error');
         return;
@@ -1017,7 +1423,9 @@
 
         renderRows(res.headers || [], res.rows || []);
 
-        if (res.created_now) {
+        if (successNotice) {
+          setBanner(successNotice, 'success');
+        } else if (res.created_now) {
           setBanner('Sheet "historiservice" berhasil dibuat otomatis di file Google Sheets Anda.', 'success');
         } else {
           setBanner('', '');
