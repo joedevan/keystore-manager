@@ -49,7 +49,6 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
       padding-bottom: 10px;
       margin-bottom: 12px;
       border-bottom: 1px solid rgba(148, 163, 184, 0.16);
@@ -59,7 +58,6 @@
     .topbar-left {
       display: flex;
       align-items: center;
-      gap: 10px;
       min-width: 0;
     }
 
@@ -84,9 +82,10 @@
     }
 
     .page-title {
+      margin-left: 14px;
       font-size: 14.5px;
       font-weight: 800;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.8px;
       color: #F8FAFC;
       white-space: nowrap;
       overflow: hidden;
@@ -94,6 +93,7 @@
     }
 
     .btn-reset-mini {
+      margin-left: 10px;
       padding: 6px 10px;
       border-radius: 9px;
       border: 1px solid rgba(148, 163, 184, 0.25);
@@ -143,7 +143,7 @@
       color: #FCA5A5;
     }
 
-    /* Konten Scrollable (Padding bawah lega agar keyboard HP selalu tampil di bawah textbox) */
+    /* Konten Scrollable */
     .scroll-body {
       flex: 1;
       min-height: 0;
@@ -153,7 +153,7 @@
       padding-bottom: 180px;
     }
 
-    /* Kartu Bagian dengan jarak lega agar elemen tidak menyatu */
+    /* Kartu Bagian (pakai margin anak agar konsisten di semua browser HP) */
     .panel-card {
       background: rgba(17, 34, 64, 0.88);
       border: 1px solid rgba(148, 163, 184, 0.22);
@@ -162,7 +162,6 @@
       margin-bottom: 16px;
       display: flex;
       flex-direction: column;
-      gap: 22px;
     }
 
     .panel-title {
@@ -174,15 +173,14 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
-      padding-bottom: 4px;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
     }
 
     .panel-title-right {
       display: flex;
       align-items: center;
-      gap: 8px;
+      margin-left: 8px;
     }
 
     .size-info {
@@ -194,6 +192,7 @@
     }
 
     .btn-rotate-mini {
+      margin-left: 8px;
       padding: 4px 9px;
       border-radius: 6px;
       border: 1px solid rgba(56, 189, 248, 0.4);
@@ -215,31 +214,37 @@
       cursor: not-allowed;
     }
 
-    /* Tombol Pilih Kamera & Galeri (lebih renggang & jelas terpisah) */
+    /* Tombol Pilih Kamera & Galeri */
     .photo-btn-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      column-gap: 24px;  /* Jarak kiri-kanan antar tombol Kamera & Galeri (naikkan misal 24px - 32px) */
-      gap: 24px;
-      padding: 0 6px;    /* Opsional: memberi ruang kiri-kanan dari tepi kartu */
-      margin: 6px 0;
+      grid-column-gap: 22px;
+      column-gap: 22px;
+      padding: 0 4px;
+      margin-top: 16px;
+      margin-bottom: 16px;
     }
 
     .btn-photo-pick {
-      padding: 14px 12px;
+      padding: 14px 10px;
       border-radius: 12px;
       border: 1px solid rgba(56, 189, 248, 0.42);
       background: rgba(11, 25, 44, 0.94);
       color: #E2E8F0;
       font-size: 13px;
       font-weight: 700;
+      letter-spacing: 0.6px;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 12px;
       cursor: pointer;
       box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
       transition: transform 0.12s, opacity 0.2s, border-color 0.2s;
+    }
+
+    .btn-photo-pick svg {
+      margin-right: 10px;
+      flex-shrink: 0;
     }
 
     .btn-photo-pick:active:not(:disabled) {
@@ -256,13 +261,13 @@
       pointer-events: none;
     }
 
-    /* Area Preview Foto (terpisah tegas dari tombol kamera/galeri) */
+    /* Area Preview Foto */
     .preview-box {
       position: relative;
       width: 100%;
       min-height: 225px;
       max-height: 380px;
-      margin-top: 12px;
+      margin-top: 2px;
       border-radius: 13px;
       background: #071120;
       border: 1.5px dashed rgba(56, 189, 248, 0.32);
@@ -314,7 +319,7 @@
     .btn-primary {
       width: 100%;
       padding: 13px 14px;
-      margin-top: 2px;
+      margin-top: 16px;
       border: none;
       border-radius: 11px;
       background: linear-gradient(135deg, #0284C7, #38BDF8);
@@ -334,7 +339,7 @@
     .btn-save {
       width: 100%;
       padding: 13px 14px;
-      margin-top: 4px;
+      margin-top: 18px;
       border: none;
       border-radius: 12px;
       background: linear-gradient(135deg, #16A34A, #22C55E);
@@ -359,26 +364,28 @@
     }
 
     /* Form Wadah Revisi */
-    .panel-revisi {
-      gap: 13px;
-    }
-
     .form-group {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      margin-top: 14px;
     }
 
     .label-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      margin-bottom: 6px;
     }
 
     .form-label {
       font-size: 11.5px;
       font-weight: 700;
       color: #CBD5E1;
+      margin-bottom: 6px;
+    }
+
+    .label-row .form-label {
+      margin-bottom: 0;
     }
 
     .btn-today {
@@ -452,7 +459,6 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: 12px;
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.48);
     }
 
@@ -466,6 +472,7 @@
     }
 
     .loading-text {
+      margin-top: 12px;
       font-size: 13.5px;
       font-weight: 700;
       color: #F8FAFC;
@@ -473,6 +480,7 @@
     }
 
     .loading-sub {
+      margin-top: 6px;
       font-size: 11.5px;
       color: #94A3B8;
       line-height: 1.4;
