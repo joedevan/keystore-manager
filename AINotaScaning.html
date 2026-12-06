@@ -491,6 +491,99 @@
       to { transform: rotate(360deg); }
     }
 
+    /* Popup Peringatan Khusus Jalur Galeri */
+    .notice-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 11, 22, 0.88);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 10000;
+      padding: 20px;
+    }
+
+    .notice-modal.active {
+      display: flex;
+    }
+
+    .notice-card {
+      width: 100%;
+      max-width: 340px;
+      background: #112240;
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      border-radius: 16px;
+      padding: 20px 18px;
+      text-align: center;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
+    }
+
+    .notice-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 99px;
+      background: rgba(34, 197, 94, 0.16);
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      color: #86EFAC;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+
+    .notice-title {
+      margin-top: 10px;
+      font-size: 15px;
+      font-weight: 800;
+      color: #F8FAFC;
+    }
+
+    .notice-desc {
+      margin-top: 10px;
+      font-size: 12.5px;
+      color: #CBD5E1;
+      line-height: 1.55;
+    }
+
+    .notice-filename {
+      margin-top: 10px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      background: #081221;
+      border: 1px dashed rgba(56, 189, 248, 0.35);
+      color: #7DD3FC;
+      font-size: 11.5px;
+      font-weight: 700;
+      word-break: break-all;
+    }
+
+    .notice-tip {
+      margin-top: 10px;
+      font-size: 11px;
+      color: #94A3B8;
+      line-height: 1.45;
+    }
+
+    .btn-notice-ok {
+      width: 100%;
+      margin-top: 16px;
+      padding: 12px 14px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #16A34A, #22C55E);
+      color: #052E16;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .btn-notice-ok:active {
+      transform: scale(0.98);
+    }
+
     .hidden-file,
     .is-hidden {
       display: none !important;
@@ -505,6 +598,22 @@
       <div class="spinner-ring"></div>
       <div class="loading-text" id="loadingText">Memproses...</div>
       <div class="loading-sub" id="loadingSub">Mohon tunggu sebentar</div>
+    </div>
+  </div>
+
+  <!-- POPUP PERINGATAN HAPUS MANUAL (KHUSUS JALUR GALERI) -->
+  <div class="notice-modal" id="galleryNoticeModal" role="dialog" aria-modal="true">
+    <div class="notice-card">
+      <div class="notice-badge">Berhasil Disimpan</div>
+      <div class="notice-title">Nota Sudah Aman di Drive</div>
+      <div class="notice-desc">
+        Karena foto diambil dari <b>Galeri</b>, silakan hapus foto aslinya di HP secara manual agar ruang memori tidak penuh:
+      </div>
+      <div class="notice-filename" id="galleryFileName">-</div>
+      <div class="notice-tip">
+        Tips: Gunakan tombol <b>Kamera</b> lain kali agar foto tidak tersimpan di memori HP.
+      </div>
+      <button type="button" class="btn-notice-ok" id="btnOkGalleryNotice">OK, Mengerti</button>
     </div>
   </div>
 
@@ -563,7 +672,7 @@
 
         <div class="preview-box" id="previewBox">
           <div class="preview-placeholder" id="previewPlaceholder">
-            Ambil foto nota dari Kamera atau pilih dari Galeri.<br>Foto berwarna otomatis dikompres di bawah 50 KB.
+            Gunakan <b>Kamera</b> agar foto tidak menumpuk di memori HP, atau pilih foto lama dari <b>Galeri</b>.<br>Foto otomatis dikompres di bawah 50 KB.
           </div>
           <img id="previewImg" class="preview-img" alt="Preview Foto Nota">
           <div class="scan-laser"></div>
@@ -646,6 +755,9 @@
     const loadingOverlay = document.getElementById('loadingOverlay');
     const loadingText = document.getElementById('loadingText');
     const loadingSub = document.getElementById('loadingSub');
+    const galleryNoticeModal = document.getElementById('galleryNoticeModal');
+    const galleryFileName = document.getElementById('galleryFileName');
+    const btnOkGalleryNotice = document.getElementById('btnOkGalleryNotice');
 
     const inputCamera = document.getElementById('inputCamera');
     const inputGallery = document.getElementById('inputGallery');
@@ -671,6 +783,8 @@
     const inputSaran = document.getElementById('inputSaran');
 
     let lastSelectedFile = null;
+    let photoSource = ''; // 'camera' atau 'gallery'
+    let selectedFileName = '';
     let currentRotation = 0;
     let compressedBase64 = '';
     let isBusy = false;
@@ -899,9 +1013,11 @@
       }
     }
 
-    async function handleFileSelected(file) {
+    async function handleFileSelected(file, source) {
       if (!file) return;
       lastSelectedFile = file;
+      photoSource = source || '';
+      selectedFileName = file.name || 'Foto dari Galeri';
       currentRotation = 0;
       await renderCompressedPhoto(file, currentRotation);
     }
@@ -924,8 +1040,8 @@
       inputGallery.click();
     });
 
-    inputCamera.addEventListener('change', (e) => handleFileSelected(e.target.files[0]));
-    inputGallery.addEventListener('change', (e) => handleFileSelected(e.target.files[0]));
+    inputCamera.addEventListener('change', (e) => handleFileSelected(e.target.files[0], 'camera'));
+    inputGallery.addEventListener('change', (e) => handleFileSelected(e.target.files[0], 'gallery'));
 
     document.getElementById('btnTanggalHariIni').addEventListener('click', () => {
       inputTanggal.value = getTanggalIndonesiaHariIni();
@@ -1059,11 +1175,17 @@
         }
 
         hideLoading();
-        setBanner('Data berhasil disimpan! Mengalihkan ke Histori Service...', 'success');
 
-        setTimeout(() => {
-          window.location.replace('./screenbtnhistoriservice.html?refresh=' + Date.now());
-        }, 1000);
+        if (photoSource === 'gallery') {
+          setBanner('Data berhasil disimpan!', 'success');
+          galleryFileName.textContent = selectedFileName || 'Foto Nota dari Galeri';
+          galleryNoticeModal.classList.add('active');
+        } else {
+          setBanner('Data berhasil disimpan! Mengalihkan ke Histori Service...', 'success');
+          setTimeout(() => {
+            window.location.replace('./screenbtnhistoriservice.html?refresh=' + Date.now());
+          }, 1000);
+        }
       } catch (err) {
         hideLoading();
         setBanner('Gagal menyimpan: ' + err.message, 'error');
@@ -1073,10 +1195,18 @@
       }
     });
 
+    // Tombol OK pada popup peringatan jalur Galeri
+    btnOkGalleryNotice.addEventListener('click', () => {
+      galleryNoticeModal.classList.remove('active');
+      window.location.replace('./screenbtnhistoriservice.html?refresh=' + Date.now());
+    });
+
     // Reset Form
     btnBersihkan.addEventListener('click', () => {
       if (isBusy) return;
       lastSelectedFile = null;
+      photoSource = '';
+      selectedFileName = '';
       currentRotation = 0;
       compressedBase64 = '';
       previewImg.src = '';
