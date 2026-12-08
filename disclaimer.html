@@ -2,39 +2,979 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kebijakan Privasi & Disclaimer - Key Store Manager (KSM)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#0B192C">
+  <title>Kebijakan Privasi, Disclaimer &amp; Akses - KeyStore Manager</title>
+
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" href="./icons/icon-192.png">
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+
   <style>
-    body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.6; max-width: 720px; margin: 40px auto; padding: 0 20px; color: #1e293b; }
-    h1 { color: #0f172a; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px; }
-    h2 { color: #334155; margin-top: 24px; }
-    .meta { color: #64748b; font-size: 0.9rem; }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background-color: #0B192C;
+      background-image: radial-gradient(circle at top, #132C4E 0%, #0B192C 70%);
+      color: #F8FAFC;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 18px 16px 28px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 440px;
+      background: rgba(17, 34, 64, 0.9);
+      border: 1px solid rgba(125, 211, 252, 0.16);
+      border-radius: 18px;
+      padding: 22px 18px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.38);
+      animation: fadeIn 0.35s ease-out;
+    }
+
+    .brand-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .brand-logo {
+      width: 58px;
+      height: 58px;
+      object-fit: contain;
+      margin-bottom: 8px;
+      filter: drop-shadow(0 0 12px rgba(56, 189, 248, 0.3));
+    }
+
+    .brand-title {
+      font-size: 19px;
+      font-weight: 700;
+      color: #F8FAFC;
+      margin-bottom: 4px;
+    }
+
+    .brand-subtitle {
+      font-size: 12px;
+      color: #94A3B8;
+      line-height: 1.4;
+    }
+
+    .badge-pill {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 4px 11px;
+      border-radius: 99px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #7DD3FC;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .badge-pill.warn {
+      background: rgba(245, 158, 11, 0.16);
+      border-color: rgba(251, 191, 36, 0.4);
+      color: #FDE68A;
+    }
+
+    .badge-pill.danger {
+      background: rgba(239, 68, 68, 0.16);
+      border-color: rgba(239, 68, 68, 0.4);
+      color: #FCA5A5;
+    }
+
+    .view-section {
+      display: none;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    /* Kotak Kebijakan Privasi & Disclaimer (Selalu Terbuka di Layar Awal untuk GCC) */
+    .policy-box {
+      background: #0B192C;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 12px;
+      color: #CBD5E1;
+      line-height: 1.55;
+      margin-bottom: 14px;
+      max-height: 270px;
+      overflow-y: auto;
+    }
+
+    .policy-box h2 {
+      color: #38BDF8;
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+
+    .policy-box h3 {
+      color: #E2E8F0;
+      font-size: 12px;
+      margin-top: 10px;
+      margin-bottom: 4px;
+    }
+
+    .policy-box p {
+      margin-bottom: 6px;
+    }
+
+    .policy-box ul {
+      padding-left: 16px;
+      margin-bottom: 6px;
+    }
+
+    .policy-box li {
+      margin-bottom: 4px;
+    }
+
+    .policy-meta {
+      font-size: 11px;
+      color: #64748B;
+      margin-bottom: 8px;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 14px;
+      font-size: 12.5px;
+      color: #E2E8F0;
+      cursor: pointer;
+      line-height: 1.4;
+      user-select: none;
+    }
+
+    .checkbox-row input {
+      width: 18px;
+      height: 18px;
+      margin-top: 1px;
+      accent-color: #38BDF8;
+      flex-shrink: 0;
+    }
+
+    .google-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      padding: 10px;
+      border-radius: 12px;
+      background: rgba(11, 25, 44, 0.65);
+      border: 1px dashed rgba(148, 163, 184, 0.25);
+      transition: opacity 0.2s;
+    }
+
+    .google-wrap.locked {
+      opacity: 0.42;
+      pointer-events: none;
+    }
+
+    .google-hint {
+      font-size: 11px;
+      color: #94A3B8;
+      text-align: center;
+    }
+
+    .user-chip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #0B192C;
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      margin-bottom: 14px;
+    }
+
+    .user-chip img {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+    }
+
+    .user-chip-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .user-chip-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: #F8FAFC;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .user-chip-email {
+      font-size: 11.5px;
+      color: #7DD3FC;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 12.5px;
+      color: #CBD5E1;
+      margin-bottom: 5px;
+      font-weight: 500;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 11px 13px;
+      background: #0B192C;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 10px;
+      color: #FFFFFF;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .form-input:focus {
+      border-color: #38BDF8;
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
+    }
+
+    .btn-primary {
+      width: 100%;
+      margin-top: 6px;
+      padding: 12px;
+      background: linear-gradient(90deg, #0284C7, #38BDF8);
+      border: none;
+      border-radius: 10px;
+      color: #0B192C;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-wa {
+      width: 100%;
+      margin-top: 8px;
+      padding: 12px;
+      background: linear-gradient(90deg, #16A34A, #22C55E);
+      border: none;
+      border-radius: 10px;
+      color: #052E16;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-secondary {
+      width: 100%;
+      margin-top: 8px;
+      padding: 10px;
+      background: rgba(148, 163, 184, 0.12);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      border-radius: 10px;
+      color: #CBD5E1;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .key-box {
+      background: #0B192C;
+      border: 1px dashed rgba(56, 189, 248, 0.55);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .key-box-label {
+      font-size: 11px;
+      color: #94A3B8;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 6px;
+    }
+
+    .key-box-value {
+      font-size: 19px;
+      font-weight: 800;
+      color: #38BDF8;
+      letter-spacing: 0.8px;
+      word-break: break-all;
+      margin-bottom: 10px;
+    }
+
+    .btn-copy-small {
+      padding: 6px 14px;
+      border-radius: 8px;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      background: rgba(56, 189, 248, 0.14);
+      color: #7DD3FC;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .info-list {
+      background: rgba(11, 25, 44, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 10px;
+      padding: 11px 12px;
+      font-size: 12px;
+      color: #CBD5E1;
+      line-height: 1.55;
+      margin-bottom: 10px;
+    }
+
+    .alert-box {
+      display: none;
+      margin-top: 14px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      line-height: 1.45;
+      text-align: center;
+    }
+
+    .alert-error {
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: #FCA5A5;
+    }
+
+    .alert-success {
+      background: rgba(34, 197, 94, 0.15);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      color: #86EFAC;
+    }
+
+    .alert-info {
+      background: rgba(56, 189, 248, 0.15);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #7DD3FC;
+    }
+
+    .footer-area {
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-reset {
+      background: none;
+      border: 1px dashed rgba(148, 163, 184, 0.32);
+      color: #94A3B8;
+      font-size: 11px;
+      padding: 5px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .footer-version {
+      font-size: 11px;
+      color: #64748B;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
   </style>
 </head>
 <body>
-  <h1>Kebijakan Privasi &amp; Disclaimer — Key Store Manager (KSM)</h1>
-  <p class="meta">Terakhir diperbarui: Desember 2026</p>
-  <p><strong>Key Store Manager (KSM)</strong> adalah aplikasi manajemen operasional, pencatatan, dan histori servis bagi bengkel mitra.</p>
 
-  <h2>1. Kebijakan Privasi &amp; Autentikasi Google</h2>
-  <p>Saat Anda masuk menggunakan akun Google (Google Sign-In), aplikasi hanya meminta informasi profil dasar berupa <strong>alamat email (Gmail)</strong>, <strong>nama profil</strong>, dan <strong>foto profil</strong> untuk memverifikasi identitas akun bengkel Anda.</p>
-  <ul>
-    <li>Digunakan semata-mata untuk autentikasi akses pemilik bengkel ke dalam sistem KSM.</li>
-    <li>Menghubungkan data operasional dan histori servis bengkel dengan identitas akun yang sah.</li>
-    <li>Aplikasi ini tidak membaca, mengubah, atau mengakses isi kotak masuk Gmail maupun berkas pribadi di Google Drive Anda.</li>
-  </ul>
+  <div class="card">
+    <div class="brand-header">
+      <img src="./icons/icon-192.png" alt="Logo KeyStore Manager" class="brand-logo">
+      <h1 class="brand-title" id="appName">KeyStore Manager</h1>
+      <p class="brand-subtitle" id="headerSubtitle">Kebijakan Privasi, Disclaimer &amp; Akses Mitra</p>
+      <span class="badge-pill" id="inviteBadge" style="display: none;"></span>
+    </div>
 
-  <h2>2. Keamanan &amp; Penyimpanan Data</h2>
-  <p>Data pendaftaran dan aktivitas bengkel disimpan pada basis data internal sistem KSM dan tidak diperjualbelikan atau dibagikan kepada pihak ketiga di luar ekosistem layanan bengkel mitra.</p>
+    <!-- VIEW 1: DISCLAIMER + LOGIN GOOGLE (SELALU TERBUKA UNTUK GCC) -->
+    <div id="viewDisclaimer" class="view-section active">
+      <div class="policy-box">
+        <h2>Kebijakan Privasi &amp; Disclaimer — KeyStore Manager (KSM)</h2>
+        <div class="policy-meta">Terakhir diperbarui: Desember 2026</div>
+        <p><strong>KeyStore Manager (KSM)</strong> adalah aplikasi manajemen operasional, pencatatan, dan histori servis bagi bengkel mitra.</p>
 
-  <h2>3. Disclaimer (Penafian)</h2>
-  <ul>
-    <li>Seluruh data transaksi, catatan servis, harga suku cadang, dan keakuratan informasi bengkel yang diinput ke dalam KSM sepenuhnya menjadi tanggung jawab masing-masing pengelola/pemilik bengkel mitra.</li>
-    <li>Pengembang KSM hanya menyediakan sarana pencatatan digital dan tidak bertanggung jawab atas segala perselisihan layanan, garansi perbaikan, atau kerugian transaksi antara pihak bengkel dan pelanggan.</li>
-    <li>Pengembang berhak menonaktifkan akses akun bengkel apabila ditemukan penyalahgunaan sistem atau pelanggaran ketentuan jaringan mitra.</li>
-  </ul>
+        <h3>1. Kebijakan Privasi &amp; Autentikasi Google</h3>
+        <p>Saat Anda masuk menggunakan akun Google (Google Sign-In), aplikasi hanya meminta profil dasar berupa <strong>alamat email (Gmail)</strong>, <strong>nama profil</strong>, dan <strong>foto profil</strong> untuk memverifikasi identitas akun bengkel Anda.</p>
+        <ul>
+          <li>Digunakan semata-mata untuk autentikasi pemilik bengkel ke dalam sistem KSM.</li>
+          <li>Menghubungkan data operasional dan histori servis bengkel dengan identitas akun yang sah.</li>
+          <li>Aplikasi ini tidak membaca, mengubah, atau mengakses isi kotak masuk Gmail maupun berkas pribadi di Google Drive Anda.</li>
+        </ul>
 
-  <h2>4. Kontak Pengembang</h2>
-  <p>Jika terdapat pertanyaan terkait privasi, disclaimer, atau pengelolaan akun bengkel, silakan hubungi pengembang melalui email: <strong>vivojoesep@gmail.com</strong></p>
+        <h3>2. Keamanan &amp; Penyimpanan Data</h3>
+        <p>Data pendaftaran dan aktivitas bengkel disimpan terpisah pada basis data internal sistem KSM dan tidak diperjualbelikan atau dibagikan kepada pihak ketiga di luar ekosistem layanan bengkel mitra.</p>
+
+        <h3>3. Disclaimer (Penafian)</h3>
+        <ul>
+          <li>Seluruh data transaksi, catatan servis, harga suku cadang, dan keakuratan informasi bengkel yang diinput ke dalam KSM sepenuhnya menjadi tanggung jawab masing-masing pengelola/pemilik bengkel mitra.</li>
+          <li>Pengembang KSM hanya menyediakan sarana pencatatan digital dan tidak bertanggung jawab atas segala perselisihan layanan, garansi perbaikan, atau kerugian transaksi antara bengkel dan pelanggan.</li>
+          <li>Pengembang berhak menonaktifkan akses akun bengkel apabila ditemukan penyalahgunaan sistem atau pelanggaran ketentuan jaringan mitra.</li>
+        </ul>
+
+        <h3>4. Kontak Pengembang</h3>
+        <p>Pertanyaan terkait privasi, disclaimer, atau pengelolaan akun bengkel dapat menghubungi pengembang melalui email: <strong>vivojoesep@gmail.com</strong></p>
+      </div>
+
+      <label class="checkbox-row">
+        <input type="checkbox" id="agreeCheck">
+        <span>Saya telah membaca, memahami, dan menyetujui Kebijakan Privasi &amp; Disclaimer di atas.</span>
+      </label>
+
+      <div class="google-wrap locked" id="googleWrap">
+        <div id="googleBtnContainer"></div>
+        <span class="google-hint" id="googleHint">Centang persetujuan di atas untuk mengaktifkan tombol Login Google.</span>
+      </div>
+    </div>
+
+    <!-- VIEW 2: FORM PENDAFTARAN BENGKEL BARU (DENGAN LINK KUNCI / REF) -->
+    <form id="viewRegister" class="view-section" autocomplete="off">
+      <div class="user-chip">
+        <img id="regAvatar" src="./icons/icon-192.png" alt="Profil">
+        <div class="user-chip-info">
+          <div class="user-chip-name" id="regUserName">-</div>
+          <div class="user-chip-email" id="regUserEmail">-</div>
+        </div>
+      </div>
+
+      <div class="info-list" id="regPerujukInfo">
+        Perujuk undangan: <strong>-</strong>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="regNamaBengkel">Nama Bengkel / Usaha *</label>
+        <input type="text" id="regNamaBengkel" class="form-input" placeholder="contoh: KD.MOTOR" required>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="regOwner">Nama Pemilik (Owner) *</label>
+        <input type="text" id="regOwner" class="form-input" placeholder="Nama lengkap pemilik" required>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="regNoWa">Nomor WhatsApp Aktif *</label>
+        <input type="tel" id="regNoWa" class="form-input" placeholder="contoh: 081234567890" required>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="regAlamat">Alamat Lengkap Bengkel *</label>
+        <input type="text" id="regAlamat" class="form-input" placeholder="Desa/Kelurahan, Kecamatan, Kabupaten" required>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="regMaps">Link Google Maps Bengkel (Opsional)</label>
+        <input type="url" id="regMaps" class="form-input" placeholder="https://maps.app.goo.gl/...">
+      </div>
+
+      <button type="submit" class="btn-primary" id="btnSubmitReg">Kirim Pengajuan Aktivasi</button>
+      <button type="button" class="btn-secondary" id="btnBackFromReg">Ganti Akun Google</button>
+    </form>
+
+    <!-- VIEW 3: STATUS PENDING (MENUNGGU VERIFIKASI SILANG ADMIN PUSAT) -->
+    <div id="viewPending" class="view-section">
+      <div class="key-box">
+        <div class="key-box-label">ID Key Bengkel Anda</div>
+        <div class="key-box-value" id="pendIdKey">-</div>
+        <button type="button" class="btn-copy-small" id="btnCopyIdKey">Salin ID Key</button>
+      </div>
+
+      <div class="info-list" id="pendDetail">
+        Pengajuan bengkel Anda sudah masuk antrean <strong>Admin Pusat</strong>. Kirimkan <strong>ID Key Bengkel</strong> di atas kepada Developer untuk verifikasi silang &amp; pengaktifan (estimasi 1x24 jam).
+      </div>
+
+      <button type="button" class="btn-wa" id="btnConfirmWa">Kirim Konfirmasi ke Developer (WA)</button>
+      <button type="button" class="btn-primary" id="btnCheckStatus">Cek Status Aktivasi Sekarang</button>
+      <button type="button" class="btn-secondary" id="btnBackFromPending">Ganti Akun Google</button>
+    </div>
+
+    <!-- VIEW 4: BELUM TERDAFTAR & TIDAK MEMBAWA LINK KUNCI -->
+    <div id="viewNeedKey" class="view-section">
+      <div class="user-chip">
+        <img id="nkAvatar" src="./icons/icon-192.png" alt="Profil">
+        <div class="user-chip-info">
+          <div class="user-chip-name" id="nkUserName">-</div>
+          <div class="user-chip-email" id="nkUserEmail">-</div>
+        </div>
+      </div>
+
+      <div class="info-list">
+        Akun Gmail Anda belum terdaftar di jaringan mitra KSM. Pendaftaran bengkel baru hanya dibuka melalui <strong>Link Kunci Undangan</strong> dari Developer atau rekomendasi bengkel mitra aktif.
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="manualKeyInput">Punya Kode Kunci? Masukkan di sini:</label>
+        <input type="text" id="manualKeyInput" class="form-input" placeholder="contoh: devKSM297139">
+      </div>
+
+      <button type="button" class="btn-primary" id="btnVerifyManualKey">Verifikasi Kode Kunci</button>
+      <button type="button" class="btn-secondary" id="btnBackFromNeedKey">Ganti Akun Google</button>
+    </div>
+
+    <!-- VIEW 5: AKUN NONAKTIF / DITOLAK -->
+    <div id="viewBlocked" class="view-section">
+      <div class="info-list" id="blockedDetail">
+        Status akun bengkel Anda saat ini tidak aktif.
+      </div>
+      <button type="button" class="btn-secondary" id="btnBackFromBlocked">Ganti Akun Google</button>
+    </div>
+
+    <div class="alert-box" id="alertBox"></div>
+  </div>
+
+  <div class="footer-area">
+    <button type="button" class="btn-reset" id="btnResetTest">Reset Sesi Lokal</button>
+    <div class="footer-version" id="appVersion">v1.0.0</div>
+  </div>
+
+  <script src="./config.js"></script>
+  <script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const viewOnlyPolicy = urlParams.get('view') === 'policy';
+
+    // Tangkap parameter ?key=... atau ?ref=... dari URL maupun cadangan localStorage
+    let inviteKey = (urlParams.get('key') || localStorage.getItem('ksm_pending_key') || '').trim();
+    let inviteRef = (urlParams.get('ref') || localStorage.getItem('ksm_pending_ref') || '').trim();
+    if (urlParams.get('key')) localStorage.setItem('ksm_pending_key', inviteKey);
+    if (urlParams.get('ref')) localStorage.setItem('ksm_pending_ref', inviteRef);
+
+    function goToHomeScreen() {
+      const savedVer = localStorage.getItem('ks_app_version');
+      window.location.replace(savedVer ? './homescreen.html?v=' + encodeURIComponent(savedVer) : './homescreen.html');
+    }
+
+    // Jika sesi login sudah aktif dan tidak sedang membuka link undangan baru, langsung masuk homescreen
+    if (!viewOnlyPolicy && !urlParams.get('key') && !urlParams.get('ref') && localStorage.getItem('ks_session') && localStorage.getItem('ks_ss_id')) {
+      goToHomeScreen();
+    }
+
+    if (typeof APP_CONFIG !== 'undefined') {
+      document.getElementById('appName').textContent = APP_CONFIG.APP_NAME;
+      document.getElementById('appVersion').textContent = 'v' + APP_CONFIG.APP_VERSION;
+    }
+
+    const inviteBadge = document.getElementById('inviteBadge');
+    const headerSubtitle = document.getElementById('headerSubtitle');
+    const alertBox = document.getElementById('alertBox');
+    const agreeCheck = document.getElementById('agreeCheck');
+    const googleWrap = document.getElementById('googleWrap');
+    const googleHint = document.getElementById('googleHint');
+
+    let currentIdToken = '';
+    let currentUser = null;
+    let currentPendingBengkel = null;
+
+    function updateInviteBadge() {
+      if (inviteKey) {
+        inviteBadge.textContent = 'Undangan Kunci: ' + inviteKey;
+        inviteBadge.className = 'badge-pill';
+        inviteBadge.style.display = 'inline-block';
+      } else if (inviteRef) {
+        inviteBadge.textContent = 'Rujukan Bengkel: ' + inviteRef;
+        inviteBadge.className = 'badge-pill';
+        inviteBadge.style.display = 'inline-block';
+      } else {
+        inviteBadge.style.display = 'none';
+      }
+    }
+    updateInviteBadge();
+
+    function showAlert(msg, type) {
+      alertBox.textContent = msg;
+      alertBox.className = 'alert-box alert-' + type;
+      alertBox.style.display = 'block';
+    }
+
+    function clearAlert() {
+      alertBox.style.display = 'none';
+      alertBox.textContent = '';
+    }
+
+    function showView(viewId, subtitleText) {
+      ['viewDisclaimer', 'viewRegister', 'viewPending', 'viewNeedKey', 'viewBlocked'].forEach((id) => {
+        document.getElementById(id).classList.toggle('active', id === viewId);
+      });
+      if (subtitleText) headerSubtitle.textContent = subtitleText;
+    }
+
+    async function postJson(url, payload) {
+      if (!url || url.includes('TEMPEL_URL')) {
+        throw new Error('Alamat URL Apps Script belum diatur di config.js.');
+      }
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) throw new Error('Server merespons HTTP ' + res.status);
+      return await res.json();
+    }
+
+    // Aktifkan tombol Google setelah kotak Disclaimer dicentang
+    agreeCheck.addEventListener('change', () => {
+      if (agreeCheck.checked) {
+        googleWrap.classList.remove('locked');
+        googleHint.textContent = 'Klik tombol Google di atas untuk masuk atau mendaftar bengkel.';
+      } else {
+        googleWrap.classList.add('locked');
+        googleHint.textContent = 'Centang persetujuan di atas untuk mengaktifkan tombol Login Google.';
+      }
+    });
+
+    // Masuk ke HomeScreen sambil menyiapkan database GS bengkel lewat KeyStore_API
+    async function finalizeActiveLogin(user, bengkel) {
+      showAlert('Akun AKTIF! Menyiapkan database operasional bengkel...', 'info');
+      const dbRes = await postJson(APP_CONFIG.API_URL, {
+        action: 'init_account',
+        email: user.email,
+        disclaimer_agreed: true
+      });
+
+      if (dbRes.status !== 'success') {
+        throw new Error(dbRes.message || 'Gagal menyiapkan Google Sheets bengkel.');
+      }
+
+      localStorage.setItem('ks_email', user.email);
+      localStorage.setItem('ks_file_name', dbRes.file_name || bengkel.NAMA_BENGKEL);
+      localStorage.setItem('ks_ss_id', dbRes.spreadsheet_id);
+      localStorage.setItem('ks_has_admin', 'true');
+      localStorage.setItem('ks_id_bengkel', bengkel.ID_BENGKEL);
+      localStorage.setItem('ks_nama_bengkel', bengkel.NAMA_BENGKEL);
+      localStorage.setItem('ks_notif_pusat', bengkel.NOTIFIKASI_PUSAT || '');
+
+      localStorage.setItem('ks_session', JSON.stringify({
+        id: bengkel.ID_BENGKEL,
+        username: bengkel.OWNER || bengkel.NAMA_BENGKEL || user.name,
+        name: user.name,
+        email: user.email,
+        picture: user.picture || '',
+        role: 'OWNER',
+        loginAt: new Date().toISOString()
+      }));
+
+      localStorage.removeItem('ksm_pending_key');
+      localStorage.removeItem('ksm_pending_ref');
+
+      showAlert('Berhasil masuk sebagai ' + bengkel.NAMA_BENGKEL + '! Membuka Home Screen...', 'success');
+      setTimeout(goToHomeScreen, 700);
+    }
+
+    function openPendingScreen(bengkel) {
+      currentPendingBengkel = bengkel;
+      document.getElementById('pendIdKey').textContent = bengkel.ID_BENGKEL;
+      document.getElementById('pendDetail').innerHTML =
+        '<strong>Bengkel:</strong> ' + (bengkel.NAMA_BENGKEL || '-') + '<br>' +
+        '<strong>Email:</strong> ' + (currentUser ? currentUser.email : '-') + '<br>' +
+        '<strong>Status:</strong> MENUNGGU AKTIVASI (PENDING)<br><br>' +
+        'Kirimkan <strong>ID Key Bengkel</strong> di atas kepada Developer untuk verifikasi silang dan pengaktifan.';
+      inviteBadge.textContent = 'Status: PENDING';
+      inviteBadge.className = 'badge-pill warn';
+      inviteBadge.style.display = 'inline-block';
+      showView('viewPending', 'Menunggu Aktivasi Developer Pusat');
+    }
+
+    async function checkInviteAndOpenRegister(keyVal, refVal) {
+      showAlert('Memeriksa keabsahan kode undangan...', 'info');
+      const res = await postJson(APP_CONFIG.PUSAT_API_URL, {
+        action: 'cekUndanganKsm',
+        key: keyVal || '',
+        ref: refVal || ''
+      });
+
+      if (!res.ok) {
+        showAlert(res.error || 'Kode undangan tidak valid.', 'error');
+        openNeedKeyScreen();
+        return;
+      }
+
+      clearAlert();
+      inviteKey = keyVal || '';
+      inviteRef = refVal || '';
+      updateInviteBadge();
+
+      document.getElementById('regAvatar').src = (currentUser && currentUser.picture) ? currentUser.picture : './icons/icon-192.png';
+      document.getElementById('regUserName').textContent = currentUser.name || 'Pemilik Bengkel';
+      document.getElementById('regUserEmail').textContent = currentUser.email;
+      document.getElementById('regOwner').value = currentUser.name || '';
+      document.getElementById('regPerujukInfo').innerHTML =
+        'Undangan valid dari: <strong>' + (res.perujukNama || res.perujukId) + '</strong>';
+
+      showView('viewRegister', 'Lengkapi Profil Bengkel Mitra Baru');
+    }
+
+    function openNeedKeyScreen() {
+      document.getElementById('nkAvatar').src = (currentUser && currentUser.picture) ? currentUser.picture : './icons/icon-192.png';
+      document.getElementById('nkUserName').textContent = currentUser ? (currentUser.name || '-') : '-';
+      document.getElementById('nkUserEmail').textContent = currentUser ? currentUser.email : '-';
+      showView('viewNeedKey', 'Diperlukan Link Kunci Undangan');
+    }
+
+    // Callback otomatis saat pengguna memilih akun Gmail
+    async function handleGoogleCredential(response) {
+      clearAlert();
+      if (!agreeCheck.checked) {
+        showAlert('Centang persetujuan Kebijakan Privasi & Disclaimer terlebih dahulu.', 'error');
+        return;
+      }
+
+      currentIdToken = response.credential;
+      showAlert('Memverifikasi akun Google ke server pusat...', 'info');
+
+      try {
+        const res = await postJson(APP_CONFIG.PUSAT_API_URL, {
+          action: 'loginBengkelKsm',
+          idToken: currentIdToken
+        });
+
+        if (!res.ok) {
+          showAlert(res.error || 'Verifikasi akun Google gagal.', 'error');
+          return;
+        }
+
+        currentUser = res.user;
+
+        if (res.terdaftar && res.bengkel) {
+          const st = String(res.bengkel.STATUS || '').toUpperCase();
+          if (st === 'AKTIF') {
+            await finalizeActiveLogin(currentUser, res.bengkel);
+          } else if (st === 'PENDING') {
+            clearAlert();
+            openPendingScreen(res.bengkel);
+          } else {
+            clearAlert();
+            inviteBadge.textContent = 'Status: ' + st;
+            inviteBadge.className = 'badge-pill danger';
+            inviteBadge.style.display = 'inline-block';
+            document.getElementById('blockedDetail').innerHTML =
+              '<strong>Bengkel:</strong> ' + (res.bengkel.NAMA_BENGKEL || '-') + ' (' + res.bengkel.ID_BENGKEL + ')<br>' +
+              '<strong>Status:</strong> ' + st + '<br>' +
+              '<strong>Keterangan:</strong> ' + (res.bengkel.CATATAN_VERIFIKASI || 'Hubungi Developer Pusat untuk informasi lebih lanjut.');
+            showView('viewBlocked', 'Akses Bengkel Tidak Aktif');
+          }
+          return;
+        }
+
+        // Belum terdaftar di MASTER_BENGKEL
+        if (inviteKey || inviteRef) {
+          await checkInviteAndOpenRegister(inviteKey, inviteRef);
+        } else {
+          clearAlert();
+          openNeedKeyScreen();
+        }
+      } catch (err) {
+        showAlert('Gagal terhubung: ' + err.message, 'error');
+      }
+    }
+
+    // Kirim Form Pendaftaran Bengkel Baru -> Masuk Antrean PENDING di Admin Pusat PC
+    const btnSubmitReg = document.getElementById('btnSubmitReg');
+    document.getElementById('viewRegister').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      clearAlert();
+
+      const namaBengkel = document.getElementById('regNamaBengkel').value.trim();
+      const owner = document.getElementById('regOwner').value.trim();
+      const noWa = document.getElementById('regNoWa').value.trim();
+      const alamat = document.getElementById('regAlamat').value.trim();
+      const linkMaps = document.getElementById('regMaps').value.trim();
+
+      btnSubmitReg.disabled = true;
+      btnSubmitReg.textContent = 'Mengirim Pengajuan...';
+      showAlert('Mendaftarkan bengkel ke Admin Pusat...', 'info');
+
+      try {
+        const res = await postJson(APP_CONFIG.PUSAT_API_URL, {
+          action: 'daftarBengkelKsm',
+          idToken: currentIdToken,
+          payload: {
+            key: inviteKey,
+            ref: inviteRef,
+            NAMA_BENGKEL: namaBengkel,
+            OWNER: owner,
+            EMAIL: currentUser.email,
+            NO_WA: noWa,
+            ALAMAT: alamat,
+            LINK_MAPS: linkMaps
+          }
+        });
+
+        if (!res.ok) {
+          showAlert(res.error || 'Pendaftaran gagal.', 'error');
+          btnSubmitReg.disabled = false;
+          btnSubmitReg.textContent = 'Kirim Pengajuan Aktivasi';
+          return;
+        }
+
+        localStorage.removeItem('ksm_pending_key');
+        localStorage.removeItem('ksm_pending_ref');
+        inviteKey = '';
+        inviteRef = '';
+
+        showAlert(res.message || 'Pengajuan berhasil dikirim!', 'success');
+        openPendingScreen({
+          ID_BENGKEL: res.idBengkel,
+          NAMA_BENGKEL: namaBengkel,
+          STATUS: 'PENDING'
+        });
+      } catch (err) {
+        showAlert('Gagal mengirim: ' + err.message, 'error');
+      } finally {
+        btnSubmitReg.disabled = false;
+        btnSubmitReg.textContent = 'Kirim Pengajuan Aktivasi';
+      }
+    });
+
+    // Tombol Verifikasi Kode Kunci Manual
+    document.getElementById('btnVerifyManualKey').addEventListener('click', async () => {
+      const code = document.getElementById('manualKeyInput').value.trim();
+      if (!code) {
+        showAlert('Masukkan kode kunci undangan terlebih dahulu.', 'error');
+        return;
+      }
+      if (code.indexOf('devKSM') === 0) {
+        await checkInviteAndOpenRegister(code, '');
+      } else {
+        await checkInviteAndOpenRegister('', code);
+      }
+    });
+
+    // Tombol Salin ID Key
+    document.getElementById('btnCopyIdKey').addEventListener('click', async () => {
+      if (!currentPendingBengkel) return;
+      try {
+        await navigator.clipboard.writeText(currentPendingBengkel.ID_BENGKEL);
+        showAlert('ID Key ' + currentPendingBengkel.ID_BENGKEL + ' berhasil disalin!', 'success');
+      } catch (e) {
+        showAlert('Salin manual ID Key: ' + currentPendingBengkel.ID_BENGKEL, 'info');
+      }
+    });
+
+    // Tombol Konfirmasi WA ke Developer
+    document.getElementById('btnConfirmWa').addEventListener('click', () => {
+      if (!currentPendingBengkel) return;
+      const teks =
+        'Halo Developer KSM, saya mengajukan aktivasi bengkel:\n' +
+        'ID Key: ' + currentPendingBengkel.ID_BENGKEL + '\n' +
+        'Nama Bengkel: ' + (currentPendingBengkel.NAMA_BENGKEL || '-') + '\n' +
+        'Email: ' + (currentUser ? currentUser.email : '-');
+      const waNum = (typeof APP_CONFIG !== 'undefined' && APP_CONFIG.DEVELOPER_WA) ? APP_CONFIG.DEVELOPER_WA.replace(/\D/g, '') : '';
+      const waUrl = waNum
+        ? 'https://wa.me/' + waNum + '?text=' + encodeURIComponent(teks)
+        : 'https://wa.me/?text=' + encodeURIComponent(teks);
+      window.open(waUrl, '_blank');
+    });
+
+    // Tombol Cek Status Aktivasi
+    const btnCheckStatus = document.getElementById('btnCheckStatus');
+    btnCheckStatus.addEventListener('click', async () => {
+      if (!currentPendingBengkel) return;
+      btnCheckStatus.disabled = true;
+      btnCheckStatus.textContent = 'Memeriksa Status...';
+      showAlert('Mengecek status aktivasi di server pusat...', 'info');
+
+      try {
+        const res = await postJson(APP_CONFIG.PUSAT_API_URL, {
+          action: 'cekStatusBengkel',
+          idBengkel: currentPendingBengkel.ID_BENGKEL
+        });
+
+        if (!res.ok) {
+          showAlert(res.error || 'Gagal mengecek status.', 'error');
+        } else {
+          const st = String(res.data.STATUS || '').toUpperCase();
+          if (st === 'AKTIF') {
+            await finalizeActiveLogin(currentUser, res.data);
+          } else if (st === 'PENDING') {
+            showAlert('Status masih PENDING. Tunggu konfirmasi aktivasi dari Developer.', 'info');
+          } else {
+            showAlert('Status akun berubah menjadi: ' + st, 'error');
+          }
+        }
+      } catch (err) {
+        showAlert('Gagal terhubung: ' + err.message, 'error');
+      } finally {
+        btnCheckStatus.disabled = false;
+        btnCheckStatus.textContent = 'Cek Status Aktivasi Sekarang';
+      }
+    });
+
+    // Tombol Ganti Akun Google
+    function backToDisclaimer() {
+      clearAlert();
+      currentIdToken = '';
+      currentUser = null;
+      updateInviteBadge();
+      showView('viewDisclaimer', 'Kebijakan Privasi, Disclaimer & Akses Mitra');
+    }
+    document.getElementById('btnBackFromReg').addEventListener('click', backToDisclaimer);
+    document.getElementById('btnBackFromPending').addEventListener('click', backToDisclaimer);
+    document.getElementById('btnBackFromNeedKey').addEventListener('click', backToDisclaimer);
+    document.getElementById('btnBackFromBlocked').addEventListener('click', backToDisclaimer);
+
+    // Tombol Reset Sesi Lokal (untuk uji coba)
+    document.getElementById('btnResetTest').addEventListener('click', () => {
+      if (!confirm('Reset sesi lokal di browser ini? Data di Google Sheets tetap aman.')) return;
+      ['ks_email', 'ks_file_name', 'ks_ss_id', 'ks_has_admin', 'ks_session', 'ks_id_bengkel', 'ks_nama_bengkel', 'ks_notif_pusat', 'ksm_pending_key', 'ksm_pending_ref']
+        .forEach((k) => localStorage.removeItem(k));
+      inviteKey = '';
+      inviteRef = '';
+      backToDisclaimer();
+      showAlert('Sesi lokal dibersihkan.', 'info');
+    });
+
+    // Inisialisasi tombol Google Sign-In
+    window.addEventListener('load', () => {
+      if (typeof google === 'undefined' || !google.accounts || !APP_CONFIG || !APP_CONFIG.GOOGLE_CLIENT_ID) {
+        showAlert('Gagal memuat layanan Google Sign-In. Pastikan koneksi internet aktif.', 'error');
+        return;
+      }
+      google.accounts.id.initialize({
+        client_id: APP_CONFIG.GOOGLE_CLIENT_ID,
+        callback: handleGoogleCredential
+      });
+      google.accounts.id.renderButton(
+        document.getElementById('googleBtnContainer'),
+        {
+          theme: 'filled_blue',
+          size: 'large',
+          shape: 'pill',
+          text: 'continue_with',
+          width: 280
+        }
+      );
+    });
+  </script>
 </body>
 </html>
