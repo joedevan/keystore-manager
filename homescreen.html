@@ -285,7 +285,7 @@
       line-height: 1.2;
     }
 
-    /*Logo icon Histori SERVICE */
+    /* Logo icon Histori SERVICE */
     .slot-logo {
       flex: 1;
       min-height: 0;
@@ -357,7 +357,7 @@
 
     <!-- GRID 3 x 4 (12 SLOT) -->
     <main class="menu-grid" id="menuGrid">
-      <!-- Slot 1: Aktif (Belum ada fungsi klik) -->
+      <!-- Slot 1: Aktif -->
       <button type="button" class="menu-slot active" id="btnHistoriService" data-release="1.0.1">
         <img src="./icons/historiservice578x578.png" alt="Histori Service" class="slot-logo">
         <span class="slot-label">Histori Service</span>
@@ -514,10 +514,10 @@
     const ssId = localStorage.getItem('ks_ss_id');
 
     if (!rawSession || !ssId) {
-      window.location.replace('./login.html');
+      window.location.replace('./disclaimer.html');
     } else {
       const session = JSON.parse(rawSession);
-      document.getElementById('valUser').textContent = 'Halo, ' + (session.username || '-');
+      document.getElementById('valUser').textContent = 'Halo, ' + (session.username || session.name || '-');
       document.getElementById('roleBadge').textContent = session.role || 'SUPER_ADMIN';
       document.getElementById('valFile').textContent = localStorage.getItem('ks_file_name') || '-';
     }
@@ -540,7 +540,7 @@
 
     if (currentUrlVer) {
       fetch('./homescreen.html', { cache: 'reload' }).catch(() => {});
-      fetch('./login.html', { cache: 'reload' }).catch(() => {});
+      fetch('./disclaimer.html', { cache: 'reload' }).catch(() => {});
     }
 
     document.getElementById('appVersion').textContent = 'v' + savedVersion;
@@ -577,7 +577,6 @@
         const remoteVersion = String(data.version || '').trim();
         if (!remoteVersion) return;
 
-        // Cukup bandingkan dengan versi tersimpan agar tidak nyangkut berulang
         if (compareVersion(remoteVersion, savedVersion) > 0) {
           latestRemoteVersion = remoteVersion;
           btnUpdate.style.display = 'inline-flex';
@@ -609,7 +608,7 @@
         }
         await Promise.all([
           fetch('./homescreen.html', { cache: 'reload' }).catch(() => {}),
-          fetch('./login.html', { cache: 'reload' }).catch(() => {})
+          fetch('./disclaimer.html', { cache: 'reload' }).catch(() => {})
         ]);
       } catch (err) {
         // Lanjut reload
@@ -633,11 +632,11 @@
         window.location.href = './screenbtnhistoriservice.html';
       });
     }
-    
-    // Keluar akun aplikasi (kembali ke halaman login)
+
+    // Keluar akun aplikasi (kembali ke halaman disclaimer/login)
     document.getElementById('btnLogout').addEventListener('click', () => {
       localStorage.removeItem('ks_session');
-      window.location.replace('./login.html');
+      window.location.replace('./disclaimer.html');
     });
   </script>
 
