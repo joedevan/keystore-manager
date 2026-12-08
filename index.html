@@ -164,13 +164,20 @@
 
   <!-- Logika Khusus Splash Screen -->
   <script>
-    // 1. Ambil nama & versi dari config.js
+    // 1. Amankan kode undangan (?key=...) dari link Admin Pusat PC agar tidak hilang
+    const urlParams = new URLSearchParams(window.location.search);
+    const inviteKey = urlParams.get('key');
+    if (inviteKey) {
+      localStorage.setItem('ksm_pending_key', inviteKey);
+    }
+
+    // 2. Ambil nama & versi dari config.js
     if (typeof APP_CONFIG !== 'undefined') {
       document.getElementById('appName').textContent = APP_CONFIG.APP_NAME;
       document.getElementById('appVersion').textContent = 'v' + APP_CONFIG.APP_VERSION;
     }
 
-    // 2. Daftarkan Service Worker agar Chrome menampilkan opsi "Instal Aplikasi"
+    // 3. Daftarkan Service Worker agar Chrome menampilkan opsi "Instal Aplikasi"
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js')
@@ -179,10 +186,11 @@
       });
     }
 
-    // 3. Jalankan transisi setelah animasi selesai (5 detik)
+    // 4. Transisi ke disclaimer.html setelah animasi selesai (5 detik) sambil membawa ?key=...
     setTimeout(() => {
-      document.getElementById('statusText').textContent = 'Membuka halaman login...';
-      window.location.replace('./login.html');
+      document.getElementById('statusText').textContent = 'Membuka halaman persetujuan...';
+      const query = window.location.search || '';
+      window.location.replace('./disclaimer.html' + query);
     }, 5000);
   </script>
 
