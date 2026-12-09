@@ -14,436 +14,96 @@
   <script src="https://accounts.google.com/gsi/client" async defer></script>
 
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    }
-
-    body {
-      background-color: #0B192C;
-      background-image: radial-gradient(circle at top, #132C4E 0%, #0B192C 70%);
-      color: #F8FAFC;
-      min-height: 100vh;
-      min-height: 100dvh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 18px 16px 28px;
-    }
-
-    .card {
-      width: 100%;
-      max-width: 440px;
-      background: rgba(17, 34, 64, 0.9);
-      border: 1px solid rgba(125, 211, 252, 0.16);
-      border-radius: 18px;
-      padding: 22px 18px;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.38);
-      animation: fadeIn 0.35s ease-out;
-    }
-
-    .brand-header {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      margin-bottom: 16px;
-    }
-
-    .brand-logo {
-      width: 58px;
-      height: 58px;
-      object-fit: contain;
-      margin-bottom: 8px;
-      filter: drop-shadow(0 0 12px rgba(56, 189, 248, 0.3));
-    }
-
-    .brand-title {
-      font-size: 19px;
-      font-weight: 700;
-      color: #F8FAFC;
-      margin-bottom: 4px;
-    }
-
-    .brand-subtitle {
-      font-size: 12px;
-      color: #94A3B8;
-      line-height: 1.4;
-    }
-
-    .badge-pill {
-      display: inline-block;
-      margin-top: 8px;
-      padding: 4px 11px;
-      border-radius: 99px;
-      background: rgba(56, 189, 248, 0.14);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      color: #7DD3FC;
-      font-size: 11px;
-      font-weight: 600;
-    }
-
-    .badge-pill.danger {
-      background: rgba(239, 68, 68, 0.16);
-      border-color: rgba(239, 68, 68, 0.4);
-      color: #FCA5A5;
-    }
-
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background-color: #0B192C; background-image: radial-gradient(circle at top, #132C4E 0%, #0B192C 70%); color: #F8FAFC; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; align-items: center; padding: 18px 16px 28px; }
+    .card { width: 100%; max-width: 440px; background: rgba(17, 34, 64, 0.9); border: 1px solid rgba(125, 211, 252, 0.16); border-radius: 18px; padding: 22px 18px; box-shadow: 0 14px 36px rgba(0, 0, 0, 0.38); animation: fadeIn 0.35s ease-out; }
+    .brand-header { display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: 16px; }
+    .brand-logo { width: 58px; height: 58px; object-fit: contain; margin-bottom: 8px; filter: drop-shadow(0 0 12px rgba(56, 189, 248, 0.3)); }
+    .brand-title { font-size: 19px; font-weight: 700; color: #F8FAFC; margin-bottom: 4px; }
+    .brand-subtitle { font-size: 12px; color: #94A3B8; line-height: 1.4; }
+    .badge-pill { display: inline-block; margin-top: 8px; padding: 4px 11px; border-radius: 99px; background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.35); color: #7DD3FC; font-size: 11px; font-weight: 600; }
+    .badge-pill.danger { background: rgba(239, 68, 68, 0.16); border-color: rgba(239, 68, 68, 0.4); color: #FCA5A5; }
     .view-section { display: none; }
     .view-section.active { display: block; }
-
-    .policy-box {
-      background: #0B192C;
-      border: 1px solid rgba(148, 163, 184, 0.22);
-      border-radius: 12px;
-      padding: 14px;
-      font-size: 12px;
-      color: #CBD5E1;
-      line-height: 1.55;
-      margin-bottom: 14px;
-      max-height: 270px;
-      overflow-y: auto;
-    }
-
+    .policy-box { background: #0B192C; border: 1px solid rgba(148, 163, 184, 0.22); border-radius: 12px; padding: 14px; font-size: 12px; color: #CBD5E1; line-height: 1.55; margin-bottom: 14px; max-height: 270px; overflow-y: auto; }
     .policy-box h2 { color: #38BDF8; font-size: 13px; margin-bottom: 4px; }
     .policy-box h3 { color: #E2E8F0; font-size: 12px; margin-top: 10px; margin-bottom: 4px; }
     .policy-box p { margin-bottom: 6px; }
     .policy-box ul { padding-left: 16px; margin-bottom: 6px; }
     .policy-box li { margin-bottom: 4px; }
     .policy-meta { font-size: 11px; color: #64748B; margin-bottom: 8px; }
-
-    .checkbox-row {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      margin-bottom: 14px;
-      font-size: 12.5px;
-      color: #E2E8F0;
-      cursor: pointer;
-      line-height: 1.4;
-      user-select: none;
-    }
-
-    .checkbox-row input {
-      width: 18px;
-      height: 18px;
-      margin-top: 1px;
-      accent-color: #38BDF8;
-      flex-shrink: 0;
-    }
-
-    .google-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-      padding: 10px;
-      border-radius: 12px;
-      background: rgba(11, 25, 44, 0.65);
-      border: 1px dashed rgba(148, 163, 184, 0.25);
-      transition: opacity 0.2s;
-    }
-
+    .checkbox-row { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 14px; font-size: 12.5px; color: #E2E8F0; cursor: pointer; line-height: 1.4; user-select: none; }
+    .checkbox-row input { width: 18px; height: 18px; margin-top: 1px; accent-color: #38BDF8; flex-shrink: 0; }
+    .google-wrap { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 10px; border-radius: 12px; background: rgba(11, 25, 44, 0.65); border: 1px dashed rgba(148, 163, 184, 0.25); transition: opacity 0.2s; }
     .google-wrap.locked { opacity: 0.42; pointer-events: none; }
     .google-hint { font-size: 11px; color: #94A3B8; text-align: center; }
-
-    .user-chip {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 12px;
-      border-radius: 12px;
-      background: #0B192C;
-      border: 1px solid rgba(56, 189, 248, 0.25);
-      margin-bottom: 14px;
-    }
-
-    .user-chip img {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 1px solid rgba(56, 189, 248, 0.4);
-    }
-
+    .user-chip { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; background: #0B192C; border: 1px solid rgba(56, 189, 248, 0.25); margin-bottom: 14px; }
+    .user-chip img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; border: 1px solid rgba(56, 189, 248, 0.4); }
     .user-chip-info { min-width: 0; flex: 1; }
-    .user-chip-name {
-      font-size: 13px;
-      font-weight: 700;
-      color: #F8FAFC;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .user-chip-email {
-      font-size: 11.5px;
-      color: #7DD3FC;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
+    .user-chip-name { font-size: 13px; font-weight: 700; color: #F8FAFC; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .user-chip-email { font-size: 11.5px; color: #7DD3FC; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .form-group { margin-bottom: 12px; }
-    .form-label {
-      display: block;
-      font-size: 12.5px;
-      color: #CBD5E1;
-      margin-bottom: 5px;
-      font-weight: 500;
-    }
-
-    .form-input {
-      width: 100%;
-      padding: 11px 13px;
-      background: #0B192C;
-      border: 1px solid rgba(148, 163, 184, 0.25);
-      border-radius: 10px;
-      color: #FFFFFF;
-      font-size: 14px;
-      outline: none;
-      transition: border-color 0.2s, box-shadow 0.2s;
-    }
-
-    .form-input:focus {
-      border-color: #38BDF8;
-      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
-    }
-
-    .btn-primary {
-      width: 100%;
-      margin-top: 6px;
-      padding: 12px;
-      background: linear-gradient(90deg, #0284C7, #38BDF8);
-      border: none;
-      border-radius: 10px;
-      color: #0B192C;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
+    .form-label { display: block; font-size: 12.5px; color: #CBD5E1; margin-bottom: 5px; font-weight: 500; }
+    .form-input { width: 100%; padding: 11px 13px; background: #0B192C; border: 1px solid rgba(148, 163, 184, 0.25); border-radius: 10px; color: #FFFFFF; font-size: 14px; outline: none; transition: border-color 0.2s, box-shadow 0.2s; }
+    .form-input:focus { border-color: #38BDF8; box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15); }
+    .btn-primary { width: 100%; margin-top: 6px; padding: 12px; background: linear-gradient(90deg, #0284C7, #38BDF8); border: none; border-radius: 10px; color: #0B192C; font-size: 14px; font-weight: 700; cursor: pointer; }
     .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
-
-    .btn-success {
-      width: 100%;
-      margin-top: 8px;
-      padding: 13px;
-      background: linear-gradient(90deg, #16A34A, #22C55E);
-      border: none;
-      border-radius: 10px;
-      color: #052E16;
-      font-size: 14px;
-      font-weight: 800;
-      cursor: pointer;
-      box-shadow: 0 6px 18px rgba(34, 197, 94, 0.25);
-    }
-
-    .btn-secondary {
-      width: 100%;
-      margin-top: 8px;
-      padding: 10px;
-      background: rgba(148, 163, 184, 0.12);
-      border: 1px solid rgba(148, 163, 184, 0.28);
-      border-radius: 10px;
-      color: #CBD5E1;
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .key-box {
-      background: #0B192C;
-      border: 1px dashed rgba(56, 189, 248, 0.55);
-      border-radius: 12px;
-      padding: 14px;
-      text-align: center;
-      margin-bottom: 12px;
-    }
-
-    .key-box-value {
-      font-size: 19px;
-      font-weight: 800;
-      color: #38BDF8;
-      letter-spacing: 0.8px;
-      word-break: break-all;
-    }
-
-    .info-list {
-      background: rgba(11, 25, 44, 0.65);
-      border: 1px solid rgba(148, 163, 184, 0.18);
-      border-radius: 10px;
-      padding: 11px 12px;
-      font-size: 12px;
-      color: #CBD5E1;
-      line-height: 1.55;
-      margin-bottom: 10px;
-    }
-
-    .shortcut-steps {
-      background: rgba(11, 25, 44, 0.85);
-      border: 1px solid rgba(56, 189, 248, 0.32);
-      border-radius: 12px;
-      padding: 12px 14px;
-      font-size: 12px;
-      color: #E2E8F0;
-      line-height: 1.55;
-      margin-bottom: 12px;
-      text-align: left;
-    }
-
-    .shortcut-steps-title {
-      font-size: 12px;
-      font-weight: 700;
-      color: #38BDF8;
-      margin-bottom: 6px;
-    }
-
-    .shortcut-steps ol { padding-left: 18px; }
-    .shortcut-steps li { margin-bottom: 5px; }
-
-    .warn-note-box {
-      background: rgba(245, 158, 11, 0.12);
-      border: 1px solid rgba(251, 191, 36, 0.38);
-      border-radius: 10px;
-      padding: 11px 12px;
-      font-size: 12px;
-      color: #FDE68A;
-      line-height: 1.5;
-      margin-bottom: 12px;
-      text-align: left;
-    }
-
-    .alert-box {
-      display: none;
-      margin-top: 14px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      font-size: 12.5px;
-      line-height: 1.45;
-      text-align: center;
-    }
-
+    .btn-success { width: 100%; margin-top: 8px; padding: 13px; background: linear-gradient(90deg, #16A34A, #22C55E); border: none; border-radius: 10px; color: #052E16; font-size: 14px; font-weight: 800; cursor: pointer; box-shadow: 0 6px 18px rgba(34, 197, 94, 0.25); }
+    .btn-secondary { width: 100%; margin-top: 8px; padding: 10px; background: rgba(148, 163, 184, 0.12); border: 1px solid rgba(148, 163, 184, 0.28); border-radius: 10px; color: #CBD5E1; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+    .key-box { background: #0B192C; border: 1px dashed rgba(56, 189, 248, 0.55); border-radius: 12px; padding: 14px; text-align: center; margin-bottom: 12px; }
+    .key-box-value { font-size: 19px; font-weight: 800; color: #38BDF8; letter-spacing: 0.8px; word-break: break-all; }
+    .info-list { background: rgba(11, 25, 44, 0.65); border: 1px solid rgba(148, 163, 184, 0.18); border-radius: 10px; padding: 11px 12px; font-size: 12px; color: #CBD5E1; line-height: 1.55; margin-bottom: 10px; }
+    .alert-box { display: none; margin-top: 14px; padding: 10px 12px; border-radius: 10px; font-size: 12.5px; line-height: 1.45; text-align: center; }
     .alert-error { background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.35); color: #FCA5A5; }
     .alert-success { background: rgba(34, 197, 94, 0.15); border: 1px solid rgba(34, 197, 94, 0.35); color: #86EFAC; }
     .alert-info { background: rgba(56, 189, 248, 0.15); border: 1px solid rgba(56, 189, 248, 0.35); color: #7DD3FC; }
-
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(4, 10, 22, 0.85);
-      backdrop-filter: blur(5px);
-      display: none;
-      justify-content: center;
-      align-items: center;
-      padding: 18px;
-      z-index: 999;
-    }
-
-    .modal-overlay.open {
-      display: flex;
-      animation: fadeIn 0.2s ease-out;
-    }
-
-    .modal-box {
-      width: 100%;
-      max-width: 400px;
-      background: #112240;
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      border-radius: 16px;
-      padding: 20px 18px;
-      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.55);
-    }
-
-    .modal-logo {
-      width: 48px;
-      height: 48px;
-      object-fit: contain;
-      display: block;
-      margin: 0 auto 10px;
-      filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.35));
-    }
-
-    .modal-title {
-      font-size: 16px;
-      font-weight: 700;
-      color: #F8FAFC;
-      text-align: center;
-      margin-bottom: 6px;
-    }
-
-    .modal-desc {
-      font-size: 12.5px;
-      color: #CBD5E1;
-      text-align: center;
-      line-height: 1.5;
-      margin-bottom: 12px;
-    }
-
-    .modal-error {
-      display: none;
-      margin-top: 8px;
-      margin-bottom: 8px;
-      padding: 8px 10px;
-      border-radius: 8px;
-      background: rgba(239, 68, 68, 0.16);
-      border: 1px solid rgba(239, 68, 68, 0.38);
-      color: #FCA5A5;
-      font-size: 12px;
-      text-align: center;
-      line-height: 1.45;
-    }
-
-    .spinner-wrap {
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-      padding: 18px 8px;
-      text-align: center;
-    }
-
-    .spinner {
-      width: 36px;
-      height: 36px;
-      border: 3px solid rgba(56, 189, 248, 0.25);
-      border-top-color: #38BDF8;
-      border-radius: 50%;
-      animation: spin 0.85s linear infinite;
-    }
-
-    .footer-area {
-      margin-top: 16px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .btn-reset {
-      background: none;
-      border: 1px dashed rgba(148, 163, 184, 0.32);
-      color: #94A3B8;
-      font-size: 11px;
-      padding: 5px 12px;
-      border-radius: 8px;
-      cursor: pointer;
-    }
-
+    
+    /* MODAL STYLING */
+    .modal-overlay { position: fixed; inset: 0; background: rgba(4, 10, 22, 0.85); backdrop-filter: blur(5px); display: none; justify-content: center; align-items: center; padding: 18px; z-index: 999; }
+    .modal-overlay.open { display: flex; animation: fadeIn 0.2s ease-out; }
+    .modal-box { width: 100%; max-width: 400px; background: #112240; border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 16px; padding: 20px 18px; box-shadow: 0 20px 48px rgba(0, 0, 0, 0.55); }
+    .modal-logo { width: 48px; height: 48px; object-fit: contain; display: block; margin: 0 auto 10px; filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.35)); }
+    .modal-title { font-size: 16px; font-weight: 700; color: #F8FAFC; text-align: center; margin-bottom: 6px; }
+    .modal-desc { font-size: 12.5px; color: #CBD5E1; text-align: center; line-height: 1.5; margin-bottom: 12px; }
+    .modal-error { display: none; margin-top: 8px; margin-bottom: 8px; padding: 8px 10px; border-radius: 8px; background: rgba(239, 68, 68, 0.16); border: 1px solid rgba(239, 68, 68, 0.38); color: #FCA5A5; font-size: 12px; text-align: center; line-height: 1.45; }
+    .spinner-wrap { display: none; flex-direction: column; align-items: center; gap: 10px; padding: 18px 8px; text-align: center; }
+    .spinner { width: 36px; height: 36px; border: 3px solid rgba(56, 189, 248, 0.25); border-top-color: #38BDF8; border-radius: 50%; animation: spin 0.85s linear infinite; }
+    .footer-area { margin-top: 16px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    .btn-reset { background: none; border: 1px dashed rgba(148, 163, 184, 0.32); color: #94A3B8; font-size: 11px; padding: 5px 12px; border-radius: 8px; cursor: pointer; }
     .footer-version { font-size: 11px; color: #64748B; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes spin { to { transform: rotate(360deg); } }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
+    /* ANIMASI PANAH PENUNJUK TITIK 3 */
+    @keyframes floatArrow {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-10px) scale(1.1); }
     }
-
-    @keyframes spin {
-      to { transform: rotate(360deg); }
+    .arrow-guide {
+      display: none;
+      position: fixed;
+      top: 15px;
+      right: 15px;
+      z-index: 9999;
+      pointer-events: none;
+    }
+    .arrow-guide svg {
+      width: 80px;
+      height: 80px;
+      fill: #FBBF24;
+      filter: drop-shadow(0 0 10px rgba(251, 191, 36, 0.8));
+      animation: floatArrow 1.5s infinite;
     }
   </style>
 </head>
 <body>
+
+  <!-- PANAH PENUNJUK KE TITIK 3 -->
+  <div class="arrow-guide" id="arrowGuide">
+    <svg viewBox="0 0 24 24">
+      <path d="M12 2L22 12H17V22H7V12H2L12 2Z"/>
+    </svg>
+  </div>
 
   <div class="card">
     <div class="brand-header">
@@ -453,13 +113,11 @@
       <span class="badge-pill" id="inviteBadge" style="display: none;"></span>
     </div>
 
-    <!-- VIEW 1: DISCLAIMER + LOGIN GOOGLE -->
     <div id="viewDisclaimer" class="view-section active">
       <div class="policy-box">
         <h2>Kebijakan Privasi &amp; Disclaimer — KeyStore Manager (KSM)</h2>
         <div class="policy-meta">Terakhir diperbarui: Desember 2026</div>
         <p><strong>KeyStore Manager (KSM)</strong> adalah aplikasi manajemen operasional, pencatatan, dan histori servis bagi bengkel mitra.</p>
-
         <h3>1. Kebijakan Privasi &amp; Autentikasi Google</h3>
         <p>Saat Anda masuk menggunakan akun Google (Google Sign-In), aplikasi hanya meminta profil dasar berupa <strong>alamat email (Gmail)</strong>, <strong>nama profil</strong>, dan <strong>foto profil</strong> untuk memverifikasi identitas akun bengkel Anda.</p>
         <ul>
@@ -467,17 +125,14 @@
           <li>Menghubungkan data operasional dan histori servis bengkel dengan identitas akun yang sah.</li>
           <li>Aplikasi ini tidak membaca, mengubah, atau mengakses isi kotak masuk Gmail maupun berkas pribadi di Google Drive Anda.</li>
         </ul>
-
         <h3>2. Keamanan &amp; Penyimpanan Data</h3>
         <p>Data pendaftaran dan aktivitas bengkel disimpan terpisah pada basis data internal sistem KSM dan tidak diperjualbelikan atau dibagikan kepada pihak ketiga di luar ekosistem layanan bengkel mitra.</p>
-
         <h3>3. Disclaimer (Penafian)</h3>
         <ul>
           <li>Seluruh data transaksi, catatan servis, harga suku cadang, dan keakuratan informasi bengkel yang diinput ke dalam KSM sepenuhnya menjadi tanggung jawab masing-masing pengelola/pemilik bengkel mitra.</li>
           <li>Pengembang KSM hanya menyediakan sarana pencatatan digital dan tidak bertanggung jawab atas segala perselisihan layanan, garansi perbaikan, atau kerugian transaksi antara bengkel dan pelanggan.</li>
           <li>Pengembang berhak menonaktifkan akses akun bengkel apabila ditemukan penyalahgunaan sistem atau pelanggaran ketentuan jaringan mitra.</li>
         </ul>
-
         <h3>4. Kontak Pengembang</h3>
         <p>Pertanyaan terkait privasi, disclaimer, atau pengelolaan akun bengkel dapat menghubungi pengembang melalui email: <strong>vivojoesep@gmail.com</strong></p>
       </div>
@@ -493,7 +148,6 @@
       </div>
     </div>
 
-    <!-- VIEW 2: FORM PENDAFTARAN BENGKEL BARU -->
     <form id="viewRegister" class="view-section" autocomplete="off">
       <div class="user-chip">
         <img id="regAvatar" src="./icons/icon-192.png" alt="Profil">
@@ -502,41 +156,16 @@
           <div class="user-chip-email" id="regUserEmail">-</div>
         </div>
       </div>
-
-      <div class="info-list" id="regPerujukInfo">
-        Perujuk undangan: <strong>-</strong>
-      </div>
-
-      <div class="form-group">
-        <label class="form-label" for="regNamaBengkel">Nama Bengkel / Usaha *</label>
-        <input type="text" id="regNamaBengkel" class="form-input" placeholder="contoh: KD.MOTOR" required>
-      </div>
-
-      <div class="form-group">
-        <label class="form-label" for="regOwner">Nama Pemilik (Owner) *</label>
-        <input type="text" id="regOwner" class="form-input" placeholder="Nama lengkap pemilik" required>
-      </div>
-
-      <div class="form-group">
-        <label class="form-label" for="regNoWa">Nomor WhatsApp Aktif *</label>
-        <input type="tel" id="regNoWa" class="form-input" placeholder="contoh: 081234567890" required>
-      </div>
-
-      <div class="form-group">
-        <label class="form-label" for="regAlamat">Alamat Lengkap Bengkel *</label>
-        <input type="text" id="regAlamat" class="form-input" placeholder="Desa/Kelurahan, Kecamatan, Kabupaten" required>
-      </div>
-
-      <div class="form-group">
-        <label class="form-label" for="regMaps">Link Google Maps Bengkel (Opsional)</label>
-        <input type="url" id="regMaps" class="form-input" placeholder="https://maps.app.goo.gl/...">
-      </div>
-
+      <div class="info-list" id="regPerujukInfo">Perujuk undangan: <strong>-</strong></div>
+      <div class="form-group"><label class="form-label" for="regNamaBengkel">Nama Bengkel / Usaha *</label><input type="text" id="regNamaBengkel" class="form-input" placeholder="contoh: KD.MOTOR" required></div>
+      <div class="form-group"><label class="form-label" for="regOwner">Nama Pemilik (Owner) *</label><input type="text" id="regOwner" class="form-input" placeholder="Nama lengkap pemilik" required></div>
+      <div class="form-group"><label class="form-label" for="regNoWa">Nomor WhatsApp Aktif *</label><input type="tel" id="regNoWa" class="form-input" placeholder="contoh: 081234567890" required></div>
+      <div class="form-group"><label class="form-label" for="regAlamat">Alamat Lengkap Bengkel *</label><input type="text" id="regAlamat" class="form-input" placeholder="Desa/Kelurahan, Kecamatan, Kabupaten" required></div>
+      <div class="form-group"><label class="form-label" for="regMaps">Link Google Maps Bengkel (Opsional)</label><input type="url" id="regMaps" class="form-input" placeholder="https://maps.app.goo.gl/..."></div>
       <button type="submit" class="btn-primary" id="btnNextIdKey">Lanjut Konfirmasi ID Key</button>
       <button type="button" class="btn-secondary" id="btnBackFromReg">Ganti Akun Google</button>
     </form>
 
-    <!-- VIEW 3: BELUM TERDAFTAR & TIDAK MEMBAWA LINK KUNCI -->
     <div id="viewNeedKey" class="view-section">
       <div class="user-chip">
         <img id="nkAvatar" src="./icons/icon-192.png" alt="Profil">
@@ -545,81 +174,61 @@
           <div class="user-chip-email" id="nkUserEmail">-</div>
         </div>
       </div>
-
-      <div class="info-list">
-        Akun Gmail Anda belum terdaftar di jaringan mitra KSM. Pendaftaran bengkel baru hanya dibuka melalui <strong>Link Kunci Undangan</strong> dari Developer atau rekomendasi bengkel mitra aktif.
-      </div>
-
-      <div class="form-group">
-        <label class="form-label" for="manualKeyInput">Punya Kode Kunci? Masukkan di sini:</label>
-        <input type="text" id="manualKeyInput" class="form-input" placeholder="contoh: devKSM297139">
-      </div>
-
+      <div class="info-list">Akun Gmail Anda belum terdaftar di jaringan mitra KSM. Pendaftaran bengkel baru hanya dibuka melalui <strong>Link Kunci Undangan</strong> dari Developer atau rekomendasi bengkel mitra aktif.</div>
+      <div class="form-group"><label class="form-label" for="manualKeyInput">Punya Kode Kunci? Masukkan di sini:</label><input type="text" id="manualKeyInput" class="form-input" placeholder="contoh: devKSM297139"></div>
       <button type="button" class="btn-primary" id="btnVerifyManualKey">Verifikasi Kode Kunci</button>
       <button type="button" class="btn-secondary" id="btnBackFromNeedKey">Ganti Akun Google</button>
     </div>
 
-    <!-- VIEW 4: AKUN NONAKTIF / DITOLAK -->
     <div id="viewBlocked" class="view-section">
-      <div class="info-list" id="blockedDetail">
-        Status akun bengkel Anda saat ini tidak aktif.
-      </div>
+      <div class="info-list" id="blockedDetail">Status akun bengkel Anda saat ini tidak aktif.</div>
       <button type="button" class="btn-secondary" id="btnBackFromBlocked">Ganti Akun Google</button>
     </div>
 
     <div class="alert-box" id="alertBox"></div>
   </div>
 
-  <!-- MODAL 0: INSTALL APLIKASI (KONSEP BARU) -->
+  <!-- MODAL: INSTALL APLIKASI -->
   <div class="modal-overlay" id="modalSetupChoice">
     <div class="modal-box">
-      <!-- State A: 1 Pilihan Utama -->
       <div id="setupStepChoose">
         <img src="./icons/icon-192.png" alt="Logo KSM" class="modal-logo">
         <div class="modal-title">Install KeyStore Manager</div>
         <p class="modal-desc">
           Silakan klik tombol <strong>Install Aplikasi</strong> di bawah dan ikuti instruksi penginstalan agar bisa melanjutkan ke proses registrasi.
         </p>
-
         <div class="modal-error" id="setupChoiceNote"></div>
-
         <button type="button" class="btn-success" id="btnOptInstallApp">
           Install Aplikasi
         </button>
       </div>
 
-      <!-- State B: Loading -->
       <div class="spinner-wrap" id="setupStepLoading">
         <div class="spinner"></div>
         <div class="modal-title" id="setupLoadTitle" style="margin-bottom: 2px;">Memproses Install Aplikasi...</div>
         <p class="modal-desc" id="setupLoadDesc" style="margin-bottom: 0;">
-          Mohon tunggu sebentar, sedang menyiapkan pemasangan aplikasi KSM ke layar depan HP Anda...
+          Mohon tunggu sebentar...
         </p>
       </div>
 
-      <!-- State C: Selesai Install -->
       <div id="setupStepInstalled" style="display: none;">
         <img src="./icons/icon-192.png" alt="Logo KSM" class="modal-logo">
         <div class="modal-title">Aplikasi Sudah Diinstal!</div>
         <p class="modal-desc" style="margin-bottom: 10px;">
           Silakan <strong>keluar dulu dari browser ini secara manual</strong>, lalu buka ikon <strong>KeyStore Manager</strong> di layar depan HP Anda untuk melanjutkan registrasi.
         </p>
-        <button type="button" class="btn-primary" id="btnOK">
-          Saya Mengerti
-        </button>
+        <button type="button" class="btn-primary" id="btnOK">Saya Mengerti</button>
       </div>
     </div>
   </div>
 
-  <!-- MODAL 1: POP-UP KETIK ULANG ID KEY BENGKEL -->
+  <!-- MODAL KETIK ULANG ID KEY -->
   <div class="modal-overlay" id="modalIdKey">
     <div class="modal-box">
       <div id="modalIdKeyFormArea">
         <div class="modal-title">Konfirmasi ID Key Bengkel</div>
         <p class="modal-desc">ID Key bengkel Anda adalah:</p>
-        <div class="key-box">
-          <div class="key-box-value" id="modalGeneratedKey">-</div>
-        </div>
+        <div class="key-box"><div class="key-box-value" id="modalGeneratedKey">-</div></div>
         <div class="form-group">
           <label class="form-label" for="inputRetypeKey">Silakan ketik ulang ID Key di atas (boleh tanpa tanda _ ):</label>
           <input type="text" id="inputRetypeKey" class="form-input" placeholder="Ketik ulang ID Key di sini" autocomplete="off">
@@ -628,27 +237,20 @@
         <button type="button" class="btn-primary" id="btnKirim">Kirim Pengajuan</button>
         <button type="button" class="btn-secondary" id="btnCancelModalKey">Kembali Edit Data</button>
       </div>
-
       <div class="spinner-wrap" id="modalLoadingArea">
         <div class="spinner"></div>
         <div class="modal-title" style="margin-bottom: 2px;">Mengirim Pengajuan...</div>
-        <p class="modal-desc" style="margin-bottom: 0;">
-          Menyimpan data bengkel dan meneruskan notifikasi ke Admin Pusat...
-        </p>
+        <p class="modal-desc" style="margin-bottom: 0;">Menyimpan data bengkel...</p>
       </div>
     </div>
   </div>
 
-  <!-- MODAL 2: POP-UP SUKSES KIRIM -> MASUK HOMESCREEN -->
+  <!-- MODAL SUKSES KIRIM -->
   <div class="modal-overlay" id="modalSuccessWait">
     <div class="modal-box">
       <div class="modal-title">Pengajuan Terkirim!</div>
-      <p class="modal-desc">
-        Aplikasi akan segera aktif setelah proses <strong>1 x 24 jam</strong>. Harap sabar menunggu.
-      </p>
-      <button type="button" class="btn-success" id="btnGoPendingHome">
-        Masuk ke Home Screen (Mode Pending)
-      </button>
+      <p class="modal-desc">Aplikasi akan segera aktif setelah proses <strong>1 x 24 jam</strong>. Harap sabar menunggu.</p>
+      <button type="button" class="btn-success" id="btnGoPendingHome">Masuk ke Home Screen (Mode Pending)</button>
     </div>
   </div>
 
@@ -671,9 +273,7 @@
     if (!viewOnlyPolicy) {
       const hasSession = Boolean(localStorage.getItem('ks_session') && localStorage.getItem('ks_ss_id'));
       const hasPending = Boolean(localStorage.getItem('ksm_pending_bengkel'));
-      if (hasSession || hasPending) {
-        goToHomeScreen();
-      }
+      if (hasSession || hasPending) { goToHomeScreen(); }
     }
 
     let inviteKey = (urlParams.get('key') || localStorage.getItem('ksm_pending_key') || '').trim();
@@ -681,7 +281,6 @@
     if (urlParams.get('key')) localStorage.setItem('ksm_pending_key', inviteKey);
     if (urlParams.get('ref')) localStorage.setItem('ksm_pending_ref', inviteRef);
 
-    // MENCEGAH POP-UP INSTALL OTOMATIS CHROME
     let deferredInstallPrompt = null;
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
@@ -689,12 +288,9 @@
     });
 
     function ensureSwRegistered() {
-      if ('serviceWorker' in navigator) {
-        return navigator.serviceWorker.register('./sw.js').catch(() => {});
-      }
+      if ('serviceWorker' in navigator) { return navigator.serviceWorker.register('./sw.js').catch(() => {}); }
       return Promise.resolve();
     }
-
     ensureSwRegistered();
 
     if (typeof APP_CONFIG !== 'undefined') {
@@ -708,14 +304,13 @@
     const agreeCheck = document.getElementById('agreeCheck');
     const googleWrap = document.getElementById('googleWrap');
     const googleHint = document.getElementById('googleHint');
+    const arrowGuide = document.getElementById('arrowGuide');
 
     const modalSetupChoice = document.getElementById('modalSetupChoice');
     const setupStepChoose = document.getElementById('setupStepChoose');
     const setupStepLoading = document.getElementById('setupStepLoading');
     const setupStepInstalled = document.getElementById('setupStepInstalled');
     const setupChoiceNote = document.getElementById('setupChoiceNote');
-    const setupLoadTitle = document.getElementById('setupLoadTitle');
-    const setupLoadDesc = document.getElementById('setupLoadDesc');
 
     function showSetupStep(stepName) {
       setupStepChoose.style.display = (stepName === 'choose') ? 'block' : 'none';
@@ -724,53 +319,42 @@
       modalSetupChoice.classList.add('open');
     }
 
-    function isInAppBrowser() {
-      const ua = navigator.userAgent || '';
-      return /FBAN|FBAV|Instagram|Line\/|WhatsApp|wv\)/i.test(ua);
-    }
-
-    // Jalankan modal saat dibuka lewat browser (bukan dari ikon layar depan)
     if (!viewOnlyPolicy && !isStandalone) {
       showSetupStep('choose');
     }
 
-    const INSTALL_WAIT_SECONDS = 8;
     let isInstallLoading = false;
     let installCountdownDone = false;
+    const INSTALL_WAIT_SECONDS = 6;
 
     async function runInstallCountdown(seconds) {
       if (isInstallLoading || installCountdownDone) return;
       isInstallLoading = true;
-      setupLoadTitle.textContent = 'Menginstal Aplikasi KSM...';
+      document.getElementById('setupLoadTitle').textContent = 'Menginstal Aplikasi KSM...';
       showSetupStep('loading');
-
       for (let s = seconds; s >= 1; s--) {
-        setupLoadDesc.textContent =
-          'Mohon tunggu ' + s + ' detik agar logo aplikasi KSM selesai muncul di layar depan HP Anda...';
+        document.getElementById('setupLoadDesc').textContent = 'Mohon tunggu ' + s + ' detik...';
         await new Promise((r) => setTimeout(r, 1000));
       }
-
       isInstallLoading = false;
       installCountdownDone = true;
       showSetupStep('installed');
     }
 
-    // TOMBOL INSTALL APLIKASI
+    // TOMBOL INSTALL APLIKASI DENGAN LOGIKA PINTASAN
     document.getElementById('btnOptInstallApp').addEventListener('click', async () => {
       setupChoiceNote.style.display = 'none';
       installCountdownDone = false;
 
-      setupLoadTitle.textContent = 'Memproses Install Aplikasi...';
-      setupLoadDesc.textContent = 'Sedang menyiapkan proses pemasangan aplikasi KSM ke layar depan HP Anda...';
+      document.getElementById('setupLoadTitle').textContent = 'Memproses Install...';
+      document.getElementById('setupLoadDesc').textContent = 'Sedang menyiapkan...';
       showSetupStep('loading');
 
       await ensureSwRegistered();
-
-      // Tunggu maksimal 3 detik jika prompt install Chrome belum siap
       let waited = 0;
-      while (!deferredInstallPrompt && waited < 3000) {
-        await new Promise((r) => setTimeout(r, 250));
-        waited += 250;
+      while (!deferredInstallPrompt && waited < 2000) {
+        await new Promise((r) => setTimeout(r, 200));
+        waited += 200;
       }
 
       if (deferredInstallPrompt) {
@@ -787,19 +371,17 @@
             setupChoiceNote.style.display = 'block';
             return;
           }
-        } catch (err) {
-          // Lanjut ke fallback
-        }
+        } catch (err) { /* fallback */ }
       }
 
-      // Fallback jika pop-up otomatis diblokir browser (misal: buka dari WA)
+      // JIKA BROWSER TIDAK MENDUKUNG AUTO-INSTALL / IZIN DITOLAK
       showSetupStep('choose');
-      if (isInAppBrowser()) {
-        setupChoiceNote.innerHTML =
-          'Link sedang dibuka di dalam WhatsApp. Klik <strong>titik 3 (⋮)</strong> pojok kanan atas → pilih <strong>Buka di Chrome</strong>, lalu klik Install lagi.';
+      if (navigator.userAgent.match(/FBAN|FBAV|Instagram|Line\/|WhatsApp|wv\)/i)) {
+        setupChoiceNote.innerHTML = 'Link dibuka di dalam WhatsApp. Klik <strong>titik 3 (⋮)</strong> pojok kanan atas → pilih <strong>Buka di Chrome</strong>, lalu klik Install lagi.';
       } else {
-        setupChoiceNote.innerHTML =
-          'Browser Anda belum mendukung instalasi otomatis. Klik <strong>titik 3 (⋮)</strong> di pojok kanan atas Chrome → pilih <strong>Instal Aplikasi</strong> / <strong>Tambahkan ke layar utama</strong>.';
+        setupChoiceNote.innerHTML = 'Karena batasan browser, silakan klik <strong>titik 3 (⋮)</strong> di pojok kanan atas Chrome → pilih <strong>Tambahkan ke Layar Utama</strong>.';
+        // MUNCULKAN PANAH PENUNJUK
+        arrowGuide.style.display = 'block';
       }
       setupChoiceNote.style.display = 'block';
     });
@@ -807,44 +389,11 @@
     // TOMBOL OK SETELAH INSTALL
     document.getElementById('btnOK').addEventListener('click', () => {
       document.body.innerHTML = `
-        <div style="
-          min-height: 100dvh;
-          width: 100%;
-          display: flex;
-          flex-direction: column;
-          justify-content: center;
-          align-items: center;
-          text-align: center;
-          padding: 28px 22px;
-        ">
-          <div style="
-            width: 100%;
-            max-width: 390px;
-            background: rgba(17, 34, 64, 0.92);
-            border: 1px solid rgba(56, 189, 248, 0.35);
-            border-radius: 18px;
-            padding: 28px 20px;
-            box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
-          ">
-            <img src="./icons/icon-192.png" alt="Logo KSM" style="
-              width: 72px;
-              height: 72px;
-              object-fit: contain;
-              margin-bottom: 14px;
-              filter: drop-shadow(0 0 14px rgba(56, 189, 248, 0.4));
-            ">
-            <h2 style="
-              font-size: 20px;
-              font-weight: 800;
-              color: #4ADE80;
-              margin-bottom: 10px;
-            ">Pemasangan Selesai</h2>
-            <p style="
-              font-size: 14px;
-              color: #F8FAFC;
-              line-height: 1.6;
-              margin-bottom: 14px;
-            ">
+        <div style="min-height: 100dvh; width: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 28px 22px;">
+          <div style="width: 100%; max-width: 390px; background: rgba(17, 34, 64, 0.92); border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 18px; padding: 28px 20px; box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);">
+            <img src="./icons/icon-192.png" alt="Logo KSM" style="width: 72px; height: 72px; object-fit: contain; margin-bottom: 14px; filter: drop-shadow(0 0 14px rgba(56, 189, 248, 0.4));">
+            <h2 style="font-size: 20px; font-weight: 800; color: #4ADE80; margin-bottom: 10px;">Pemasangan Selesai</h2>
+            <p style="font-size: 14px; color: #F8FAFC; line-height: 1.6; margin-bottom: 14px;">
               Silakan tekan tombol <strong>Home</strong> HP Anda, lalu buka ikon <strong>KeyStore Manager</strong> di layar depan untuk melanjutkan proses registrasi.
             </p>
           </div>
@@ -852,7 +401,6 @@
       `;
     });
 
-    // Jika event appinstalled muncul dari Chrome (termasuk saat instal manual lewat titik 3)
     window.addEventListener('appinstalled', () => {
       deferredInstallPrompt = null;
       if (!isInstallLoading && !installCountdownDone && modalSetupChoice.classList.contains('open')) {
@@ -860,402 +408,124 @@
       }
     });
 
-    // SISA LOGIKA APLIKASI (TIDAK DIUBAH)
-    let currentIdToken = '';
-    let currentUser = null;
-    let draftRegisterData = null;
-    let generatedIdKey = '';
-
-    function escHtml(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
-    function normalizeKeyCompare(str) {
-      return String(str || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
-    }
-
-    function generateClientIdKey(namaBengkel) {
-      let clean = String(namaBengkel || 'BENGKEL')
-        .trim().toUpperCase().replace(/\s+/g, '_').replace(/[^A-Z0-9_]/g, '').slice(0, 18);
-      if (!clean) clean = 'BENGKEL';
-      const rand = String(Math.floor(1000000 + Math.random() * 9000000));
-      return clean + '_' + rand;
-    }
-
-    function updateInviteBadge() {
-      if (inviteKey) {
-        inviteBadge.textContent = 'Undangan Kunci: ' + inviteKey;
-        inviteBadge.className = 'badge-pill';
-        inviteBadge.style.display = 'inline-block';
-      } else if (inviteRef) {
-        inviteBadge.textContent = 'Rujukan Bengkel: ' + inviteRef;
-        inviteBadge.className = 'badge-pill';
-        inviteBadge.style.display = 'inline-block';
-      } else {
-        inviteBadge.style.display = 'none';
-      }
-    }
+    // SISA LOGIKA (TIDAK DIUBAH)
+    let currentIdToken = ''; let currentUser = null; let draftRegisterData = null; let generatedIdKey = '';
+    function escHtml(str) { return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+    function normalizeKeyCompare(str) { return String(str || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); }
+    function generateClientIdKey(namaBengkel) { let clean = String(namaBengkel || 'BENGKEL').trim().toUpperCase().replace(/\s+/g, '_').replace(/[^A-Z0-9_]/g, '').slice(0, 18); if (!clean) clean = 'BENGKEL'; return clean + '_' + String(Math.floor(1000000 + Math.random() * 9000000)); }
+    function updateInviteBadge() { if (inviteKey) { inviteBadge.textContent = 'Undangan Kunci: ' + inviteKey; inviteBadge.className = 'badge-pill'; inviteBadge.style.display = 'inline-block'; } else if (inviteRef) { inviteBadge.textContent = 'Rujukan Bengkel: ' + inviteRef; inviteBadge.className = 'badge-pill'; inviteBadge.style.display = 'inline-block'; } else { inviteBadge.style.display = 'none'; } }
     updateInviteBadge();
-
-    function showAlert(msg, type) {
-      alertBox.textContent = msg;
-      alertBox.className = 'alert-box alert-' + type;
-      alertBox.style.display = 'block';
-    }
-
-    function clearAlert() {
-      alertBox.style.display = 'none';
-      alertBox.textContent = '';
-    }
-
-    function showView(viewId, subtitleText) {
-      ['viewDisclaimer', 'viewRegister', 'viewNeedKey', 'viewBlocked'].forEach((id) => {
-        document.getElementById(id).classList.toggle('active', id === viewId);
-      });
-      if (subtitleText) headerSubtitle.textContent = subtitleText;
-    }
-
-    async function postJson(url, payload) {
-      if (!url || url.includes('TEMPEL_URL')) {
-        throw new Error('Alamat URL Apps Script belum diatur di config.js.');
-      }
-      const res = await fetch(url, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(payload)
-      });
-      if (!res.ok) throw new Error('Server merespons HTTP ' + res.status);
-      return await res.json();
-    }
-
-    agreeCheck.addEventListener('change', () => {
-      if (agreeCheck.checked) {
-        googleWrap.classList.remove('locked');
-        googleHint.textContent = 'Klik tombol Google di atas untuk masuk atau mendaftar bengkel.';
-      } else {
-        googleWrap.classList.add('locked');
-        googleHint.textContent = 'Centang persetujuan di atas untuk mengaktifkan tombol Login Google.';
-      }
-    });
+    function showAlert(msg, type) { alertBox.textContent = msg; alertBox.className = 'alert-box alert-' + type; alertBox.style.display = 'block'; }
+    function clearAlert() { alertBox.style.display = 'none'; alertBox.textContent = ''; }
+    function showView(viewId, subtitleText) { ['viewDisclaimer', 'viewRegister', 'viewNeedKey', 'viewBlocked'].forEach((id) => { document.getElementById(id).classList.toggle('active', id === viewId); }); if (subtitleText) headerSubtitle.textContent = subtitleText; }
+    async function postJson(url, payload) { if (!url || url.includes('TEMPEL_URL')) throw new Error('Alamat URL Apps Script belum diatur.'); const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) }); if (!res.ok) throw new Error('Server merespons HTTP ' + res.status); return await res.json(); }
+    
+    agreeCheck.addEventListener('change', () => { if (agreeCheck.checked) { googleWrap.classList.remove('locked'); googleHint.textContent = 'Klik tombol Google di atas untuk masuk atau mendaftar bengkel.'; } else { googleWrap.classList.add('locked'); googleHint.textContent = 'Centang persetujuan di atas untuk mengaktifkan tombol Login Google.'; } });
 
     async function finalizeActiveLogin(user, bengkel) {
       showAlert('Akun AKTIF! Menyiapkan database operasional bengkel...', 'info');
-      const dbRes = await postJson(APP_CONFIG.API_URL, {
-        action: 'init_account',
-        email: user.email,
-        disclaimer_agreed: true
-      });
-
-      if (dbRes.status !== 'success') {
-        throw new Error(dbRes.message || 'Gagal menyiapkan Google Sheets bengkel.');
-      }
-
-      localStorage.setItem('ks_email', user.email);
-      localStorage.setItem('ks_file_name', dbRes.file_name || bengkel.NAMA_BENGKEL);
-      localStorage.setItem('ks_ss_id', dbRes.spreadsheet_id);
-      localStorage.setItem('ks_has_admin', 'true');
-      localStorage.setItem('ks_id_bengkel', bengkel.ID_BENGKEL);
-      localStorage.setItem('ks_nama_bengkel', bengkel.NAMA_BENGKEL);
-      localStorage.setItem('ks_notif_pusat', bengkel.NOTIFIKASI_PUSAT || '');
-
-      localStorage.setItem('ks_session', JSON.stringify({
-        id: bengkel.ID_BENGKEL,
-        username: bengkel.OWNER || bengkel.NAMA_BENGKEL || user.name,
-        name: user.name || bengkel.OWNER || bengkel.NAMA_BENGKEL,
-        email: user.email,
-        picture: user.picture || '',
-        role: 'OWNER',
-        loginAt: new Date().toISOString()
-      }));
-
-      localStorage.removeItem('ksm_pending_bengkel');
-      localStorage.removeItem('ksm_pending_key');
-      localStorage.removeItem('ksm_pending_ref');
-
+      const dbRes = await postJson(APP_CONFIG.API_URL, { action: 'init_account', email: user.email, disclaimer_agreed: true });
+      if (dbRes.status !== 'success') throw new Error(dbRes.message || 'Gagal menyiapkan Google Sheets bengkel.');
+      localStorage.setItem('ks_email', user.email); localStorage.setItem('ks_file_name', dbRes.file_name || bengkel.NAMA_BENGKEL); localStorage.setItem('ks_ss_id', dbRes.spreadsheet_id); localStorage.setItem('ks_has_admin', 'true'); localStorage.setItem('ks_id_bengkel', bengkel.ID_BENGKEL); localStorage.setItem('ks_nama_bengkel', bengkel.NAMA_BENGKEL); localStorage.setItem('ks_notif_pusat', bengkel.NOTIFIKASI_PUSAT || '');
+      localStorage.setItem('ks_session', JSON.stringify({ id: bengkel.ID_BENGKEL, username: bengkel.OWNER || bengkel.NAMA_BENGKEL || user.name, name: user.name || bengkel.OWNER || bengkel.NAMA_BENGKEL, email: user.email, picture: user.picture || '', role: 'OWNER', loginAt: new Date().toISOString() }));
+      localStorage.removeItem('ksm_pending_bengkel'); localStorage.removeItem('ksm_pending_key'); localStorage.removeItem('ksm_pending_ref');
       showAlert('Berhasil masuk sebagai ' + bengkel.NAMA_BENGKEL + '! Membuka Home Screen...', 'success');
       setTimeout(goToHomeScreen, 700);
     }
 
     function savePendingLocal(bengkel, user) {
-      const data = {
-        ID_BENGKEL: bengkel.ID_BENGKEL,
-        NAMA_BENGKEL: bengkel.NAMA_BENGKEL || '-',
-        OWNER: bengkel.OWNER || (user ? user.name : ''),
-        email: user ? user.email : (bengkel.email || ''),
-        name: user ? user.name : (bengkel.OWNER || ''),
-        picture: user ? (user.picture || '') : ''
-      };
-      localStorage.setItem('ksm_pending_bengkel', JSON.stringify(data));
-      return data;
+      const data = { ID_BENGKEL: bengkel.ID_BENGKEL, NAMA_BENGKEL: bengkel.NAMA_BENGKEL || '-', OWNER: bengkel.OWNER || (user ? user.name : ''), email: user ? user.email : (bengkel.email || ''), name: user ? user.name : (bengkel.OWNER || ''), picture: user ? (user.picture || '') : '' };
+      localStorage.setItem('ksm_pending_bengkel', JSON.stringify(data)); return data;
     }
 
     async function checkInviteAndOpenRegister(keyVal, refVal) {
       showAlert('Memeriksa keabsahan kode undangan...', 'info');
-      const res = await postJson(APP_CONFIG.PUSAT_API_URL, {
-        action: 'cekUndanganKsm',
-        key: keyVal || '',
-        ref: refVal || ''
-      });
-
-      if (!res.ok) {
-        showAlert(res.error || 'Kode undangan tidak valid.', 'error');
-        openNeedKeyScreen();
-        return;
-      }
-
-      clearAlert();
-      inviteKey = keyVal || '';
-      inviteRef = refVal || '';
-      updateInviteBadge();
-
+      const res = await postJson(APP_CONFIG.PUSAT_API_URL, { action: 'cekUndanganKsm', key: keyVal || '', ref: refVal || '' });
+      if (!res.ok) { showAlert(res.error || 'Kode undangan tidak valid.', 'error'); openNeedKeyScreen(); return; }
+      clearAlert(); inviteKey = keyVal || ''; inviteRef = refVal || ''; updateInviteBadge();
       document.getElementById('regAvatar').src = (currentUser && currentUser.picture) ? currentUser.picture : './icons/icon-192.png';
       document.getElementById('regUserName').textContent = currentUser.name || 'Pemilik Bengkel';
       document.getElementById('regUserEmail').textContent = currentUser.email;
       document.getElementById('regOwner').value = currentUser.name || '';
-      document.getElementById('regPerujukInfo').innerHTML =
-        'Undangan valid dari: <strong>' + escHtml(res.perujukNama || res.perujukId) + '</strong>';
-
+      document.getElementById('regPerujukInfo').innerHTML = 'Undangan valid dari: <strong>' + escHtml(res.perujukNama || res.perujukId) + '</strong>';
       showView('viewRegister', 'Lengkapi Profil Bengkel Mitra Baru');
     }
 
-    function openNeedKeyScreen() {
-      document.getElementById('nkAvatar').src = (currentUser && currentUser.picture) ? currentUser.picture : './icons/icon-192.png';
-      document.getElementById('nkUserName').textContent = currentUser ? (currentUser.name || '-') : '-';
-      document.getElementById('nkUserEmail').textContent = currentUser ? currentUser.email : '-';
-      showView('viewNeedKey', 'Diperlukan Link Kunci Undangan');
-    }
+    function openNeedKeyScreen() { document.getElementById('nkAvatar').src = (currentUser && currentUser.picture) ? currentUser.picture : './icons/icon-192.png'; document.getElementById('nkUserName').textContent = currentUser ? (currentUser.name || '-') : '-'; document.getElementById('nkUserEmail').textContent = currentUser ? currentUser.email : '-'; showView('viewNeedKey', 'Diperlukan Link Kunci Undangan'); }
 
     async function handleGoogleCredential(response) {
       clearAlert();
-      if (!agreeCheck.checked) {
-        showAlert('Centang persetujuan Kebijakan Privasi & Disclaimer terlebih dahulu.', 'error');
-        return;
-      }
-
-      currentIdToken = response.credential;
-      showAlert('Memverifikasi akun Google ke server pusat...', 'info');
-
+      if (!agreeCheck.checked) { showAlert('Centang persetujuan Kebijakan Privasi & Disclaimer terlebih dahulu.', 'error'); return; }
+      currentIdToken = response.credential; showAlert('Memverifikasi akun Google ke server pusat...', 'info');
       try {
-        const res = await postJson(APP_CONFIG.PUSAT_API_URL, {
-          action: 'loginBengkelKsm',
-          idToken: currentIdToken
-        });
-
-        if (!res.ok) {
-          showAlert(res.error || 'Verifikasi akun Google gagal.', 'error');
-          return;
-        }
-
+        const res = await postJson(APP_CONFIG.PUSAT_API_URL, { action: 'loginBengkelKsm', idToken: currentIdToken });
+        if (!res.ok) { showAlert(res.error || 'Verifikasi akun Google gagal.', 'error'); return; }
         currentUser = res.user;
-
         if (res.terdaftar && res.bengkel) {
           const st = String(res.bengkel.STATUS || '').toUpperCase();
-          if (st === 'AKTIF') {
-            await finalizeActiveLogin(currentUser, res.bengkel);
-          } else if (st === 'PENDING') {
-            savePendingLocal(res.bengkel, currentUser);
-            showAlert('Akun Anda berstatus PENDING. Membuka Home Screen...', 'info');
-            setTimeout(goToHomeScreen, 600);
-          } else {
-            clearAlert();
-            localStorage.removeItem('ksm_pending_bengkel');
-            inviteBadge.textContent = 'Status: ' + st;
-            inviteBadge.className = 'badge-pill danger';
-            inviteBadge.style.display = 'inline-block';
-            document.getElementById('blockedDetail').innerHTML =
-              '<strong>Bengkel:</strong> ' + escHtml(res.bengkel.NAMA_BENGKEL || '-') + ' (' + escHtml(res.bengkel.ID_BENGKEL) + ')<br>' +
-              '<strong>Status:</strong> ' + escHtml(st) + '<br>' +
-              '<strong>Keterangan:</strong> ' + escHtml(res.bengkel.CATATAN_VERIFIKASI || 'Hubungi Developer Pusat untuk informasi lebih lanjut.');
+          if (st === 'AKTIF') { await finalizeActiveLogin(currentUser, res.bengkel); }
+          else if (st === 'PENDING') { savePendingLocal(res.bengkel, currentUser); showAlert('Akun Anda berstatus PENDING. Membuka Home Screen...', 'info'); setTimeout(goToHomeScreen, 600); }
+          else {
+            clearAlert(); localStorage.removeItem('ksm_pending_bengkel'); inviteBadge.textContent = 'Status: ' + st; inviteBadge.className = 'badge-pill danger'; inviteBadge.style.display = 'inline-block';
+            document.getElementById('blockedDetail').innerHTML = '<strong>Bengkel:</strong> ' + escHtml(res.bengkel.NAMA_BENGKEL || '-') + ' (' + escHtml(res.bengkel.ID_BENGKEL) + ')<br><strong>Status:</strong> ' + escHtml(st) + '<br><strong>Keterangan:</strong> ' + escHtml(res.bengkel.CATATAN_VERIFIKASI || 'Hubungi Developer Pusat.');
             showView('viewBlocked', 'Akses Bengkel Tidak Aktif');
           }
           return;
         }
-
-        if (inviteKey || inviteRef) {
-          await checkInviteAndOpenRegister(inviteKey, inviteRef);
-        } else {
-          clearAlert();
-          openNeedKeyScreen();
-        }
-      } catch (err) {
-        showAlert('Gagal terhubung: ' + err.message, 'error');
-      }
+        if (inviteKey || inviteRef) { await checkInviteAndOpenRegister(inviteKey, inviteRef); } else { clearAlert(); openNeedKeyScreen(); }
+      } catch (err) { showAlert('Gagal terhubung: ' + err.message, 'error'); }
     }
 
-    const modalIdKey = document.getElementById('modalIdKey');
-    const modalIdKeyFormArea = document.getElementById('modalIdKeyFormArea');
-    const modalLoadingArea = document.getElementById('modalLoadingArea');
-    const modalKeyError = document.getElementById('modalKeyError');
-    const inputRetypeKey = document.getElementById('inputRetypeKey');
-    const modalSuccessWait = document.getElementById('modalSuccessWait');
+    const modalIdKey = document.getElementById('modalIdKey'); const modalIdKeyFormArea = document.getElementById('modalIdKeyFormArea'); const modalLoadingArea = document.getElementById('modalLoadingArea'); const modalKeyError = document.getElementById('modalKeyError'); const inputRetypeKey = document.getElementById('inputRetypeKey'); const modalSuccessWait = document.getElementById('modalSuccessWait');
 
     document.getElementById('viewRegister').addEventListener('submit', (e) => {
-      e.preventDefault();
-      clearAlert();
-
-      draftRegisterData = {
-        NAMA_BENGKEL: document.getElementById('regNamaBengkel').value.trim(),
-        OWNER: document.getElementById('regOwner').value.trim(),
-        NO_WA: document.getElementById('regNoWa').value.trim(),
-        ALAMAT: document.getElementById('regAlamat').value.trim(),
-        LINK_MAPS: document.getElementById('regMaps').value.trim()
-      };
-
+      e.preventDefault(); clearAlert();
+      draftRegisterData = { NAMA_BENGKEL: document.getElementById('regNamaBengkel').value.trim(), OWNER: document.getElementById('regOwner').value.trim(), NO_WA: document.getElementById('regNoWa').value.trim(), ALAMAT: document.getElementById('regAlamat').value.trim(), LINK_MAPS: document.getElementById('regMaps').value.trim() };
       generatedIdKey = generateClientIdKey(draftRegisterData.NAMA_BENGKEL);
-      document.getElementById('modalGeneratedKey').textContent = generatedIdKey;
-      inputRetypeKey.value = '';
-      modalKeyError.style.display = 'none';
-      modalIdKeyFormArea.style.display = 'block';
-      modalLoadingArea.style.display = 'none';
-      modalIdKey.classList.add('open');
-      setTimeout(() => inputRetypeKey.focus(), 150);
+      document.getElementById('modalGeneratedKey').textContent = generatedIdKey; inputRetypeKey.value = ''; modalKeyError.style.display = 'none'; modalIdKeyFormArea.style.display = 'block'; modalLoadingArea.style.display = 'none'; modalIdKey.classList.add('open'); setTimeout(() => inputRetypeKey.focus(), 150);
     });
 
-    document.getElementById('btnCancelModalKey').addEventListener('click', () => {
-      modalIdKey.classList.remove('open');
-    });
+    document.getElementById('btnCancelModalKey').addEventListener('click', () => { modalIdKey.classList.remove('open'); });
 
     document.getElementById('btnKirim').addEventListener('click', async () => {
-      modalKeyError.style.display = 'none';
-      const typed = inputRetypeKey.value.trim();
-
-      if (!typed) {
-        modalKeyError.textContent = 'Silakan ketik ulang ID Key bengkel Anda terlebih dahulu.';
-        modalKeyError.style.display = 'block';
-        return;
-      }
-
-      if (normalizeKeyCompare(typed) !== normalizeKeyCompare(generatedIdKey)) {
-        modalKeyError.textContent = 'ID Key yang diketik tidak cocok. Periksa kembali huruf dan angkanya.';
-        modalKeyError.style.display = 'block';
-        return;
-      }
-
-      modalIdKeyFormArea.style.display = 'none';
-      modalLoadingArea.style.display = 'flex';
-      const startTime = Date.now();
-
+      modalKeyError.style.display = 'none'; const typed = inputRetypeKey.value.trim();
+      if (!typed) { modalKeyError.textContent = 'Silakan ketik ulang ID Key bengkel Anda terlebih dahulu.'; modalKeyError.style.display = 'block'; return; }
+      if (normalizeKeyCompare(typed) !== normalizeKeyCompare(generatedIdKey)) { modalKeyError.textContent = 'ID Key yang diketik tidak cocok. Periksa kembali huruf dan angkanya.'; modalKeyError.style.display = 'block'; return; }
+      modalIdKeyFormArea.style.display = 'none'; modalLoadingArea.style.display = 'flex'; const startTime = Date.now();
       try {
-        const res = await postJson(APP_CONFIG.PUSAT_API_URL, {
-          action: 'daftarBengkelKsm',
-          idToken: currentIdToken,
-          payload: {
-            ID_BENGKEL: generatedIdKey,
-            key: inviteKey,
-            ref: inviteRef,
-            NAMA_BENGKEL: draftRegisterData.NAMA_BENGKEL,
-            OWNER: draftRegisterData.OWNER,
-            EMAIL: currentUser.email,
-            NO_WA: draftRegisterData.NO_WA,
-            ALAMAT: draftRegisterData.ALAMAT,
-            LINK_MAPS: draftRegisterData.LINK_MAPS
-          }
-        });
-
-        const elapsed = Date.now() - startTime;
-        if (elapsed < 1800) {
-          await new Promise((r) => setTimeout(r, 1800 - elapsed));
-        }
-
-        if (!res.ok) {
-          modalIdKeyFormArea.style.display = 'block';
-          modalLoadingArea.style.display = 'none';
-          modalKeyError.textContent = res.error || 'Pengajuan gagal dikirim.';
-          modalKeyError.style.display = 'block';
-          return;
-        }
-
-        localStorage.removeItem('ksm_pending_key');
-        localStorage.removeItem('ksm_pending_ref');
-        inviteKey = '';
-        inviteRef = '';
-
-        savePendingLocal({
-          ID_BENGKEL: res.idBengkel || generatedIdKey,
-          NAMA_BENGKEL: draftRegisterData.NAMA_BENGKEL,
-          OWNER: draftRegisterData.OWNER,
-          STATUS: 'PENDING'
-        }, currentUser);
-
-        try {
-          window.history.replaceState(null, '', './index.html');
-        } catch (e) {}
-
-        modalIdKey.classList.remove('open');
-        modalSuccessWait.classList.add('open');
-      } catch (err) {
-        modalIdKeyFormArea.style.display = 'block';
-        modalLoadingArea.style.display = 'none';
-        modalKeyError.textContent = 'Gagal terhubung ke server: ' + err.message;
-        modalKeyError.style.display = 'block';
-      }
+        const res = await postJson(APP_CONFIG.PUSAT_API_URL, { action: 'daftarBengkelKsm', idToken: currentIdToken, payload: { ID_BENGKEL: generatedIdKey, key: inviteKey, ref: inviteRef, NAMA_BENGKEL: draftRegisterData.NAMA_BENGKEL, OWNER: draftRegisterData.OWNER, EMAIL: currentUser.email, NO_WA: draftRegisterData.NO_WA, ALAMAT: draftRegisterData.ALAMAT, LINK_MAPS: draftRegisterData.LINK_MAPS } });
+        const elapsed = Date.now() - startTime; if (elapsed < 1800) await new Promise((r) => setTimeout(r, 1800 - elapsed));
+        if (!res.ok) { modalIdKeyFormArea.style.display = 'block'; modalLoadingArea.style.display = 'none'; modalKeyError.textContent = res.error || 'Pengajuan gagal dikirim.'; modalKeyError.style.display = 'block'; return; }
+        localStorage.removeItem('ksm_pending_key'); localStorage.removeItem('ksm_pending_ref'); inviteKey = ''; inviteRef = '';
+        savePendingLocal({ ID_BENGKEL: res.idBengkel || generatedIdKey, NAMA_BENGKEL: draftRegisterData.NAMA_BENGKEL, OWNER: draftRegisterData.OWNER, STATUS: 'PENDING' }, currentUser);
+        try { window.history.replaceState(null, '', './index.html'); } catch (e) {}
+        modalIdKey.classList.remove('open'); modalSuccessWait.classList.add('open');
+      } catch (err) { modalIdKeyFormArea.style.display = 'block'; modalLoadingArea.style.display = 'none'; modalKeyError.textContent = 'Gagal terhubung ke server: ' + err.message; modalKeyError.style.display = 'block'; }
     });
 
-    document.getElementById('btnGoPendingHome').addEventListener('click', () => {
-      goToHomeScreen();
-    });
+    document.getElementById('btnGoPendingHome').addEventListener('click', () => { goToHomeScreen(); });
 
     document.getElementById('btnVerifyManualKey').addEventListener('click', async () => {
       const code = document.getElementById('manualKeyInput').value.trim();
-      if (!code) {
-        showAlert('Masukkan kode kunci undangan terlebih dahulu.', 'error');
-        return;
-      }
-      if (code.indexOf('devKSM') === 0) {
-        await checkInviteAndOpenRegister(code, '');
-      } else {
-        await checkInviteAndOpenRegister('', code);
-      }
+      if (!code) { showAlert('Masukkan kode kunci undangan terlebih dahulu.', 'error'); return; }
+      if (code.indexOf('devKSM') === 0) { await checkInviteAndOpenRegister(code, ''); } else { await checkInviteAndOpenRegister('', code); }
     });
 
-    function backToDisclaimer() {
-      clearAlert();
-      localStorage.removeItem('ksm_pending_bengkel');
-      currentIdToken = '';
-      currentUser = null;
-      updateInviteBadge();
-      showView('viewDisclaimer', 'Kebijakan Privasi, Disclaimer & Akses Mitra');
-    }
+    function backToDisclaimer() { clearAlert(); localStorage.removeItem('ksm_pending_bengkel'); currentIdToken = ''; currentUser = null; updateInviteBadge(); showView('viewDisclaimer', 'Kebijakan Privasi, Disclaimer & Akses Mitra'); }
     document.getElementById('btnBackFromReg').addEventListener('click', backToDisclaimer);
     document.getElementById('btnBackFromNeedKey').addEventListener('click', backToDisclaimer);
     document.getElementById('btnBackFromBlocked').addEventListener('click', backToDisclaimer);
 
     document.getElementById('btnResetTest').addEventListener('click', async () => {
       if (!confirm('Reset sesi lokal di browser ini? Data di Google Sheets tetap aman.')) return;
-      [
-        'ks_email', 'ks_file_name', 'ks_ss_id', 'ks_has_admin', 'ks_session',
-        'ks_id_bengkel', 'ks_nama_bengkel', 'ks_notif_pusat',
-        'ksm_pending_bengkel', 'ksm_pending_key', 'ksm_pending_ref', 'ksm_install_mode'
-      ].forEach((k) => localStorage.removeItem(k));
-      inviteKey = '';
-      inviteRef = '';
-      backToDisclaimer();
-      showAlert('Sesi lokal dibersihkan.', 'info');
+      ['ks_email', 'ks_file_name', 'ks_ss_id', 'ks_has_admin', 'ks_session', 'ks_id_bengkel', 'ks_nama_bengkel', 'ks_notif_pusat', 'ksm_pending_bengkel', 'ksm_pending_key', 'ksm_pending_ref', 'ksm_install_mode'].forEach((k) => localStorage.removeItem(k));
+      inviteKey = ''; inviteRef = ''; backToDisclaimer(); showAlert('Sesi lokal dibersihkan.', 'info');
     });
 
     window.addEventListener('load', () => {
-      if (typeof google === 'undefined' || !google.accounts || !APP_CONFIG || !APP_CONFIG.GOOGLE_CLIENT_ID) {
-        showAlert('Gagal memuat layanan Google Sign-In. Pastikan koneksi internet aktif.', 'error');
-        return;
-      }
-      google.accounts.id.initialize({
-        client_id: APP_CONFIG.GOOGLE_CLIENT_ID,
-        callback: handleGoogleCredential
-      });
-      google.accounts.id.renderButton(
-        document.getElementById('googleBtnContainer'),
-        {
-          theme: 'filled_blue',
-          size: 'large',
-          shape: 'pill',
-          text: 'continue_with',
-          width: 280
-        }
-      );
+      if (typeof google === 'undefined' || !google.accounts || !APP_CONFIG || !APP_CONFIG.GOOGLE_CLIENT_ID) { showAlert('Gagal memuat layanan Google Sign-In. Pastikan koneksi internet aktif.', 'error'); return; }
+      google.accounts.id.initialize({ client_id: APP_CONFIG.GOOGLE_CLIENT_ID, callback: handleGoogleCredential });
+      google.accounts.id.renderButton(document.getElementById('googleBtnContainer'), { theme: 'filled_blue', size: 'large', shape: 'pill', text: 'continue_with', width: 280 });
     });
   </script>
 </body>
