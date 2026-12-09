@@ -7,7 +7,17 @@
   <meta name="mobile-web-app-capable" content="yes">
   <title>KeyStore Manager</title>
 
-  <link rel="manifest" href="./manifest.json">
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var mode = params.get('setup') || localStorage.getItem('ksm_install_mode') || '';
+      var link = document.createElement('link');
+      link.id = 'appManifest';
+      link.rel = 'manifest';
+      link.href = (mode === 'pintasan') ? './manifest-pintasan.json' : './manifest.json';
+      document.head.appendChild(link);
+    })();
+  </script>
   <link rel="icon" type="image/png" href="./icons/icon-192.png">
   <link rel="apple-touch-icon" href="./icons/icon-192.png">
 
