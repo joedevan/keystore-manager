@@ -41,7 +41,72 @@
       padding: 12px 14px 10px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
+    }
+
+    /* BAR STATUS PENDING DI PALING ATAS (MUNCUl HANYA SEBELUM AKTIVASI ADMIN) */
+    .pending-topbar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 11px;
+      border-radius: 12px;
+      background: linear-gradient(90deg, rgba(245, 158, 11, 0.24), rgba(217, 119, 6, 0.16));
+      border: 1px solid rgba(251, 191, 36, 0.58);
+      flex-shrink: 0;
+    }
+
+    .pending-topbar-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .pending-topbar-title {
+      font-size: 11px;
+      font-weight: 800;
+      color: #FDE68A;
+      letter-spacing: 0.4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pending-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: #FBBF24;
+      box-shadow: 0 0 8px #FBBF24;
+      flex-shrink: 0;
+    }
+
+    .pending-topbar-sub {
+      font-size: 10px;
+      color: #FEF3C7;
+      opacity: 0.9;
+      margin-top: 2px;
+      line-height: 1.3;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .btn-check-pending {
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(251, 191, 36, 0.6);
+      background: rgba(251, 191, 36, 0.2);
+      color: #FEF3C7;
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .btn-check-pending:disabled {
+      opacity: 0.55;
+      cursor: wait;
     }
 
     /* Header Atas */
@@ -50,7 +115,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      padding-bottom: 10px;
+      padding-bottom: 9px;
       border-bottom: 1px solid rgba(148, 163, 184, 0.16);
       flex-shrink: 0;
     }
@@ -87,7 +152,6 @@
       flex-shrink: 0;
     }
 
-    /* Tombol Notifikasi Update (Default tersembunyi) */
     .btn-update {
       display: none;
       align-items: center;
@@ -103,14 +167,8 @@
       animation: pulseGlow 1.8s infinite;
     }
 
-    .btn-update:active {
-      transform: scale(0.95);
-    }
-
-    .btn-update:disabled {
-      opacity: 0.65;
-      animation: none;
-    }
+    .btn-update:active { transform: scale(0.95); }
+    .btn-update:disabled { opacity: 0.65; animation: none; }
 
     .update-dot {
       width: 6px;
@@ -134,6 +192,12 @@
       font-size: 9.5px;
       font-weight: 700;
       letter-spacing: 0.3px;
+    }
+
+    .role-badge.is-pending {
+      background: rgba(245, 158, 11, 0.2);
+      border-color: rgba(251, 191, 36, 0.55);
+      color: #FDE68A;
     }
 
     .btn-logout-icon {
@@ -183,7 +247,7 @@
       text-align: right;
     }
 
-    /* Banner Notifikasi Pusat dari Admin PC (Muncul hanya jika ada pesan) */
+    /* Banner Notifikasi Pusat */
     .notif-banner {
       display: none;
       align-items: flex-start;
@@ -199,10 +263,7 @@
       flex-shrink: 0;
     }
 
-    .notif-text {
-      flex: 1;
-      word-break: break-word;
-    }
+    .notif-text { flex: 1; word-break: break-word; }
 
     .notif-close {
       background: none;
@@ -226,21 +287,20 @@
       flex-shrink: 0;
     }
 
-    /* Grid 3 x 4 (12 Slot Penuh 1 Layar dengan Jarak Lebih Lega) */
+    /* Grid 3 x 4 */
     .menu-grid {
       flex: 1;
       min-height: 0;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       grid-template-rows: repeat(4, 1fr);
-      grid-row-gap: 14px;
-      grid-column-gap: 12px;
-      row-gap: 14px;
+      row-gap: 12px;
       column-gap: 12px;
-      padding: 6px 4px;
+      padding: 4px;
     }
 
     .menu-slot {
+      position: relative;
       width: 100%;
       height: 100%;
       min-height: 0;
@@ -270,18 +330,6 @@
       border-color: #38BDF8;
     }
 
-    .menu-slot.active .slot-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: rgba(56, 189, 248, 0.16);
-      border: 1px solid rgba(56, 189, 248, 0.32);
-      color: #38BDF8;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
     .menu-slot.active .slot-label {
       flex-shrink: 0;
       font-size: 10px;
@@ -289,6 +337,37 @@
       color: #F8FAFC;
       line-height: 1.2;
       text-transform: uppercase;
+    }
+
+    /* Slot Nonaktif sementara saat status masih PENDING */
+    .menu-slot.pending-locked {
+      background: rgba(15, 29, 52, 0.58) !important;
+      border: 1px dashed rgba(251, 191, 36, 0.3) !important;
+      box-shadow: none !important;
+      cursor: not-allowed !important;
+      opacity: 0.65;
+    }
+
+    .menu-slot.pending-locked .slot-logo {
+      filter: grayscale(1) opacity(0.45);
+    }
+
+    .menu-slot.pending-locked .slot-label {
+      color: #94A3B8 !important;
+    }
+
+    .pending-lock-tag {
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      padding: 2px 5px;
+      border-radius: 6px;
+      background: rgba(245, 158, 11, 0.22);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      color: #FDE68A;
+      font-size: 8px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
     }
 
     /* Slot Cadangan (Not Available) */
@@ -317,7 +396,6 @@
       line-height: 1.2;
     }
 
-    /* Logo icon Histori SERVICE */
     .slot-logo {
       flex: 1;
       min-height: 0;
@@ -328,7 +406,6 @@
       filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.35));
     }
 
-    /* Footer Hak Cipta */
     .app-footer {
       text-align: center;
       padding-top: 6px;
@@ -341,8 +418,7 @@
       align-items: center;
     }
 
-    /* Pengaman jika layar HP sangat pendek */
-    @media (max-height: 520px) {
+    @media (max-height: 560px) {
       .app-shell {
         height: auto;
         min-height: 100dvh;
@@ -356,6 +432,20 @@
 <body>
 
   <div class="app-shell">
+    <!-- BAR STATUS PENDING DI PALING ATAS -->
+    <div class="pending-topbar" id="pendingTopbar">
+      <div class="pending-topbar-info">
+        <div class="pending-topbar-title">
+          <span class="pending-dot"></span>
+          <span>STATUS: PENDING (MENUNGGU AKTIVASI ADMIN)</span>
+        </div>
+        <div class="pending-topbar-sub" id="pendingSubText">
+          Semua fitur nonaktif sementara sampai diaktifkan (1x24 jam).
+        </div>
+      </div>
+      <button type="button" class="btn-check-pending" id="btnCheckPending">Cek Status</button>
+    </div>
+
     <!-- HEADER -->
     <header class="topbar">
       <div class="brand-group">
@@ -384,7 +474,7 @@
       <span class="account-db" id="valFile">-</span>
     </div>
 
-    <!-- NOTIFIKASI DARI DEVELOPER PUSAT (MUNCUL JIKA ADA PESAN) -->
+    <!-- NOTIFIKASI DARI DEVELOPER PUSAT -->
     <div class="notif-banner" id="notifBanner">
       <div class="notif-text" id="notifText"></div>
       <button type="button" class="notif-close" id="btnCloseNotif" aria-label="Tutup notifikasi">&times;</button>
@@ -395,13 +485,13 @@
 
     <!-- GRID 3 x 4 (12 SLOT) -->
     <main class="menu-grid" id="menuGrid">
-      <!-- Slot 1: Aktif -->
+      <!-- Slot 1: Histori Service -->
       <button type="button" class="menu-slot active" id="btnHistoriService" data-release="1.0.1">
         <img src="./icons/historiservice578x578.png" alt="Histori Service" class="slot-logo">
         <span class="slot-label">Histori Service</span>
       </button>
 
-      <!-- Slot 2 sampai Slot 12: Cadangan (Not Available) -->
+      <!-- Slot 2 sampai Slot 12: Cadangan -->
       <button type="button" class="menu-slot locked" id="slot2" disabled>
         <span class="slot-icon" aria-hidden="true">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -533,7 +623,6 @@
 
   <script src="./config.js"></script>
   <script>
-    // Naikkan angka ini setiap kali Anda merilis perubahan di homescreen.html
     const PAGE_VERSION = '1.0.3';
 
     function compareVersion(v1, v2) {
@@ -547,30 +636,68 @@
       return 0;
     }
 
-    // Lindungi halaman: wajib punya sesi login & ID spreadsheet
+    // Cek mode aktif vs mode pending
     const rawSession = localStorage.getItem('ks_session');
     const ssId = localStorage.getItem('ks_ss_id');
+    const rawPending = localStorage.getItem('ksm_pending_bengkel');
 
-    if (!rawSession || !ssId) {
+    let pendingData = null;
+    if (rawPending) {
+      try { pendingData = JSON.parse(rawPending); } catch (e) { pendingData = null; }
+    }
+
+    const isActiveMode = Boolean(rawSession && ssId);
+    const isPendingMode = !isActiveMode && Boolean(pendingData && pendingData.ID_BENGKEL);
+
+    if (!isActiveMode && !isPendingMode) {
       window.location.replace('./disclaimer.html');
-    } else {
-      const session = JSON.parse(rawSession);
-      document.getElementById('valUser').textContent = 'Halo, ' + (session.username || session.name || '-');
-      document.getElementById('roleBadge').textContent = session.role || 'OWNER';
-      document.getElementById('valFile').textContent = localStorage.getItem('ks_file_name') || '-';
     }
 
     if (typeof APP_CONFIG !== 'undefined') {
       document.getElementById('appName').textContent = APP_CONFIG.APP_NAME.toUpperCase();
     }
 
-    // Tampilkan Notifikasi Pusat (menggantikan blokir expired)
+    const pendingTopbar = document.getElementById('pendingTopbar');
+    const pendingSubText = document.getElementById('pendingSubText');
+    const btnCheckPending = document.getElementById('btnCheckPending');
+    const roleBadge = document.getElementById('roleBadge');
+
+    if (isActiveMode) {
+      const session = JSON.parse(rawSession);
+      document.getElementById('valUser').textContent = 'Halo, ' + (session.username || session.name || '-');
+      roleBadge.textContent = session.role || 'OWNER';
+      roleBadge.classList.remove('is-pending');
+      document.getElementById('valFile').textContent = localStorage.getItem('ks_file_name') || '-';
+      pendingTopbar.style.display = 'none';
+    } else if (isPendingMode) {
+      // Tampilkan bar PENDING di paling atas & kunci seluruh slot menu
+      pendingTopbar.style.display = 'flex';
+      pendingSubText.textContent = 'ID: ' + pendingData.ID_BENGKEL + ' • Fitur terkunci hingga aktif';
+      document.getElementById('valUser').textContent = 'Halo, ' + (pendingData.OWNER || pendingData.NAMA_BENGKEL || '-');
+      document.getElementById('valFile').textContent = (pendingData.NAMA_BENGKEL || '-') + ' (Pending)';
+      roleBadge.textContent = 'PENDING';
+      roleBadge.classList.add('is-pending');
+
+      // Nonaktifkan seluruh tombol menu saat status PENDING
+      document.querySelectorAll('#menuGrid .menu-slot').forEach((slot) => {
+        slot.disabled = true;
+        if (slot.classList.contains('active')) {
+          slot.classList.add('pending-locked');
+          const tag = document.createElement('span');
+          tag.className = 'pending-lock-tag';
+          tag.textContent = 'PENDING';
+          slot.appendChild(tag);
+        }
+      });
+    }
+
+    // Banner Notifikasi Pusat
     const notifBanner = document.getElementById('notifBanner');
     const notifText = document.getElementById('notifText');
 
     function renderNotifPusat(msg) {
       const clean = String(msg || '').trim();
-      if (clean) {
+      if (clean && isActiveMode) {
         notifText.textContent = 'Info Pusat: ' + clean;
         notifBanner.style.display = 'flex';
       } else {
@@ -584,10 +711,68 @@
       notifBanner.style.display = 'none';
     });
 
-    // Cek status bengkel & notifikasi terbaru diam-diam di latar belakang (tanpa cek expired)
-    async function syncPusatStatus() {
-      const idBengkel = localStorage.getItem('ks_id_bengkel');
+    // Aktivasi otomatis begitu Admin Pusat mengubah status jadi AKTIF
+    async function activateFromPending(serverData) {
+      if (!pendingData || !pendingData.email) {
+        alert('Akun Anda sudah AKTIF! Silakan login ulang dengan Google untuk menyinkronkan database.');
+        localStorage.removeItem('ksm_pending_bengkel');
+        window.location.replace('./disclaimer.html');
+        return;
+      }
+
+      btnCheckPending.disabled = true;
+      btnCheckPending.textContent = 'Aktifkan...';
+      pendingSubText.textContent = 'Akun AKTIF! Menyiapkan database bengkel...';
+
+      const dbResRaw = await fetch(APP_CONFIG.API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          action: 'init_account',
+          email: pendingData.email,
+          disclaimer_agreed: true
+        })
+      });
+      const dbRes = await dbResRaw.json();
+      if (dbRes.status !== 'success') {
+        throw new Error(dbRes.message || 'Gagal menyiapkan database bengkel.');
+      }
+
+      localStorage.setItem('ks_email', pendingData.email);
+      localStorage.setItem('ks_file_name', dbRes.file_name || serverData.NAMA_BENGKEL || pendingData.NAMA_BENGKEL);
+      localStorage.setItem('ks_ss_id', dbRes.spreadsheet_id);
+      localStorage.setItem('ks_has_admin', 'true');
+      localStorage.setItem('ks_id_bengkel', serverData.ID_BENGKEL || pendingData.ID_BENGKEL);
+      localStorage.setItem('ks_nama_bengkel', serverData.NAMA_BENGKEL || pendingData.NAMA_BENGKEL);
+      localStorage.setItem('ks_notif_pusat', serverData.NOTIFIKASI_PUSAT || '');
+
+      localStorage.setItem('ks_session', JSON.stringify({
+        id: serverData.ID_BENGKEL || pendingData.ID_BENGKEL,
+        username: pendingData.OWNER || serverData.NAMA_BENGKEL || pendingData.name,
+        name: pendingData.name || pendingData.OWNER || serverData.NAMA_BENGKEL,
+        email: pendingData.email,
+        picture: pendingData.picture || '',
+        role: 'OWNER',
+        loginAt: new Date().toISOString()
+      }));
+
+      localStorage.removeItem('ksm_pending_bengkel');
+      alert('Selamat! Akun ' + (serverData.NAMA_BENGKEL || pendingData.NAMA_BENGKEL) + ' sudah AKTIF. Semua fitur kini terbuka.');
+      window.location.reload();
+    }
+
+    // Sinkronisasi status ke server pusat (tanpa blokir expired)
+    async function syncPusatStatus(isManualClick) {
+      const idBengkel = isActiveMode
+        ? localStorage.getItem('ks_id_bengkel')
+        : (pendingData ? pendingData.ID_BENGKEL : '');
+
       if (!idBengkel || typeof APP_CONFIG === 'undefined' || !APP_CONFIG.PUSAT_API_URL) return;
+
+      if (isManualClick && isPendingMode) {
+        btnCheckPending.disabled = true;
+        btnCheckPending.textContent = 'Mengecek...';
+      }
 
       try {
         const res = await fetch(APP_CONFIG.PUSAT_API_URL, {
@@ -601,6 +786,25 @@
 
         const st = String(json.data.STATUS || '').toUpperCase();
         const notif = String(json.data.NOTIFIKASI_PUSAT || '').trim();
+
+        if (isPendingMode) {
+          if (st === 'AKTIF') {
+            await activateFromPending(json.data);
+            return;
+          }
+          if (st === 'PENDING') {
+            if (isManualClick) {
+              alert('Status masih PENDING. Harap tunggu proses aktivasi 1x24 jam dari Admin Pusat.');
+            }
+          } else {
+            alert('Status pengajuan Anda: ' + st + '. Hubungi Developer Pusat.');
+            localStorage.removeItem('ksm_pending_bengkel');
+            window.location.replace('./disclaimer.html');
+          }
+          return;
+        }
+
+        // Mode AKTIF: perbarui banner notifikasi & cek apakah dinonaktifkan
         localStorage.setItem('ks_notif_pusat', notif);
         renderNotifPusat(notif);
 
@@ -610,10 +814,19 @@
           window.location.replace('./disclaimer.html');
         }
       } catch (err) {
-        // Biarkan tetap bisa masuk jika sedang offline
+        if (isManualClick) {
+          alert('Gagal memeriksa status: ' + err.message);
+        }
+      } finally {
+        if (isPendingMode) {
+          btnCheckPending.disabled = false;
+          btnCheckPending.textContent = 'Cek Status';
+        }
       }
     }
-    syncPusatStatus();
+
+    btnCheckPending.addEventListener('click', () => syncPusatStatus(true));
+    syncPusatStatus(false);
 
     let savedVersion = localStorage.getItem('ks_app_version');
     if (!savedVersion) {
@@ -634,26 +847,26 @@
 
     document.getElementById('appVersion').textContent = 'v' + savedVersion;
 
-    // Tahan slot aktif baru sampai pengguna menekan tombol Update
-    document.querySelectorAll('[data-release]').forEach((el) => {
-      const releaseVer = el.getAttribute('data-release');
-      if (compareVersion(releaseVer, savedVersion) > 0) {
-        el.classList.remove('active');
-        el.classList.add('locked');
-        el.disabled = true;
-        const lbl = el.querySelector('.slot-label');
-        if (lbl) lbl.textContent = 'Not Available';
-      }
-    });
+    // Tahan slot aktif baru sampai tombol Update ditekan (hanya di mode aktif)
+    if (isActiveMode) {
+      document.querySelectorAll('[data-release]').forEach((el) => {
+        const releaseVer = el.getAttribute('data-release');
+        if (compareVersion(releaseVer, savedVersion) > 0) {
+          el.classList.remove('active');
+          el.classList.add('locked');
+          el.disabled = true;
+          const lbl = el.querySelector('.slot-label');
+          if (lbl) lbl.textContent = 'Not Available';
+        }
+      });
+    }
 
-    // Saklar fitur tombol Update
     const ENABLE_UPDATE_CHECK = false;
-
     const btnUpdate = document.getElementById('btnUpdate');
     let latestRemoteVersion = null;
 
     async function checkAppUpdate() {
-      if (!ENABLE_UPDATE_CHECK) {
+      if (!ENABLE_UPDATE_CHECK || isPendingMode) {
         btnUpdate.style.display = 'none';
         return;
       }
@@ -674,7 +887,7 @@
           btnUpdate.style.display = 'none';
         }
       } catch (err) {
-        // Tetap sembunyikan jika offline
+        // offline
       }
     }
 
@@ -700,7 +913,7 @@
           fetch('./disclaimer.html', { cache: 'reload' }).catch(() => {})
         ]);
       } catch (err) {
-        // Lanjut reload
+        // lanjut reload
       }
 
       window.location.replace('./homescreen.html?v=' + encodeURIComponent(latestRemoteVersion));
@@ -710,15 +923,15 @@
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'visible') {
         checkAppUpdate();
-        syncPusatStatus();
+        syncPusatStatus(false);
       }
     });
 
-    // Buka halaman Histori Service
+    // Buka halaman Histori Service (diblokir total saat mode PENDING)
     const btnHistoriService = document.getElementById('btnHistoriService');
     if (btnHistoriService) {
       btnHistoriService.addEventListener('click', () => {
-        if (btnHistoriService.disabled) return;
+        if (isPendingMode || btnHistoriService.disabled) return;
         window.location.href = './screenbtnhistoriservice.html';
       });
     }
