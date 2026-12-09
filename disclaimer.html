@@ -850,8 +850,8 @@
       }
     }
 
-    // Atur durasi loading setelah klik Instal (5 sampai 10 detik)
-    const INSTALL_WAIT_SECONDS = 8;
+    // Atur durasi loading setelah klik Instal (ubah angka detik sesuai kebutuhan, misal 10)
+    const INSTALL_WAIT_SECONDS = 10;
     let isInstallLoading = false;
     let installCountdownDone = false;
 
@@ -922,6 +922,67 @@
       setupChoiceNote.style.display = 'block';
     });
 
+    // TOMBOL OK SETELAH INSTALL -> LAYAR KUNCI SELESAI
+    document.getElementById('btnOK').addEventListener('click', () => {
+      try { window.close(); } catch (e) {}
+
+      document.body.innerHTML = `
+        <div style="
+          min-height: 100dvh;
+          width: 100%;
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          align-items: center;
+          text-align: center;
+          padding: 28px 22px;
+        ">
+          <div style="
+            width: 100%;
+            max-width: 390px;
+            background: rgba(17, 34, 64, 0.92);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            border-radius: 18px;
+            padding: 28px 20px;
+            box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
+          ">
+            <img src="./icons/icon-192.png" alt="Logo KSM" style="
+              width: 72px;
+              height: 72px;
+              object-fit: contain;
+              margin-bottom: 14px;
+              filter: drop-shadow(0 0 14px rgba(56, 189, 248, 0.4));
+            ">
+            <h2 style="
+              font-size: 20px;
+              font-weight: 800;
+              color: #4ADE80;
+              margin-bottom: 10px;
+            ">Pemasangan Selesai</h2>
+            <p style="
+              font-size: 14px;
+              color: #F8FAFC;
+              line-height: 1.6;
+              margin-bottom: 14px;
+            ">
+              Silakan tekan tombol <strong>Home</strong> HP Anda, lalu buka ikon <strong>KeyStore Manager</strong> di layar depan.
+            </p>
+            <div style="
+              background: rgba(245, 158, 11, 0.12);
+              border: 1px solid rgba(251, 191, 36, 0.35);
+              border-radius: 10px;
+              padding: 10px 12px;
+              font-size: 12px;
+              color: #FDE68A;
+              line-height: 1.5;
+            ">
+              Anda boleh menutup tab Chrome ini. Jika aplikasi mengalami <strong>force close</strong>, buka kembali link dari WhatsApp lalu pilih <strong>Pintasan Aplikasi</strong>.
+            </div>
+          </div>
+        </div>
+      `;
+    });
+
     // PILIHAN 2: PINTASAN APLIKASI (CABUT SW + RELOAD BERSIH AGAR CHROME TAMPILKAN "TAMBAHKAN KE LAYAR UTAMA")
     async function switchToPintasanMode() {
       localStorage.setItem('ksm_install_mode', 'pintasan');
@@ -932,12 +993,10 @@
       await unregisterAllSwAndCaches();
       await new Promise((r) => setTimeout(r, 900));
 
-      // Muat ulang bersih tanpa Service Worker lalu tampilkan panduan Pintasan
       window.location.replace('./disclaimer.html?setup=pintasan');
     }
 
     document.getElementById('btnOptPintasanApp').addEventListener('click', switchToPintasanMode);
-    document.getElementById('btnInstalledToPintasan').addEventListener('click', switchToPintasanMode);
 
     document.getElementById('btnPintasanDone').addEventListener('click', () => {
       modalSetupChoice.classList.remove('open');
