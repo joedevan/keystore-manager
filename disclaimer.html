@@ -7,7 +7,17 @@
   <meta name="mobile-web-app-capable" content="yes">
   <title>Kebijakan Privasi, Disclaimer &amp; Akses - KeyStore Manager</title>
 
-  <link rel="manifest" href="./manifest.json">
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var mode = params.get('setup') || localStorage.getItem('ksm_install_mode') || '';
+      var link = document.createElement('link');
+      link.id = 'appManifest';
+      link.rel = 'manifest';
+      link.href = (mode === 'pintasan') ? './manifest-pintasan.json' : './manifest.json';
+      document.head.appendChild(link);
+    })();
+  </script>
   <link rel="icon" type="image/png" href="./icons/icon-192.png">
   <link rel="apple-touch-icon" href="./icons/icon-192.png">
   <script src="https://accounts.google.com/gsi/client" async defer></script>
@@ -650,7 +660,7 @@
         <img src="./icons/icon-192.png" alt="Logo KSM" class="modal-logo">
         <div class="modal-title">Aplikasi Sudah Diinstal!</div>
         <p class="modal-desc" style="margin-bottom: 10px;">
-          Silakan <strong>keluar dulu dari browser ini secara manual</strong> dan klik <strong>ikon aplikasi KSM</strong> di layar depan HP Anda.
+          Silakan <strong>keluar dulu dari browser ini secara manual</strong>, lalu buka ikon <strong>KeyStore Manager</strong> di layar depan atau di dalam <strong>daftar semua aplikasi HP Anda</strong>.
         </p>
         <div class="warn-note-box">
           <strong>Catatan Penting:</strong><br>
@@ -850,7 +860,7 @@
       }
     }
 
-    // Atur durasi loading setelah klik Instal (ubah angka detik sesuai kebutuhan, misal 10)
+    // Atur durasi loading setelah klik Instal (dalam detik nyata)
     const INSTALL_WAIT_SECONDS = 10;
     let isInstallLoading = false;
     let installCountdownDone = false;
@@ -864,7 +874,7 @@
       for (let s = seconds; s >= 1; s--) {
         setupLoadDesc.textContent =
           'Mohon tunggu ' + s + ' detik agar logo aplikasi KSM selesai muncul di layar depan HP Anda...';
-        await new Promise((r) => setTimeout(r, 2000));
+        await new Promise((r) => setTimeout(r, 1000));
       }
 
       isInstallLoading = false;
@@ -877,6 +887,12 @@
       setupChoiceNote.style.display = 'none';
       installCountdownDone = false;
       localStorage.setItem('ksm_install_mode', 'install');
+
+      const mfLink = document.getElementById('appManifest');
+      if (mfLink && mfLink.getAttribute('href') !== './manifest.json') {
+        window.location.replace('./disclaimer.html?setup=install');
+        return;
+      }
 
       setupLoadTitle.textContent = 'Memproses Install Aplikasi...';
       setupLoadDesc.textContent = 'Sedang menyiapkan proses pemasangan aplikasi KSM ke layar depan HP Anda...';
@@ -981,7 +997,7 @@
       `;
     });
 
-    // PILIHAN 2: PINTASAN APLIKASI (CABUT SW + RELOAD BERSIH AGAR CHROME TAMPILKAN "TAMBAHKAN KE LAYAR UTAMA")
+    // PILIHAN 2: PINTASAN APLIKASI (CABUT SW + GANTI MANIFEST BROWSER)
     async function switchToPintasanMode() {
       localStorage.setItem('ksm_install_mode', 'pintasan');
       setupLoadTitle.textContent = 'Menyiapkan Pintasan Aplikasi...';
