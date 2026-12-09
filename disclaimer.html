@@ -8,6 +8,7 @@
 
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/png" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
   <script src="https://accounts.google.com/gsi/client" async defer></script>
 
   <style>
@@ -236,7 +237,7 @@
 
     .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
 
-    .btn-install {
+    .btn-success {
       width: 100%;
       margin-top: 8px;
       padding: 13px;
@@ -247,11 +248,7 @@
       font-size: 14px;
       font-weight: 800;
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      box-shadow: 0 6px 18px rgba(34, 197, 94, 0.28);
+      box-shadow: 0 6px 18px rgba(34, 197, 94, 0.25);
     }
 
     .btn-secondary {
@@ -295,16 +292,30 @@
       margin-bottom: 10px;
     }
 
-    .install-guide-box {
-      display: none;
-      margin-top: 10px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      background: rgba(245, 158, 11, 0.12);
-      border: 1px solid rgba(251, 191, 36, 0.35);
-      color: #FDE68A;
-      font-size: 11.5px;
-      line-height: 1.5;
+    .shortcut-steps {
+      background: rgba(11, 25, 44, 0.85);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 12px;
+      color: #E2E8F0;
+      line-height: 1.55;
+      margin-bottom: 12px;
+    }
+
+    .shortcut-steps-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: #38BDF8;
+      margin-bottom: 6px;
+    }
+
+    .shortcut-steps ol {
+      padding-left: 18px;
+    }
+
+    .shortcut-steps li {
+      margin-bottom: 4px;
     }
 
     .alert-box {
@@ -361,7 +372,7 @@
       color: #CBD5E1;
       text-align: center;
       line-height: 1.5;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .modal-error {
@@ -579,19 +590,26 @@
     </div>
   </div>
 
-  <!-- MODAL 2: POP-UP SUKSES KIRIM -> KLIK INSTALL LANGSUNG MASUK HOMESCREEN (PENDING) -->
+  <!-- MODAL 2: POP-UP SUKSES KIRIM (PANDUAN TAMBAHKAN KE LAYAR UTAMA / PINTASAN) -->
   <div class="modal-overlay" id="modalSuccessWait">
     <div class="modal-box">
       <div class="modal-title">Pengajuan Terkirim!</div>
       <p class="modal-desc">
-        Aplikasi akan segera aktif setelah proses <strong>1 x 24 jam</strong>. Harap sabar menunggu.<br><br>
-        Klik tombol di bawah untuk menginstall aplikasi ke layar depan HP dan langsung masuk ke halaman utama (mode <strong>PENDING</strong>).
+        Aplikasi akan segera aktif setelah proses <strong>1 x 24 jam</strong>. Harap sabar menunggu.
       </p>
-      <button type="button" class="btn-install" id="btnModalInstall">
-        Install Aplikasi &amp; Masuk Home Screen
+
+      <div class="shortcut-steps">
+        <div class="shortcut-steps-title">Cara Buat Pintasan di Layar Depan HP (Chrome):</div>
+        <ol>
+          <li>Klik ikon <strong>titik 3 (⋮)</strong> di pojok kanan atas Chrome.</li>
+          <li>Pilih menu <strong>Tambahkan ke layar utama</strong>.</li>
+          <li>Tekan <strong>Tambahkan</strong> (jika muncul pilihan, pilih <strong>Buat pintasan</strong>).</li>
+        </ol>
+      </div>
+
+      <button type="button" class="btn-success" id="btnGoPendingHome">
+        Masuk ke Home Screen (Mode Pending)
       </button>
-      <div class="install-guide-box" id="modalInstallGuide"></div>
-      <button type="button" class="btn-secondary" id="btnGoPendingHome">Lanjut ke Home Screen Tanpa Install</button>
     </div>
   </div>
 
@@ -604,7 +622,6 @@
   <script>
     const urlParams = new URLSearchParams(window.location.search);
     const viewOnlyPolicy = urlParams.get('view') === 'policy';
-    const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
 
     function goToHomeScreen() {
       const savedVer = localStorage.getItem('ks_app_version');
@@ -620,27 +637,11 @@
       }
     }
 
+    // Lepas Service Worker lama agar Chrome tipe lama selalu menggunakan mode Pintasan
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('./sw.js').catch(() => {});
-    }
-
-    // Tangkap prompt Install PWA 1-klik dari Chrome
-    let deferredInstallPrompt = null;
-    window.addEventListener('beforeinstallprompt', (e) => {
-      e.preventDefault();
-      deferredInstallPrompt = e;
-    });
-
-    window.addEventListener('appinstalled', () => {
-      deferredInstallPrompt = null;
-      if (localStorage.getItem('ksm_pending_bengkel')) {
-        setTimeout(goToHomeScreen, 400);
-      }
-    });
-
-    function isInAppBrowser() {
-      const ua = navigator.userAgent || '';
-      return /FBAN|FBAV|Instagram|Line\/|WhatsApp|wv\)/i.test(ua);
+      navigator.serviceWorker.getRegistrations()
+        .then((regs) => regs.forEach((reg) => reg.unregister()))
+        .catch(() => {});
     }
 
     let inviteKey = (urlParams.get('key') || localStorage.getItem('ksm_pending_key') || '').trim();
@@ -981,45 +982,18 @@
           STATUS: 'PENDING'
         }, currentUser);
 
+        // Bersihkan URL jadi ./index.html agar pintasan layar utama yang dibuat mengarah ke halaman utama bersih
+        try {
+          window.history.replaceState(null, '', './index.html');
+        } catch (e) {}
+
         modalIdKey.classList.remove('open');
-        document.getElementById('modalInstallGuide').style.display = 'none';
         modalSuccessWait.classList.add('open');
       } catch (err) {
         modalIdKeyFormArea.style.display = 'block';
         modalLoadingArea.style.display = 'none';
         modalKeyError.textContent = 'Gagal terhubung ke server: ' + err.message;
         modalKeyError.style.display = 'block';
-      }
-    });
-
-    // TOMBOL INSTALL -> LANGSUNG MASUK HOMESCREEN (MODE PENDING)
-    document.getElementById('btnModalInstall').addEventListener('click', async () => {
-      const guideBox = document.getElementById('modalInstallGuide');
-
-      if (isStandalone) {
-        goToHomeScreen();
-        return;
-      }
-
-      if (deferredInstallPrompt) {
-        guideBox.style.display = 'none';
-        deferredInstallPrompt.prompt();
-        const choice = await deferredInstallPrompt.userChoice;
-        if (choice && choice.outcome === 'accepted') {
-          deferredInstallPrompt = null;
-          setTimeout(goToHomeScreen, 500);
-        }
-        return;
-      }
-
-      // Jika tombol install bawaan browser belum tersedia (misal dari browser dalam WA)
-      guideBox.style.display = 'block';
-      if (isInAppBrowser()) {
-        guideBox.innerHTML =
-          '<strong>Dibuka di browser WhatsApp:</strong> Klik <strong>titik 3 (⋮)</strong> di pojok kanan atas → pilih <strong>Buka di Chrome</strong> agar bisa diinstall, atau klik tombol di bawah untuk langsung melihat Home Screen.';
-      } else {
-        guideBox.innerHTML =
-          '<strong>Cara install cepat:</strong> Klik <strong>titik 3 (⋮)</strong> di pojok kanan atas Chrome → pilih <strong>Instal aplikasi</strong>. Klik tombol di bawah untuk langsung masuk ke Home Screen.';
       }
     });
 
