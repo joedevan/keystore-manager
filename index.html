@@ -4,12 +4,20 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <meta name="theme-color" content="#0B192C">
-  <!-- Meta mobile-web-app-capable DIHAPUS -->
+  <meta name="mobile-web-app-capable" content="yes">
   <title>KeyStore Manager</title>
 
-  <!-- Manifest Statis (Menggantikan script dinamis) -->
-  <link rel="manifest" href="./manifest.json" id="appManifest">
-  
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var mode = params.get('setup') || localStorage.getItem('ksm_install_mode') || '';
+      var link = document.createElement('link');
+      link.id = 'appManifest';
+      link.rel = 'manifest';
+      link.href = (mode === 'pintasan') ? './manifest-pintasan.json' : './manifest.json';
+      document.head.appendChild(link);
+    })();
+  </script>
   <link rel="icon" type="image/png" href="./icons/icon-192.png">
   <link rel="apple-touch-icon" href="./icons/icon-192.png">
 
@@ -152,11 +160,6 @@
 
   <script src="./config.js"></script>
   <script>
-    // Mencegah pop-up install Chrome berulang di Android lama
-    window.addEventListener('beforeinstallprompt', (e) => {
-      e.preventDefault();
-    });
-
     const hasSession = Boolean(localStorage.getItem('ks_session') && localStorage.getItem('ks_ss_id'));
     const hasPending = Boolean(localStorage.getItem('ksm_pending_bengkel'));
     const savedMode = localStorage.getItem('ksm_install_mode') || '';
