@@ -1,0 +1,22 @@
+{
+  "id": "/keystore-manager/?mode=pintasan",
+  "name": "KeyStore Manager (Pintasan)",
+  "short_name": "KSM",
+  "start_url": "/keystore-manager/index.html?mode=pintasan",
+  "scope": "/keystore-manager/",
+  "display": "browser",
+  "background_color": "#0B192C",
+  "theme_color": "#0B192C",
+  "icons": [
+    {
+      "src": "/keystore-manager/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/keystore-manager/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
