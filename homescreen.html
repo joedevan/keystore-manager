@@ -183,6 +183,38 @@
       text-align: right;
     }
 
+    /* Banner Notifikasi Pusat dari Admin PC (Muncul hanya jika ada pesan) */
+    .notif-banner {
+      display: none;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 11px;
+      border-radius: 10px;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(251, 191, 36, 0.42);
+      color: #FDE68A;
+      font-size: 11px;
+      line-height: 1.4;
+      flex-shrink: 0;
+    }
+
+    .notif-text {
+      flex: 1;
+      word-break: break-word;
+    }
+
+    .notif-close {
+      background: none;
+      border: none;
+      color: #FDE68A;
+      font-size: 15px;
+      line-height: 1;
+      cursor: pointer;
+      padding: 0 2px;
+      flex-shrink: 0;
+    }
+
     /* Judul HOME MENU */
     .menu-heading {
       text-align: center;
@@ -295,7 +327,7 @@
       display: block;
       filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.35));
     }
-    
+
     /* Footer Hak Cipta */
     .app-footer {
       text-align: center;
@@ -335,7 +367,7 @@
         <button type="button" class="btn-update" id="btnUpdate">
           <span class="update-dot"></span> Update
         </button>
-        <span class="role-badge" id="roleBadge">SUPER_ADMIN</span>
+        <span class="role-badge" id="roleBadge">OWNER</span>
         <button type="button" class="btn-logout-icon" id="btnLogout" title="Kunci / Keluar Akun" aria-label="Keluar Akun">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
@@ -350,6 +382,12 @@
     <div class="account-strip">
       <span class="account-user" id="valUser">-</span>
       <span class="account-db" id="valFile">-</span>
+    </div>
+
+    <!-- NOTIFIKASI DARI DEVELOPER PUSAT (MUNCUL JIKA ADA PESAN) -->
+    <div class="notif-banner" id="notifBanner">
+      <div class="notif-text" id="notifText"></div>
+      <button type="button" class="notif-close" id="btnCloseNotif" aria-label="Tutup notifikasi">&times;</button>
     </div>
 
     <!-- JUDUL MENU -->
@@ -518,13 +556,64 @@
     } else {
       const session = JSON.parse(rawSession);
       document.getElementById('valUser').textContent = 'Halo, ' + (session.username || session.name || '-');
-      document.getElementById('roleBadge').textContent = session.role || 'SUPER_ADMIN';
+      document.getElementById('roleBadge').textContent = session.role || 'OWNER';
       document.getElementById('valFile').textContent = localStorage.getItem('ks_file_name') || '-';
     }
 
     if (typeof APP_CONFIG !== 'undefined') {
       document.getElementById('appName').textContent = APP_CONFIG.APP_NAME.toUpperCase();
     }
+
+    // Tampilkan Notifikasi Pusat (menggantikan blokir expired)
+    const notifBanner = document.getElementById('notifBanner');
+    const notifText = document.getElementById('notifText');
+
+    function renderNotifPusat(msg) {
+      const clean = String(msg || '').trim();
+      if (clean) {
+        notifText.textContent = 'Info Pusat: ' + clean;
+        notifBanner.style.display = 'flex';
+      } else {
+        notifBanner.style.display = 'none';
+      }
+    }
+
+    renderNotifPusat(localStorage.getItem('ks_notif_pusat'));
+
+    document.getElementById('btnCloseNotif').addEventListener('click', () => {
+      notifBanner.style.display = 'none';
+    });
+
+    // Cek status bengkel & notifikasi terbaru diam-diam di latar belakang (tanpa cek expired)
+    async function syncPusatStatus() {
+      const idBengkel = localStorage.getItem('ks_id_bengkel');
+      if (!idBengkel || typeof APP_CONFIG === 'undefined' || !APP_CONFIG.PUSAT_API_URL) return;
+
+      try {
+        const res = await fetch(APP_CONFIG.PUSAT_API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'cekStatusBengkel', idBengkel: idBengkel })
+        });
+        if (!res.ok) return;
+        const json = await res.json();
+        if (!json.ok || !json.data) return;
+
+        const st = String(json.data.STATUS || '').toUpperCase();
+        const notif = String(json.data.NOTIFIKASI_PUSAT || '').trim();
+        localStorage.setItem('ks_notif_pusat', notif);
+        renderNotifPusat(notif);
+
+        if (st === 'NONAKTIF' || st === 'DITOLAK') {
+          alert('Status akun bengkel Anda saat ini: ' + st + '. Hubungi Developer Pusat.');
+          localStorage.removeItem('ks_session');
+          window.location.replace('./disclaimer.html');
+        }
+      } catch (err) {
+        // Biarkan tetap bisa masuk jika sedang offline
+      }
+    }
+    syncPusatStatus();
 
     let savedVersion = localStorage.getItem('ks_app_version');
     if (!savedVersion) {
@@ -557,7 +646,7 @@
       }
     });
 
-    // Saklar fitur tombol Update: false = mati sementara saat pengembangan, true = aktif saat rilis
+    // Saklar fitur tombol Update
     const ENABLE_UPDATE_CHECK = false;
 
     const btnUpdate = document.getElementById('btnUpdate');
@@ -621,10 +710,11 @@
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'visible') {
         checkAppUpdate();
+        syncPusatStatus();
       }
     });
 
-    // Buka halaman Histori Service (otomatis cek/buat sheet historicostumer)
+    // Buka halaman Histori Service
     const btnHistoriService = document.getElementById('btnHistoriService');
     if (btnHistoriService) {
       btnHistoriService.addEventListener('click', () => {
@@ -633,9 +723,10 @@
       });
     }
 
-    // Keluar akun aplikasi (kembali ke halaman disclaimer/login)
+    // Keluar akun aplikasi
     document.getElementById('btnLogout').addEventListener('click', () => {
       localStorage.removeItem('ks_session');
+      localStorage.removeItem('ksm_pending_bengkel');
       window.location.replace('./disclaimer.html');
     });
   </script>
