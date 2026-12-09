@@ -166,18 +166,16 @@
       document.getElementById('appVersion').textContent = 'v' + APP_CONFIG.APP_VERSION;
     }
 
+    // Lepas Service Worker lama agar Chrome tipe lama memakai mode Pintasan (anti force close)
     if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js')
-          .then(() => console.log('Service Worker aktif'))
-          .catch((err) => console.log('Service Worker gagal:', err));
-      });
+      navigator.serviceWorker.getRegistrations()
+        .then((regs) => regs.forEach((reg) => reg.unregister()))
+        .catch(() => {});
     }
 
     setTimeout(() => {
       const statusEl = document.getElementById('statusText');
 
-      // Baik status AKTIF maupun PENDING langsung masuk ke homescreen.html
       if (hasSession || hasPending) {
         statusEl.textContent = hasSession ? 'Membuka Home Screen...' : 'Membuka Home Screen (Pending)...';
         const savedVer = localStorage.getItem('ks_app_version');
