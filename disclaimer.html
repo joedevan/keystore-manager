@@ -252,6 +252,19 @@
       box-shadow: 0 6px 18px rgba(34, 197, 94, 0.25);
     }
 
+    .btn-outline-sky {
+      width: 100%;
+      margin-top: 8px;
+      padding: 12px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.48);
+      border-radius: 10px;
+      color: #7DD3FC;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
     .btn-secondary {
       width: 100%;
       margin-top: 8px;
@@ -263,6 +276,18 @@
       font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
+    }
+
+    .btn-text-subtle {
+      width: 100%;
+      margin-top: 10px;
+      padding: 6px;
+      background: none;
+      border: none;
+      color: #94A3B8;
+      font-size: 11.5px;
+      cursor: pointer;
+      text-decoration: underline;
     }
 
     .key-box {
@@ -302,6 +327,7 @@
       color: #E2E8F0;
       line-height: 1.55;
       margin-bottom: 12px;
+      text-align: left;
     }
 
     .shortcut-steps-title {
@@ -316,7 +342,19 @@
     }
 
     .shortcut-steps li {
-      margin-bottom: 4px;
+      margin-bottom: 5px;
+    }
+
+    .warn-note-box {
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(251, 191, 36, 0.38);
+      border-radius: 10px;
+      padding: 11px 12px;
+      font-size: 12px;
+      color: #FDE68A;
+      line-height: 1.5;
+      margin-bottom: 12px;
+      text-align: left;
     }
 
     .alert-box {
@@ -336,8 +374,8 @@
     .modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(4, 10, 22, 0.82);
-      backdrop-filter: blur(4px);
+      background: rgba(4, 10, 22, 0.85);
+      backdrop-filter: blur(5px);
       display: none;
       justify-content: center;
       align-items: center;
@@ -360,6 +398,15 @@
       box-shadow: 0 20px 48px rgba(0, 0, 0, 0.55);
     }
 
+    .modal-logo {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto 10px;
+      filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.35));
+    }
+
     .modal-title {
       font-size: 16px;
       font-weight: 700;
@@ -379,6 +426,7 @@
     .modal-error {
       display: none;
       margin-top: 8px;
+      margin-bottom: 8px;
       padding: 8px 10px;
       border-radius: 8px;
       background: rgba(239, 68, 68, 0.16);
@@ -386,6 +434,7 @@
       color: #FCA5A5;
       font-size: 12px;
       text-align: center;
+      line-height: 1.45;
     }
 
     .spinner-wrap {
@@ -563,6 +612,77 @@
     <div class="alert-box" id="alertBox"></div>
   </div>
 
+  <!-- MODAL 0: PILIHAN AWAL PEMASANGAN (INSTALL APLIKASI KSM vs PINTASAN APLIKASI) -->
+  <div class="modal-overlay" id="modalSetupChoice">
+    <div class="modal-box">
+      <!-- State A: 2 Pilihan Utama -->
+      <div id="setupStepChoose">
+        <img src="./icons/icon-192.png" alt="Logo KSM" class="modal-logo">
+        <div class="modal-title">Pasang KeyStore Manager</div>
+        <p class="modal-desc">
+          Pilih cara pemasangan aplikasi di layar depan HP Anda sebelum melanjutkan pendaftaran:
+        </p>
+
+        <div class="modal-error" id="setupChoiceNote"></div>
+
+        <button type="button" class="btn-success" id="btnOptInstallApp">
+          Install Aplikasi KSM
+        </button>
+        <button type="button" class="btn-outline-sky" id="btnOptPintasanApp">
+          Pintasan Aplikasi (Anti Force Close)
+        </button>
+        <button type="button" class="btn-text-subtle" id="btnSkipSetup">
+          Lewati, lanjut langsung di browser
+        </button>
+      </div>
+
+      <!-- State B: Loading Proses Install / Penyesuaian -->
+      <div class="spinner-wrap" id="setupStepLoading">
+        <div class="spinner"></div>
+        <div class="modal-title" id="setupLoadTitle" style="margin-bottom: 2px;">Memproses Install Aplikasi...</div>
+        <p class="modal-desc" id="setupLoadDesc" style="margin-bottom: 0;">
+          Mohon tunggu sebentar, sedang menyiapkan pemasangan aplikasi KSM ke layar depan HP Anda...
+        </p>
+      </div>
+
+      <!-- State C: Selesai Install Aplikasi KSM -->
+      <div id="setupStepInstalled" style="display: none;">
+        <img src="./icons/icon-192.png" alt="Logo KSM" class="modal-logo">
+        <div class="modal-title">Aplikasi Sudah Diinstal!</div>
+        <p class="modal-desc" style="margin-bottom: 10px;">
+          Silakan <strong>keluar dulu dari browser ini secara manual</strong> dan klik <strong>ikon aplikasi KSM</strong> di layar depan HP Anda.
+        </p>
+        <div class="warn-note-box">
+          <strong>Catatan Penting:</strong><br>
+          Jika terjadi <strong>force close</strong> atau aplikasi tidak berjalan, silakan kembali klik <strong>link di WA tadi</strong>, lalu setelah muncul kembali pilih <strong>Pintasan Aplikasi</strong> — dijamin aplikasi berjalan lancar.
+        </div>
+        <button type="button" class="btn-secondary" id="btnInstalledToPintasan">
+          Atau Ganti ke Pintasan Aplikasi Sekarang
+        </button>
+      </div>
+
+      <!-- State D: Panduan Pintasan Aplikasi (Anti Force Close) -->
+      <div id="setupStepPintasan" style="display: none;">
+        <img src="./icons/icon-192.png" alt="Logo KSM" class="modal-logo">
+        <div class="modal-title">Mode Pintasan Aplikasi Siap</div>
+        <p class="modal-desc">
+          Mode ringan sudah aktif agar aplikasi berjalan lancar di semua tipe HP &amp; Chrome.
+        </p>
+        <div class="shortcut-steps">
+          <div class="shortcut-steps-title">Langkah Tambah ke Layar Depan (Chrome):</div>
+          <ol>
+            <li>Klik ikon <strong>titik 3 (⋮)</strong> di pojok kanan atas Chrome.</li>
+            <li>Pilih <strong>Tambahkan ke layar utama</strong> (jika muncul pilihan, pilih <strong>Buat pintasan</strong>).</li>
+            <li>Tekan <strong>Tambahkan</strong>, lalu keluar dari Chrome secara manual dan buka ikon <strong>KeyStore</strong> di layar depan HP Anda.</li>
+          </ol>
+        </div>
+        <button type="button" class="btn-primary" id="btnPintasanDone">
+          Lanjut ke Halaman Disclaimer
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- MODAL 1: POP-UP KETIK ULANG ID KEY BENGKEL -->
   <div class="modal-overlay" id="modalIdKey">
     <div class="modal-box">
@@ -591,23 +711,20 @@
     </div>
   </div>
 
-  <!-- MODAL 2: POP-UP SUKSES KIRIM (PANDUAN TAMBAHKAN KE LAYAR UTAMA / PINTASAN) -->
+  <!-- MODAL 2: POP-UP SUKSES KIRIM -> MASUK HOMESCREEN (MODE PENDING) -->
   <div class="modal-overlay" id="modalSuccessWait">
     <div class="modal-box">
       <div class="modal-title">Pengajuan Terkirim!</div>
       <p class="modal-desc">
         Aplikasi akan segera aktif setelah proses <strong>1 x 24 jam</strong>. Harap sabar menunggu.
       </p>
-
-      <div class="shortcut-steps">
-        <div class="shortcut-steps-title">Cara Buat Pintasan di Layar Depan HP (Chrome):</div>
+      <div class="shortcut-steps" id="postRegShortcutNote" style="display: none;">
+        <div class="shortcut-steps-title">Belum dipasang ke layar depan?</div>
         <ol>
-          <li>Klik ikon <strong>titik 3 (⋮)</strong> di pojok kanan atas Chrome.</li>
-          <li>Pilih menu <strong>Tambahkan ke layar utama</strong>.</li>
-          <li>Tekan <strong>Tambahkan</strong> (jika muncul pilihan, pilih <strong>Buat pintasan</strong>).</li>
+          <li>Klik <strong>titik 3 (⋮)</strong> di pojok kanan atas Chrome.</li>
+          <li>Pilih <strong>Tambahkan ke layar utama</strong> agar nanti cukup klik ikon KSM.</li>
         </ol>
       </div>
-
       <button type="button" class="btn-success" id="btnGoPendingHome">
         Masuk ke Home Screen (Mode Pending)
       </button>
@@ -623,6 +740,8 @@
   <script>
     const urlParams = new URLSearchParams(window.location.search);
     const viewOnlyPolicy = urlParams.get('view') === 'policy';
+    const setupParam = urlParams.get('setup') || '';
+    const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
 
     function goToHomeScreen() {
       const savedVer = localStorage.getItem('ks_app_version');
@@ -638,17 +757,50 @@
       }
     }
 
-    // Lepas Service Worker lama agar Chrome tipe lama selalu menggunakan mode Pintasan
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.getRegistrations()
-        .then((regs) => regs.forEach((reg) => reg.unregister()))
-        .catch(() => {});
-    }
-
+    // Tangkap ?key=... atau ?ref=... dan simpan aman ke localStorage
     let inviteKey = (urlParams.get('key') || localStorage.getItem('ksm_pending_key') || '').trim();
     let inviteRef = (urlParams.get('ref') || localStorage.getItem('ksm_pending_ref') || '').trim();
     if (urlParams.get('key')) localStorage.setItem('ksm_pending_key', inviteKey);
     if (urlParams.get('ref')) localStorage.setItem('ksm_pending_ref', inviteRef);
+
+    // Atur Service Worker sesuai mode pemasangan
+    let deferredInstallPrompt = null;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+    });
+
+    function ensureSwRegistered() {
+      if ('serviceWorker' in navigator) {
+        return navigator.serviceWorker.register('./sw.js').catch(() => {});
+      }
+      return Promise.resolve();
+    }
+
+    function unregisterAllSwAndCaches() {
+      const jobs = [];
+      if ('serviceWorker' in navigator) {
+        jobs.push(
+          navigator.serviceWorker.getRegistrations()
+            .then((regs) => Promise.all(regs.map((reg) => reg.unregister())))
+            .catch(() => {})
+        );
+      }
+      if ('caches' in window) {
+        jobs.push(
+          caches.keys()
+            .then((keys) => Promise.all(keys.map((k) => caches.delete(k))))
+            .catch(() => {})
+        );
+      }
+      return Promise.all(jobs);
+    }
+
+    if (setupParam === 'pintasan' || localStorage.getItem('ksm_install_mode') === 'pintasan') {
+      unregisterAllSwAndCaches();
+    } else {
+      ensureSwRegistered();
+    }
 
     if (typeof APP_CONFIG !== 'undefined') {
       document.getElementById('appName').textContent = APP_CONFIG.APP_NAME;
@@ -661,6 +813,128 @@
     const agreeCheck = document.getElementById('agreeCheck');
     const googleWrap = document.getElementById('googleWrap');
     const googleHint = document.getElementById('googleHint');
+
+    // Elemen Modal 0 (Pilihan Install Aplikasi vs Pintasan Aplikasi)
+    const modalSetupChoice = document.getElementById('modalSetupChoice');
+    const setupStepChoose = document.getElementById('setupStepChoose');
+    const setupStepLoading = document.getElementById('setupStepLoading');
+    const setupStepInstalled = document.getElementById('setupStepInstalled');
+    const setupStepPintasan = document.getElementById('setupStepPintasan');
+    const setupChoiceNote = document.getElementById('setupChoiceNote');
+    const setupLoadTitle = document.getElementById('setupLoadTitle');
+    const setupLoadDesc = document.getElementById('setupLoadDesc');
+
+    function showSetupStep(stepName) {
+      setupStepChoose.style.display = (stepName === 'choose') ? 'block' : 'none';
+      setupStepLoading.style.display = (stepName === 'loading') ? 'flex' : 'none';
+      setupStepInstalled.style.display = (stepName === 'installed') ? 'block' : 'none';
+      setupStepPintasan.style.display = (stepName === 'pintasan') ? 'block' : 'none';
+      modalSetupChoice.classList.add('open');
+    }
+
+    function isInAppBrowser() {
+      const ua = navigator.userAgent || '';
+      return /FBAN|FBAV|Instagram|Line\/|WhatsApp|wv\)/i.test(ua);
+    }
+
+    // Jalankan modal 2 pilihan saat dibuka lewat browser (bukan dari ikon layar depan)
+    if (!viewOnlyPolicy && !isStandalone) {
+      if (setupParam === 'pintasan') {
+        // Setelah reload bersih tanpa SW, arahkan URL ke ./index.html supaya pintasan mengarah ke halaman utama
+        try { window.history.replaceState(null, '', './index.html'); } catch (e) {}
+        showSetupStep('pintasan');
+      } else if (setupParam === 'install') {
+        try { window.history.replaceState(null, '', './disclaimer.html'); } catch (e) {}
+        showSetupStep('choose');
+      } else {
+        showSetupStep('choose');
+      }
+    }
+
+    // PILIHAN 1: INSTALL APLIKASI KSM
+    document.getElementById('btnOptInstallApp').addEventListener('click', async () => {
+      setupChoiceNote.style.display = 'none';
+      localStorage.setItem('ksm_install_mode', 'install');
+
+      setupLoadTitle.textContent = 'Memproses Install Aplikasi...';
+      setupLoadDesc.textContent = 'Sedang menyiapkan proses pemasangan aplikasi KSM ke layar depan HP Anda...';
+      showSetupStep('loading');
+
+      await ensureSwRegistered();
+
+      // Tunggu maksimal 3 detik jika beforeinstallprompt sedang disiapkan Chrome
+      let waited = 0;
+      while (!deferredInstallPrompt && waited < 3000) {
+        await new Promise((r) => setTimeout(r, 250));
+        waited += 250;
+      }
+
+      if (deferredInstallPrompt) {
+        try {
+          deferredInstallPrompt.prompt();
+          const choice = await deferredInstallPrompt.userChoice;
+          if (choice && choice.outcome === 'accepted') {
+            deferredInstallPrompt = null;
+            setupLoadTitle.textContent = 'Menginstal Aplikasi KSM...';
+            setupLoadDesc.textContent = 'Mohon tunggu beberapa detik hingga ikon KSM selesai dipasang di layar depan HP Anda...';
+            await new Promise((r) => setTimeout(r, 2600));
+            showSetupStep('installed');
+            return;
+          } else {
+            showSetupStep('choose');
+            setupChoiceNote.textContent = 'Instalasi dibatalkan. Klik Install lagi atau pilih Pintasan Aplikasi.';
+            setupChoiceNote.style.display = 'block';
+            return;
+          }
+        } catch (err) {
+          // lanjut ke fallback di bawah
+        }
+      }
+
+      // Fallback jika browser tidak mendukung 1-klik install (browser WA / iPhone / sudah pernah terinstal)
+      showSetupStep('choose');
+      if (isInAppBrowser()) {
+        setupChoiceNote.innerHTML =
+          'Link sedang dibuka di browser dalam WhatsApp. Klik <strong>titik 3 (⋮)</strong> pojok kanan atas → pilih <strong>Buka di Chrome</strong> terlebih dahulu.';
+      } else {
+        setupChoiceNote.innerHTML =
+          'Opsi install otomatis belum muncul di Chrome ini (atau aplikasi sudah terinstal). Klik <strong>titik 3 (⋮) → Instal aplikasi</strong>, atau langsung pilih <strong>Pintasan Aplikasi</strong> di bawah.';
+      }
+      setupChoiceNote.style.display = 'block';
+    });
+
+    // PILIHAN 2: PINTASAN APLIKASI (CABUT SW + RELOAD BERSIH AGAR CHROME TAMPILKAN "TAMBAHKAN KE LAYAR UTAMA")
+    async function switchToPintasanMode() {
+      localStorage.setItem('ksm_install_mode', 'pintasan');
+      setupLoadTitle.textContent = 'Menyiapkan Pintasan Aplikasi...';
+      setupLoadDesc.textContent = 'Menyesuaikan mode anti force close agar berjalan lancar di Chrome Anda...';
+      showSetupStep('loading');
+
+      await unregisterAllSwAndCaches();
+      await new Promise((r) => setTimeout(r, 900));
+
+      // Muat ulang bersih tanpa Service Worker lalu tampilkan panduan Pintasan
+      window.location.replace('./disclaimer.html?setup=pintasan');
+    }
+
+    document.getElementById('btnOptPintasanApp').addEventListener('click', switchToPintasanMode);
+    document.getElementById('btnInstalledToPintasan').addEventListener('click', switchToPintasanMode);
+
+    document.getElementById('btnPintasanDone').addEventListener('click', () => {
+      modalSetupChoice.classList.remove('open');
+    });
+
+    document.getElementById('btnSkipSetup').addEventListener('click', () => {
+      modalSetupChoice.classList.remove('open');
+    });
+
+    // Jika event appinstalled muncul dari Chrome saat user menginstal manual lewat titik 3
+    window.addEventListener('appinstalled', () => {
+      deferredInstallPrompt = null;
+      if (modalSetupChoice.classList.contains('open')) {
+        showSetupStep('installed');
+      }
+    });
 
     let currentIdToken = '';
     let currentUser = null;
@@ -983,12 +1257,12 @@
           STATUS: 'PENDING'
         }, currentUser);
 
-        // Bersihkan URL jadi ./index.html agar pintasan layar utama yang dibuat mengarah ke halaman utama bersih
         try {
           window.history.replaceState(null, '', './index.html');
         } catch (e) {}
 
         modalIdKey.classList.remove('open');
+        document.getElementById('postRegShortcutNote').style.display = isStandalone ? 'none' : 'block';
         modalSuccessWait.classList.add('open');
       } catch (err) {
         modalIdKeyFormArea.style.display = 'block';
@@ -1027,12 +1301,12 @@
     document.getElementById('btnBackFromNeedKey').addEventListener('click', backToDisclaimer);
     document.getElementById('btnBackFromBlocked').addEventListener('click', backToDisclaimer);
 
-    document.getElementById('btnResetTest').addEventListener('click', () => {
+    document.getElementById('btnResetTest').addEventListener('click', async () => {
       if (!confirm('Reset sesi lokal di browser ini? Data di Google Sheets tetap aman.')) return;
       [
         'ks_email', 'ks_file_name', 'ks_ss_id', 'ks_has_admin', 'ks_session',
         'ks_id_bengkel', 'ks_nama_bengkel', 'ks_notif_pusat',
-        'ksm_pending_bengkel', 'ksm_pending_key', 'ksm_pending_ref'
+        'ksm_pending_bengkel', 'ksm_pending_key', 'ksm_pending_ref', 'ksm_install_mode'
       ].forEach((k) => localStorage.removeItem(k));
       inviteKey = '';
       inviteRef = '';
