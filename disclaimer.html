@@ -847,6 +847,8 @@
       return /FBAN|FBAV|Instagram|Line\/|WhatsApp|wv\)/i.test(ua);
     }
 
+    const savedInstallMode = localStorage.getItem('ksm_install_mode') || '';
+
     // Jalankan modal 2 pilihan saat dibuka lewat browser (bukan dari ikon layar depan)
     if (!viewOnlyPolicy && !isStandalone) {
       if (setupParam === 'pintasan') {
@@ -855,7 +857,7 @@
       } else if (setupParam === 'install') {
         try { window.history.replaceState(null, '', './disclaimer.html'); } catch (e) {}
         showSetupStep('choose');
-      } else {
+      } else if (savedInstallMode !== 'pintasan') {
         showSetupStep('choose');
       }
     }
