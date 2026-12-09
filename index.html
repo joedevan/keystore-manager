@@ -4,20 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <meta name="theme-color" content="#0B192C">
-  <meta name="mobile-web-app-capable" content="yes">
   <title>KeyStore Manager</title>
 
-  <script>
-    (function () {
-      var params = new URLSearchParams(window.location.search);
-      var mode = params.get('setup') || localStorage.getItem('ksm_install_mode') || '';
-      var link = document.createElement('link');
-      link.id = 'appManifest';
-      link.rel = 'manifest';
-      link.href = (mode === 'pintasan') ? './manifest-pintasan.json' : './manifest.json';
-      document.head.appendChild(link);
-    })();
-  </script>
+  <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/png" href="./icons/icon-192.png">
   <link rel="apple-touch-icon" href="./icons/icon-192.png">
 
@@ -162,9 +151,8 @@
   <script>
     const hasSession = Boolean(localStorage.getItem('ks_session') && localStorage.getItem('ks_ss_id'));
     const hasPending = Boolean(localStorage.getItem('ksm_pending_bengkel'));
-    const savedMode = localStorage.getItem('ksm_install_mode') || '';
 
-    // Amankan ?key=... / ?ref=... sebelum pindah halaman
+    // Amankan ?key=... / ?ref=... hanya jika user belum punya sesi aktif maupun pending
     const urlParams = new URLSearchParams(window.location.search);
     if (!hasSession && !hasPending) {
       const inviteKey = urlParams.get('key');
@@ -178,17 +166,11 @@
       document.getElementById('appVersion').textContent = 'v' + APP_CONFIG.APP_VERSION;
     }
 
-    // Atur Service Worker sesuai mode yang dipilih user
+    // Lepas Service Worker lama agar Chrome tipe lama memakai mode Pintasan (anti force close)
     if ('serviceWorker' in navigator) {
-      if (savedMode === 'pintasan') {
-        navigator.serviceWorker.getRegistrations()
-          .then((regs) => regs.forEach((reg) => reg.unregister()))
-          .catch(() => {});
-      } else {
-        window.addEventListener('load', () => {
-          navigator.serviceWorker.register('./sw.js').catch(() => {});
-        });
-      }
+      navigator.serviceWorker.getRegistrations()
+        .then((regs) => regs.forEach((reg) => reg.unregister()))
+        .catch(() => {});
     }
 
     setTimeout(() => {
