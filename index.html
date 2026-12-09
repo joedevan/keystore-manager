@@ -162,13 +162,18 @@
   <!-- Baca konfigurasi pusat -->
   <script src="./config.js"></script>
 
-  <!-- Logika Khusus Splash Screen -->
+  <!-- Logika Pintar Splash Screen -->
   <script>
-    // 1. Amankan kode undangan (?key=...) dari link Admin Pusat PC agar tidak hilang
+    const hasSession = Boolean(localStorage.getItem('ks_session') && localStorage.getItem('ks_ss_id'));
+    const hasPending = Boolean(localStorage.getItem('ksm_pending_bengkel'));
+
+    // 1. Amankan kode undangan (?key=... / ?ref=...) hanya jika user belum punya sesi aktif
     const urlParams = new URLSearchParams(window.location.search);
-    const inviteKey = urlParams.get('key');
-    if (inviteKey) {
-      localStorage.setItem('ksm_pending_key', inviteKey);
+    if (!hasSession) {
+      const inviteKey = urlParams.get('key');
+      const inviteRef = urlParams.get('ref');
+      if (inviteKey) localStorage.setItem('ksm_pending_key', inviteKey.trim());
+      if (inviteRef) localStorage.setItem('ksm_pending_ref', inviteRef.trim());
     }
 
     // 2. Ambil nama & versi dari config.js
@@ -177,7 +182,7 @@
       document.getElementById('appVersion').textContent = 'v' + APP_CONFIG.APP_VERSION;
     }
 
-    // 3. Daftarkan Service Worker agar Chrome menampilkan opsi "Instal Aplikasi"
+    // 3. Daftarkan Service Worker agar PWA siap diinstall
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js')
@@ -186,9 +191,26 @@
       });
     }
 
-    // 4. Transisi ke disclaimer.html setelah animasi selesai (5 detik) sambil membawa ?key=...
+    // 4. Arahkan otomatis sesuai status user setelah animasi selesai (5 detik)
     setTimeout(() => {
-      document.getElementById('statusText').textContent = 'Membuka halaman persetujuan...';
+      const statusEl = document.getElementById('statusText');
+
+      if (hasSession) {
+        statusEl.textContent = 'Membuka Home Screen...';
+        const savedVer = localStorage.getItem('ks_app_version');
+        window.location.replace(
+          savedVer ? './homescreen.html?v=' + encodeURIComponent(savedVer) : './homescreen.html'
+        );
+        return;
+      }
+
+      if (hasPending) {
+        statusEl.textContent = 'Memeriksa status aktivasi...';
+        window.location.replace('./disclaimer.html?mode=pending');
+        return;
+      }
+
+      statusEl.textContent = 'Membuka halaman persetujuan...';
       const query = window.location.search || '';
       window.location.replace('./disclaimer.html' + query);
     }, 5000);
