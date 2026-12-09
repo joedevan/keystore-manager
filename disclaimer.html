@@ -840,7 +840,6 @@
     // Jalankan modal 2 pilihan saat dibuka lewat browser (bukan dari ikon layar depan)
     if (!viewOnlyPolicy && !isStandalone) {
       if (setupParam === 'pintasan') {
-        // Setelah reload bersih tanpa SW, arahkan URL ke ./index.html supaya pintasan mengarah ke halaman utama
         try { window.history.replaceState(null, '', './index.html'); } catch (e) {}
         showSetupStep('pintasan');
       } else if (setupParam === 'install') {
@@ -851,9 +850,32 @@
       }
     }
 
+    // Atur durasi loading setelah klik Instal (5 sampai 10 detik)
+    const INSTALL_WAIT_SECONDS = 8;
+    let isInstallLoading = false;
+    let installCountdownDone = false;
+
+    async function runInstallCountdown(seconds) {
+      if (isInstallLoading || installCountdownDone) return;
+      isInstallLoading = true;
+      setupLoadTitle.textContent = 'Menginstal Aplikasi KSM...';
+      showSetupStep('loading');
+
+      for (let s = seconds; s >= 1; s--) {
+        setupLoadDesc.textContent =
+          'Mohon tunggu ' + s + ' detik agar logo aplikasi KSM selesai muncul di layar depan HP Anda...';
+        await new Promise((r) => setTimeout(r, 1000));
+      }
+
+      isInstallLoading = false;
+      installCountdownDone = true;
+      showSetupStep('installed');
+    }
+
     // PILIHAN 1: INSTALL APLIKASI KSM
     document.getElementById('btnOptInstallApp').addEventListener('click', async () => {
       setupChoiceNote.style.display = 'none';
+      installCountdownDone = false;
       localStorage.setItem('ksm_install_mode', 'install');
 
       setupLoadTitle.textContent = 'Memproses Install Aplikasi...';
@@ -862,9 +884,9 @@
 
       await ensureSwRegistered();
 
-      // Tunggu maksimal 3 detik jika beforeinstallprompt sedang disiapkan Chrome
+      // Tunggu maksimal 5 detik jika prompt install Chrome belum siap
       let waited = 0;
-      while (!deferredInstallPrompt && waited < 3000) {
+      while (!deferredInstallPrompt && waited < 5000) {
         await new Promise((r) => setTimeout(r, 250));
         waited += 250;
       }
@@ -875,10 +897,7 @@
           const choice = await deferredInstallPrompt.userChoice;
           if (choice && choice.outcome === 'accepted') {
             deferredInstallPrompt = null;
-            setupLoadTitle.textContent = 'Menginstal Aplikasi KSM...';
-            setupLoadDesc.textContent = 'Mohon tunggu beberapa detik hingga ikon KSM selesai dipasang di layar depan HP Anda...';
-            await new Promise((r) => setTimeout(r, 2600));
-            showSetupStep('installed');
+            await runInstallCountdown(INSTALL_WAIT_SECONDS);
             return;
           } else {
             showSetupStep('choose');
@@ -891,7 +910,7 @@
         }
       }
 
-      // Fallback jika browser tidak mendukung 1-klik install (browser WA / iPhone / sudah pernah terinstal)
+      // Fallback jika browser tidak mendukung 1-klik install (browser WA / iPhone / sudah terinstal)
       showSetupStep('choose');
       if (isInAppBrowser()) {
         setupChoiceNote.innerHTML =
@@ -928,11 +947,11 @@
       modalSetupChoice.classList.remove('open');
     });
 
-    // Jika event appinstalled muncul dari Chrome saat user menginstal manual lewat titik 3
+    // Jika event appinstalled muncul dari Chrome (termasuk saat instal manual lewat titik 3)
     window.addEventListener('appinstalled', () => {
       deferredInstallPrompt = null;
-      if (modalSetupChoice.classList.contains('open')) {
-        showSetupStep('installed');
+      if (!isInstallLoading && !installCountdownDone && modalSetupChoice.classList.contains('open')) {
+        runInstallCountdown(INSTALL_WAIT_SECONDS);
       }
     });
 
