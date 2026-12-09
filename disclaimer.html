@@ -4,20 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <meta name="theme-color" content="#0B192C">
-  <meta name="mobile-web-app-capable" content="yes">
+  <!-- Meta mobile-web-app-capable DIHAPUS -->
   <title>Kebijakan Privasi, Disclaimer &amp; Akses - KeyStore Manager</title>
 
-  <script>
-    (function () {
-      var params = new URLSearchParams(window.location.search);
-      var mode = params.get('setup') || localStorage.getItem('ksm_install_mode') || '';
-      var link = document.createElement('link');
-      link.id = 'appManifest';
-      link.rel = 'manifest';
-      link.href = (mode === 'pintasan') ? './manifest-pintasan.json' : './manifest.json';
-      document.head.appendChild(link);
-    })();
-  </script>
+  <!-- Manifest Statis (Menggantikan script dinamis) -->
+  <link rel="manifest" href="./manifest.json" id="appManifest">
+  
   <link rel="icon" type="image/png" href="./icons/icon-192.png">
   <link rel="apple-touch-icon" href="./icons/icon-192.png">
   <script src="https://accounts.google.com/gsi/client" async defer></script>
@@ -505,7 +497,7 @@
       <span class="badge-pill" id="inviteBadge" style="display: none;"></span>
     </div>
 
-    <!-- VIEW 1: DISCLAIMER + LOGIN GOOGLE (SELALU TERBUKA UNTUK GCC) -->
+    <!-- VIEW 1: DISCLAIMER + LOGIN GOOGLE -->
     <div id="viewDisclaimer" class="view-section active">
       <div class="policy-box">
         <h2>Kebijakan Privasi &amp; Disclaimer — KeyStore Manager (KSM)</h2>
@@ -622,10 +614,9 @@
     <div class="alert-box" id="alertBox"></div>
   </div>
 
-  <!-- MODAL 0: PILIHAN AWAL PEMASANGAN (INSTALL APLIKASI KSM vs PINTASAN APLIKASI) -->
+  <!-- MODAL 0: PILIHAN AWAL PEMASANGAN -->
   <div class="modal-overlay" id="modalSetupChoice">
     <div class="modal-box">
-      <!-- State A: 2 Pilihan Utama -->
       <div id="setupStepChoose">
         <img src="./icons/icon-192.png" alt="Logo KSM" class="modal-logo">
         <div class="modal-title">Pasang KeyStore Manager</div>
@@ -646,7 +637,6 @@
         </button>
       </div>
 
-      <!-- State B: Loading Proses Install / Penyesuaian -->
       <div class="spinner-wrap" id="setupStepLoading">
         <div class="spinner"></div>
         <div class="modal-title" id="setupLoadTitle" style="margin-bottom: 2px;">Memproses Install Aplikasi...</div>
@@ -655,7 +645,6 @@
         </p>
       </div>
 
-      <!-- State C: Selesai Install Aplikasi KSM -->
       <div id="setupStepInstalled" style="display: none;">
         <img src="./icons/icon-192.png" alt="Logo KSM" class="modal-logo">
         <div class="modal-title">Aplikasi Sudah Diinstal!</div>
@@ -671,7 +660,6 @@
         </button>
       </div>
 
-      <!-- State D: Panduan Pintasan Aplikasi (Anti Force Close) -->
       <div id="setupStepPintasan" style="display: none;">
         <img src="./icons/icon-192.png" alt="Logo KSM" class="modal-logo">
         <div class="modal-title">Mode Pintasan Aplikasi Siap</div>
@@ -753,12 +741,23 @@
     const setupParam = urlParams.get('setup') || '';
     const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
 
+    // PENGATURAN MANIFEST SAAT HALAMAN DIMUAT
+    (function() {
+      const isPintasan = setupParam === 'pintasan' || localStorage.getItem('ksm_install_mode') === 'pintasan';
+      const mfLink = document.getElementById('appManifest');
+      
+      if (isPintasan && mfLink) {
+        mfLink.setAttribute('href', './manifest-pintasan.json');
+      } else if (mfLink) {
+        mfLink.setAttribute('href', './manifest.json');
+      }
+    })();
+
     function goToHomeScreen() {
       const savedVer = localStorage.getItem('ks_app_version');
       window.location.replace(savedVer ? './homescreen.html?v=' + encodeURIComponent(savedVer) : './homescreen.html');
     }
 
-    // Jika sudah punya sesi AKTIF maupun PENDING di HP, langsung lompat ke homescreen.html
     if (!viewOnlyPolicy) {
       const hasSession = Boolean(localStorage.getItem('ks_session') && localStorage.getItem('ks_ss_id'));
       const hasPending = Boolean(localStorage.getItem('ksm_pending_bengkel'));
@@ -767,13 +766,12 @@
       }
     }
 
-    // Tangkap ?key=... atau ?ref=... dan simpan aman ke localStorage
     let inviteKey = (urlParams.get('key') || localStorage.getItem('ksm_pending_key') || '').trim();
     let inviteRef = (urlParams.get('ref') || localStorage.getItem('ksm_pending_ref') || '').trim();
     if (urlParams.get('key')) localStorage.setItem('ksm_pending_key', inviteKey);
     if (urlParams.get('ref')) localStorage.setItem('ksm_pending_ref', inviteRef);
 
-    // Atur Service Worker sesuai mode pemasangan
+    // MENCEGAH POP-UP INSTALL BERULANG
     let deferredInstallPrompt = null;
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
@@ -824,7 +822,6 @@
     const googleWrap = document.getElementById('googleWrap');
     const googleHint = document.getElementById('googleHint');
 
-    // Elemen Modal 0 (Pilihan Install Aplikasi vs Pintasan Aplikasi)
     const modalSetupChoice = document.getElementById('modalSetupChoice');
     const setupStepChoose = document.getElementById('setupStepChoose');
     const setupStepLoading = document.getElementById('setupStepLoading');
@@ -849,7 +846,6 @@
 
     const savedInstallMode = localStorage.getItem('ksm_install_mode') || '';
 
-    // Jalankan modal 2 pilihan saat dibuka lewat browser (bukan dari ikon layar depan)
     if (!viewOnlyPolicy && !isStandalone) {
       if (setupParam === 'pintasan') {
         try { window.history.replaceState(null, '', './index.html'); } catch (e) {}
@@ -862,7 +858,6 @@
       }
     }
 
-    // Atur durasi loading setelah klik Instal (dalam detik nyata)
     const INSTALL_WAIT_SECONDS = 10;
     let isInstallLoading = false;
     let installCountdownDone = false;
@@ -884,7 +879,6 @@
       showSetupStep('installed');
     }
 
-    // PILIHAN 1: INSTALL APLIKASI KSM
     document.getElementById('btnOptInstallApp').addEventListener('click', async () => {
       setupChoiceNote.style.display = 'none';
       installCountdownDone = false;
@@ -902,7 +896,6 @@
 
       await ensureSwRegistered();
 
-      // Tunggu maksimal 5 detik jika prompt install Chrome belum siap
       let waited = 0;
       while (!deferredInstallPrompt && waited < 5000) {
         await new Promise((r) => setTimeout(r, 250));
@@ -924,11 +917,10 @@
             return;
           }
         } catch (err) {
-          // lanjut ke fallback di bawah
+          // lanjut ke fallback
         }
       }
 
-      // Fallback jika browser tidak mendukung 1-klik install (browser WA / iPhone / sudah terinstal)
       showSetupStep('choose');
       if (isInAppBrowser()) {
         setupChoiceNote.innerHTML =
@@ -940,7 +932,6 @@
       setupChoiceNote.style.display = 'block';
     });
 
-    // TOMBOL OK SETELAH INSTALL -> LAYAR KUNCI SELESAI (TIDAK LEMPAR BALIK KE WA)
     document.getElementById('btnOK').addEventListener('click', () => {
       document.body.innerHTML = `
         <div style="
@@ -999,9 +990,15 @@
       `;
     });
 
-    // PILIHAN 2: PINTASAN APLIKASI (CABUT SW + GANTI MANIFEST BROWSER)
     async function switchToPintasanMode() {
       localStorage.setItem('ksm_install_mode', 'pintasan');
+      
+      // Paksa ganti manifest sebelum reload
+      const mfLink = document.getElementById('appManifest');
+      if (mfLink) {
+        mfLink.setAttribute('href', './manifest-pintasan.json');
+      }
+      
       setupLoadTitle.textContent = 'Menyiapkan Pintasan Aplikasi...';
       setupLoadDesc.textContent = 'Menyesuaikan mode anti force close agar berjalan lancar di Chrome Anda...';
       showSetupStep('loading');
@@ -1022,7 +1019,6 @@
       modalSetupChoice.classList.remove('open');
     });
 
-    // Jika event appinstalled muncul dari Chrome (termasuk saat instal manual lewat titik 3)
     window.addEventListener('appinstalled', () => {
       deferredInstallPrompt = null;
       if (!isInstallLoading && !installCountdownDone && modalSetupChoice.classList.contains('open')) {
@@ -1255,7 +1251,6 @@
       }
     }
 
-    // POP-UP KETIK ULANG ID KEY
     const modalIdKey = document.getElementById('modalIdKey');
     const modalIdKeyFormArea = document.getElementById('modalIdKeyFormArea');
     const modalLoadingArea = document.getElementById('modalLoadingArea');
