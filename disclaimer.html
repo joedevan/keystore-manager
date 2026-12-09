@@ -864,7 +864,7 @@
       for (let s = seconds; s >= 1; s--) {
         setupLoadDesc.textContent =
           'Mohon tunggu ' + s + ' detik agar logo aplikasi KSM selesai muncul di layar depan HP Anda...';
-        await new Promise((r) => setTimeout(r, 1000));
+        await new Promise((r) => setTimeout(r, 2000));
       }
 
       isInstallLoading = false;
