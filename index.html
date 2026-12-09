@@ -6,12 +6,10 @@
   <meta name="theme-color" content="#0B192C">
   <title>KeyStore Manager</title>
 
-  <!-- Penghubung PWA & Ikon -->
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/png" href="./icons/icon-192.png">
   <link rel="apple-touch-icon" href="./icons/icon-192.png">
 
-  <!-- CSS Khusus Splash Screen -->
   <style>
     * {
       margin: 0;
@@ -115,23 +113,13 @@
     }
 
     @keyframes fadeInUp {
-      from {
-        opacity: 0;
-        transform: translateY(16px) scale(0.95);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
+      from { opacity: 0; transform: translateY(16px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     @keyframes pulseGlow {
-      0%, 100% {
-        filter: drop-shadow(0 0 14px rgba(56, 189, 248, 0.3));
-      }
-      50% {
-        filter: drop-shadow(0 0 24px rgba(56, 189, 248, 0.6));
-      }
+      0%, 100% { filter: drop-shadow(0 0 14px rgba(56, 189, 248, 0.3)); }
+      50% { filter: drop-shadow(0 0 24px rgba(56, 189, 248, 0.6)); }
     }
 
     @keyframes loadBar {
@@ -159,30 +147,25 @@
     <span class="version-text" id="appVersion">v1.0.0</span>
   </div>
 
-  <!-- Baca konfigurasi pusat -->
   <script src="./config.js"></script>
-
-  <!-- Logika Pintar Splash Screen -->
   <script>
     const hasSession = Boolean(localStorage.getItem('ks_session') && localStorage.getItem('ks_ss_id'));
     const hasPending = Boolean(localStorage.getItem('ksm_pending_bengkel'));
 
-    // 1. Amankan kode undangan (?key=... / ?ref=...) hanya jika user belum punya sesi aktif
+    // Amankan ?key=... / ?ref=... hanya jika user belum punya sesi aktif maupun pending
     const urlParams = new URLSearchParams(window.location.search);
-    if (!hasSession) {
+    if (!hasSession && !hasPending) {
       const inviteKey = urlParams.get('key');
       const inviteRef = urlParams.get('ref');
       if (inviteKey) localStorage.setItem('ksm_pending_key', inviteKey.trim());
       if (inviteRef) localStorage.setItem('ksm_pending_ref', inviteRef.trim());
     }
 
-    // 2. Ambil nama & versi dari config.js
     if (typeof APP_CONFIG !== 'undefined') {
       document.getElementById('appName').textContent = APP_CONFIG.APP_NAME;
       document.getElementById('appVersion').textContent = 'v' + APP_CONFIG.APP_VERSION;
     }
 
-    // 3. Daftarkan Service Worker agar PWA siap diinstall
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js')
@@ -191,22 +174,16 @@
       });
     }
 
-    // 4. Arahkan otomatis sesuai status user setelah animasi selesai (5 detik)
     setTimeout(() => {
       const statusEl = document.getElementById('statusText');
 
-      if (hasSession) {
-        statusEl.textContent = 'Membuka Home Screen...';
+      // Baik status AKTIF maupun PENDING langsung masuk ke homescreen.html
+      if (hasSession || hasPending) {
+        statusEl.textContent = hasSession ? 'Membuka Home Screen...' : 'Membuka Home Screen (Pending)...';
         const savedVer = localStorage.getItem('ks_app_version');
         window.location.replace(
           savedVer ? './homescreen.html?v=' + encodeURIComponent(savedVer) : './homescreen.html'
         );
-        return;
-      }
-
-      if (hasPending) {
-        statusEl.textContent = 'Memeriksa status aktivasi...';
-        window.location.replace('./disclaimer.html?mode=pending');
         return;
       }
 
