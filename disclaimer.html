@@ -82,12 +82,6 @@
       font-weight: 600;
     }
 
-    .badge-pill.warn {
-      background: rgba(245, 158, 11, 0.16);
-      border-color: rgba(251, 191, 36, 0.4);
-      color: #FDE68A;
-    }
-
     .badge-pill.danger {
       background: rgba(239, 68, 68, 0.16);
       border-color: rgba(239, 68, 68, 0.4);
@@ -102,7 +96,6 @@
       display: block;
     }
 
-    /* Kotak Kebijakan Privasi & Disclaimer (Selalu Terbuka di Layar Awal untuk GCC) */
     .policy-box {
       background: #0B192C;
       border: 1px solid rgba(148, 163, 184, 0.22);
@@ -116,37 +109,12 @@
       overflow-y: auto;
     }
 
-    .policy-box h2 {
-      color: #38BDF8;
-      font-size: 13px;
-      margin-bottom: 4px;
-    }
-
-    .policy-box h3 {
-      color: #E2E8F0;
-      font-size: 12px;
-      margin-top: 10px;
-      margin-bottom: 4px;
-    }
-
-    .policy-box p {
-      margin-bottom: 6px;
-    }
-
-    .policy-box ul {
-      padding-left: 16px;
-      margin-bottom: 6px;
-    }
-
-    .policy-box li {
-      margin-bottom: 4px;
-    }
-
-    .policy-meta {
-      font-size: 11px;
-      color: #64748B;
-      margin-bottom: 8px;
-    }
+    .policy-box h2 { color: #38BDF8; font-size: 13px; margin-bottom: 4px; }
+    .policy-box h3 { color: #E2E8F0; font-size: 12px; margin-top: 10px; margin-bottom: 4px; }
+    .policy-box p { margin-bottom: 6px; }
+    .policy-box ul { padding-left: 16px; margin-bottom: 6px; }
+    .policy-box li { margin-bottom: 4px; }
+    .policy-meta { font-size: 11px; color: #64748B; margin-bottom: 8px; }
 
     .checkbox-row {
       display: flex;
@@ -210,11 +178,7 @@
       border: 1px solid rgba(56, 189, 248, 0.4);
     }
 
-    .user-chip-info {
-      min-width: 0;
-      flex: 1;
-    }
-
+    .user-chip-info { min-width: 0; flex: 1; }
     .user-chip-name {
       font-size: 13px;
       font-weight: 700;
@@ -223,7 +187,6 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
-
     .user-chip-email {
       font-size: 11.5px;
       color: #7DD3FC;
@@ -232,10 +195,7 @@
       text-overflow: ellipsis;
     }
 
-    .form-group {
-      margin-bottom: 12px;
-    }
-
+    .form-group { margin-bottom: 12px; }
     .form-label {
       display: block;
       font-size: 12.5px;
@@ -274,10 +234,7 @@
       cursor: pointer;
     }
 
-    .btn-primary:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
+    .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
 
     .btn-install {
       width: 100%;
@@ -295,11 +252,6 @@
       justify-content: center;
       gap: 8px;
       box-shadow: 0 6px 18px rgba(34, 197, 94, 0.28);
-    }
-
-    .btn-install:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
     }
 
     .btn-secondary {
@@ -324,32 +276,12 @@
       margin-bottom: 12px;
     }
 
-    .key-box-label {
-      font-size: 11px;
-      color: #94A3B8;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      margin-bottom: 6px;
-    }
-
     .key-box-value {
       font-size: 19px;
       font-weight: 800;
       color: #38BDF8;
       letter-spacing: 0.8px;
       word-break: break-all;
-      margin-bottom: 8px;
-    }
-
-    .btn-copy-small {
-      padding: 6px 14px;
-      border-radius: 8px;
-      border: 1px solid rgba(56, 189, 248, 0.4);
-      background: rgba(56, 189, 248, 0.14);
-      color: #7DD3FC;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
     }
 
     .info-list {
@@ -365,7 +297,7 @@
 
     .install-guide-box {
       display: none;
-      margin-top: 8px;
+      margin-top: 10px;
       padding: 10px 12px;
       border-radius: 10px;
       background: rgba(245, 158, 11, 0.12);
@@ -385,25 +317,10 @@
       text-align: center;
     }
 
-    .alert-error {
-      background: rgba(239, 68, 68, 0.15);
-      border: 1px solid rgba(239, 68, 68, 0.35);
-      color: #FCA5A5;
-    }
+    .alert-error { background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.35); color: #FCA5A5; }
+    .alert-success { background: rgba(34, 197, 94, 0.15); border: 1px solid rgba(34, 197, 94, 0.35); color: #86EFAC; }
+    .alert-info { background: rgba(56, 189, 248, 0.15); border: 1px solid rgba(56, 189, 248, 0.35); color: #7DD3FC; }
 
-    .alert-success {
-      background: rgba(34, 197, 94, 0.15);
-      border: 1px solid rgba(34, 197, 94, 0.35);
-      color: #86EFAC;
-    }
-
-    .alert-info {
-      background: rgba(56, 189, 248, 0.15);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      color: #7DD3FC;
-    }
-
-    /* MODAL POP-UP KONFIRMASI KETIK ULANG ID KEY & POP-UP TUNGGU */
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -495,10 +412,7 @@
       cursor: pointer;
     }
 
-    .footer-version {
-      font-size: 11px;
-      color: #64748B;
-    }
+    .footer-version { font-size: 11px; color: #64748B; }
 
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(8px); }
@@ -560,7 +474,7 @@
       </div>
     </div>
 
-    <!-- VIEW 2: FORM PENDAFTARAN BENGKEL BARU (DENGAN LINK KUNCI / REF) -->
+    <!-- VIEW 2: FORM PENDAFTARAN BENGKEL BARU -->
     <form id="viewRegister" class="view-section" autocomplete="off">
       <div class="user-chip">
         <img id="regAvatar" src="./icons/icon-192.png" alt="Profil">
@@ -603,28 +517,7 @@
       <button type="button" class="btn-secondary" id="btnBackFromReg">Ganti Akun Google</button>
     </form>
 
-    <!-- VIEW 3: STATUS PENDING (MENUNGGU AKTIVASI 1x24 JAM + TOMBOL INSTALL 1 KLIK) -->
-    <div id="viewPending" class="view-section">
-      <div class="key-box">
-        <div class="key-box-label">ID Key Bengkel Anda</div>
-        <div class="key-box-value" id="pendIdKey">-</div>
-        <button type="button" class="btn-copy-small" id="btnCopyIdKey">Salin ID Key</button>
-      </div>
-
-      <div class="info-list" id="pendDetail">
-        Aplikasi akan segera aktif setelah proses <strong>1 x 24 jam</strong>. Harap sabar menunggu.
-      </div>
-
-      <button type="button" class="btn-install" id="btnInstallPwa">
-        Install Aplikasi KSM ke Layar Depan
-      </button>
-      <div class="install-guide-box" id="installGuideBox"></div>
-
-      <button type="button" class="btn-primary" id="btnCheckStatus">Cek Status Aktivasi Sekarang</button>
-      <button type="button" class="btn-secondary" id="btnBackFromPending">Ganti Akun Google</button>
-    </div>
-
-    <!-- VIEW 4: BELUM TERDAFTAR & TIDAK MEMBAWA LINK KUNCI -->
+    <!-- VIEW 3: BELUM TERDAFTAR & TIDAK MEMBAWA LINK KUNCI -->
     <div id="viewNeedKey" class="view-section">
       <div class="user-chip">
         <img id="nkAvatar" src="./icons/icon-192.png" alt="Profil">
@@ -647,7 +540,7 @@
       <button type="button" class="btn-secondary" id="btnBackFromNeedKey">Ganti Akun Google</button>
     </div>
 
-    <!-- VIEW 5: AKUN NONAKTIF / DITOLAK -->
+    <!-- VIEW 4: AKUN NONAKTIF / DITOLAK -->
     <div id="viewBlocked" class="view-section">
       <div class="info-list" id="blockedDetail">
         Status akun bengkel Anda saat ini tidak aktif.
@@ -663,11 +556,9 @@
     <div class="modal-box">
       <div id="modalIdKeyFormArea">
         <div class="modal-title">Konfirmasi ID Key Bengkel</div>
-        <p class="modal-desc">
-          ID Key bengkel Anda adalah:
-        </p>
-        <div class="key-box" style="margin-bottom: 12px;">
-          <div class="key-box-value" id="modalGeneratedKey" style="margin-bottom: 0;">-</div>
+        <p class="modal-desc">ID Key bengkel Anda adalah:</p>
+        <div class="key-box">
+          <div class="key-box-value" id="modalGeneratedKey">-</div>
         </div>
         <div class="form-group">
           <label class="form-label" for="inputRetypeKey">Silakan ketik ulang ID Key di atas (boleh tanpa tanda _ ):</label>
@@ -688,19 +579,19 @@
     </div>
   </div>
 
-  <!-- MODAL 2: POP-UP SUKSES KIRIM (TUNGGU 1x24 JAM + TOMBOL INSTALL 1 KLIK) -->
+  <!-- MODAL 2: POP-UP SUKSES KIRIM -> KLIK INSTALL LANGSUNG MASUK HOMESCREEN (PENDING) -->
   <div class="modal-overlay" id="modalSuccessWait">
     <div class="modal-box">
       <div class="modal-title">Pengajuan Terkirim!</div>
       <p class="modal-desc">
         Aplikasi akan segera aktif setelah proses <strong>1 x 24 jam</strong>. Harap sabar menunggu.<br><br>
-        Untuk memudahkan pengecekan hasil aktivasi nanti, silakan <strong>Install Aplikasi KSM</strong> ke layar depan HP Anda sekarang.
+        Klik tombol di bawah untuk menginstall aplikasi ke layar depan HP dan langsung masuk ke halaman utama (mode <strong>PENDING</strong>).
       </p>
       <button type="button" class="btn-install" id="btnModalInstall">
-        Install Aplikasi KSM Sekarang
+        Install Aplikasi &amp; Masuk Home Screen
       </button>
       <div class="install-guide-box" id="modalInstallGuide"></div>
-      <button type="button" class="btn-secondary" id="btnCloseSuccessModal">Tutup &amp; Lihat Status</button>
+      <button type="button" class="btn-secondary" id="btnGoPendingHome">Lanjut ke Home Screen Tanpa Install</button>
     </div>
   </div>
 
@@ -715,32 +606,36 @@
     const viewOnlyPolicy = urlParams.get('view') === 'policy';
     const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
 
-    // 1. Jika user sudah AKTIF & punya sesi di HP, langsung lompat ke homescreen (meski buka ulang link WA)
     function goToHomeScreen() {
       const savedVer = localStorage.getItem('ks_app_version');
       window.location.replace(savedVer ? './homescreen.html?v=' + encodeURIComponent(savedVer) : './homescreen.html');
     }
 
-    if (!viewOnlyPolicy && localStorage.getItem('ks_session') && localStorage.getItem('ks_ss_id')) {
-      goToHomeScreen();
+    // Jika sudah punya sesi AKTIF maupun PENDING di HP, langsung lompat ke homescreen.html
+    if (!viewOnlyPolicy) {
+      const hasSession = Boolean(localStorage.getItem('ks_session') && localStorage.getItem('ks_ss_id'));
+      const hasPending = Boolean(localStorage.getItem('ksm_pending_bengkel'));
+      if (hasSession || hasPending) {
+        goToHomeScreen();
+      }
     }
 
-    // Daftarkan Service Worker juga di halaman ini agar prompt Install PWA selalu siap
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('./sw.js').catch(() => {});
     }
 
-    // Tangkap event Install PWA 1-klik dari Chrome
+    // Tangkap prompt Install PWA 1-klik dari Chrome
     let deferredInstallPrompt = null;
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
       deferredInstallPrompt = e;
-      refreshInstallButtons();
     });
 
     window.addEventListener('appinstalled', () => {
       deferredInstallPrompt = null;
-      refreshInstallButtons(true);
+      if (localStorage.getItem('ksm_pending_bengkel')) {
+        setTimeout(goToHomeScreen, 400);
+      }
     });
 
     function isInAppBrowser() {
@@ -748,51 +643,6 @@
       return /FBAN|FBAV|Instagram|Line\/|WhatsApp|wv\)/i.test(ua);
     }
 
-    function refreshInstallButtons(justInstalled) {
-      const btns = [document.getElementById('btnInstallPwa'), document.getElementById('btnModalInstall')];
-      btns.forEach((btn) => {
-        if (!btn) return;
-        if (isStandalone || justInstalled) {
-          btn.textContent = 'Aplikasi Sudah Terinstall di Layar Depan';
-          btn.disabled = true;
-        } else {
-          btn.disabled = false;
-        }
-      });
-    }
-
-    async function triggerPwaInstall(guideBoxEl) {
-      if (isStandalone) {
-        guideBoxEl.style.display = 'none';
-        return;
-      }
-
-      if (deferredInstallPrompt) {
-        guideBoxEl.style.display = 'none';
-        deferredInstallPrompt.prompt();
-        const choice = await deferredInstallPrompt.userChoice;
-        if (choice && choice.outcome === 'accepted') {
-          deferredInstallPrompt = null;
-          refreshInstallButtons(true);
-          showAlert('Aplikasi KSM sedang dipasang ke layar depan HP Anda!', 'success');
-        }
-        return;
-      }
-
-      // Fallback cerdas jika dibuka di browser bawaan WA atau iPhone/Safari
-      guideBoxEl.style.display = 'block';
-      if (isInAppBrowser()) {
-        guideBoxEl.innerHTML =
-          '<strong>Sedang dibuka di browser dalam WhatsApp:</strong><br>' +
-          'Klik ikon <strong>titik 3 (⋮)</strong> di pojok kanan atas → pilih <strong>Buka di Chrome</strong>, lalu tekan tombol <strong>Install</strong> ini lagi.';
-      } else {
-        guideBoxEl.innerHTML =
-          '<strong>Panduan cepat install di Chrome:</strong><br>' +
-          'Klik ikon <strong>titik 3 (⋮)</strong> di pojok kanan atas Chrome → pilih <strong>Tambahkan ke layar utama / Instal aplikasi</strong>.';
-      }
-    }
-
-    // Tangkap parameter ?key=... atau ?ref=...
     let inviteKey = (urlParams.get('key') || localStorage.getItem('ksm_pending_key') || '').trim();
     let inviteRef = (urlParams.get('ref') || localStorage.getItem('ksm_pending_ref') || '').trim();
     if (urlParams.get('key')) localStorage.setItem('ksm_pending_key', inviteKey);
@@ -812,7 +662,6 @@
 
     let currentIdToken = '';
     let currentUser = null;
-    let currentPendingBengkel = null;
     let draftRegisterData = null;
     let generatedIdKey = '';
 
@@ -830,11 +679,7 @@
 
     function generateClientIdKey(namaBengkel) {
       let clean = String(namaBengkel || 'BENGKEL')
-        .trim()
-        .toUpperCase()
-        .replace(/\s+/g, '_')
-        .replace(/[^A-Z0-9_]/g, '')
-        .slice(0, 18);
+        .trim().toUpperCase().replace(/\s+/g, '_').replace(/[^A-Z0-9_]/g, '').slice(0, 18);
       if (!clean) clean = 'BENGKEL';
       const rand = String(Math.floor(1000000 + Math.random() * 9000000));
       return clean + '_' + rand;
@@ -867,7 +712,7 @@
     }
 
     function showView(viewId, subtitleText) {
-      ['viewDisclaimer', 'viewRegister', 'viewPending', 'viewNeedKey', 'viewBlocked'].forEach((id) => {
+      ['viewDisclaimer', 'viewRegister', 'viewNeedKey', 'viewBlocked'].forEach((id) => {
         document.getElementById(id).classList.toggle('active', id === viewId);
       });
       if (subtitleText) headerSubtitle.textContent = subtitleText;
@@ -886,7 +731,6 @@
       return await res.json();
     }
 
-    // Aktifkan tombol Google setelah kotak Disclaimer dicentang
     agreeCheck.addEventListener('change', () => {
       if (agreeCheck.checked) {
         googleWrap.classList.remove('locked');
@@ -897,7 +741,6 @@
       }
     });
 
-    // Finalisasi login saat status AKTIF (tanpa cek expired)
     async function finalizeActiveLogin(user, bengkel) {
       showAlert('Akun AKTIF! Menyiapkan database operasional bengkel...', 'info');
       const dbRes = await postJson(APP_CONFIG.API_URL, {
@@ -949,27 +792,6 @@
       return data;
     }
 
-    function openPendingScreen(bengkel, userObj) {
-      const saved = savePendingLocal(bengkel, userObj || currentUser);
-      currentPendingBengkel = saved;
-      if (!currentUser && saved.email) {
-        currentUser = { email: saved.email, name: saved.name, picture: saved.picture };
-      }
-
-      document.getElementById('pendIdKey').textContent = saved.ID_BENGKEL;
-      document.getElementById('pendDetail').innerHTML =
-        '<strong>Bengkel:</strong> ' + escHtml(saved.NAMA_BENGKEL) + '<br>' +
-        '<strong>Email:</strong> ' + escHtml(saved.email || '-') + '<br>' +
-        '<strong>Status:</strong> MENUNGGU AKTIVASI (PENDING)<br><br>' +
-        'Aplikasi akan segera aktif setelah proses <strong>1 x 24 jam</strong>. Harap sabar menunggu. Silakan install aplikasi agar nanti cukup klik ikon di layar depan HP.';
-
-      inviteBadge.textContent = 'Status: MENUNGGU AKTIVASI';
-      inviteBadge.className = 'badge-pill warn';
-      inviteBadge.style.display = 'inline-block';
-      refreshInstallButtons();
-      showView('viewPending', 'Menunggu Aktivasi Developer Pusat');
-    }
-
     async function checkInviteAndOpenRegister(keyVal, refVal) {
       showAlert('Memeriksa keabsahan kode undangan...', 'info');
       const res = await postJson(APP_CONFIG.PUSAT_API_URL, {
@@ -1006,7 +828,6 @@
       showView('viewNeedKey', 'Diperlukan Link Kunci Undangan');
     }
 
-    // Callback saat user memilih akun Gmail
     async function handleGoogleCredential(response) {
       clearAlert();
       if (!agreeCheck.checked) {
@@ -1035,8 +856,9 @@
           if (st === 'AKTIF') {
             await finalizeActiveLogin(currentUser, res.bengkel);
           } else if (st === 'PENDING') {
-            clearAlert();
-            openPendingScreen(res.bengkel, currentUser);
+            savePendingLocal(res.bengkel, currentUser);
+            showAlert('Akun Anda berstatus PENDING. Membuka Home Screen...', 'info');
+            setTimeout(goToHomeScreen, 600);
           } else {
             clearAlert();
             localStorage.removeItem('ksm_pending_bengkel');
@@ -1052,7 +874,6 @@
           return;
         }
 
-        // Belum terdaftar di MASTER_BENGKEL
         if (inviteKey || inviteRef) {
           await checkInviteAndOpenRegister(inviteKey, inviteRef);
         } else {
@@ -1064,7 +885,7 @@
       }
     }
 
-    // TAHAP FORM REGISTRASI -> MUNCULKAN POP-UP KETIK ULANG ID KEY
+    // POP-UP KETIK ULANG ID KEY
     const modalIdKey = document.getElementById('modalIdKey');
     const modalIdKeyFormArea = document.getElementById('modalIdKeyFormArea');
     const modalLoadingArea = document.getElementById('modalLoadingArea');
@@ -1076,21 +897,15 @@
       e.preventDefault();
       clearAlert();
 
-      const namaBengkel = document.getElementById('regNamaBengkel').value.trim();
-      const owner = document.getElementById('regOwner').value.trim();
-      const noWa = document.getElementById('regNoWa').value.trim();
-      const alamat = document.getElementById('regAlamat').value.trim();
-      const linkMaps = document.getElementById('regMaps').value.trim();
-
       draftRegisterData = {
-        NAMA_BENGKEL: namaBengkel,
-        OWNER: owner,
-        NO_WA: noWa,
-        ALAMAT: alamat,
-        LINK_MAPS: linkMaps
+        NAMA_BENGKEL: document.getElementById('regNamaBengkel').value.trim(),
+        OWNER: document.getElementById('regOwner').value.trim(),
+        NO_WA: document.getElementById('regNoWa').value.trim(),
+        ALAMAT: document.getElementById('regAlamat').value.trim(),
+        LINK_MAPS: document.getElementById('regMaps').value.trim()
       };
 
-      generatedIdKey = generateClientIdKey(namaBengkel);
+      generatedIdKey = generateClientIdKey(draftRegisterData.NAMA_BENGKEL);
       document.getElementById('modalGeneratedKey').textContent = generatedIdKey;
       inputRetypeKey.value = '';
       modalKeyError.style.display = 'none';
@@ -1104,9 +919,7 @@
       modalIdKey.classList.remove('open');
     });
 
-    // TOMBOL KIRIM DI POP-UP ID KEY -> VALIDASI KETIK ULANG -> LOADING -> KIRIM KE ADMIN PUSAT
-    const btnKirim = document.getElementById('btnKirim');
-    btnKirim.addEventListener('click', async () => {
+    document.getElementById('btnKirim').addEventListener('click', async () => {
       modalKeyError.style.display = 'none';
       const typed = inputRetypeKey.value.trim();
 
@@ -1122,7 +935,6 @@
         return;
       }
 
-      // Masuk mode loading beberapa detik sambil mengirim ke server pusat
       modalIdKeyFormArea.style.display = 'none';
       modalLoadingArea.style.display = 'flex';
       const startTime = Date.now();
@@ -1144,7 +956,6 @@
           }
         });
 
-        // Jaga animasi loading minimal 1.8 detik agar transisi terasa halus
         const elapsed = Date.now() - startTime;
         if (elapsed < 1800) {
           await new Promise((r) => setTimeout(r, 1800 - elapsed));
@@ -1163,16 +974,14 @@
         inviteKey = '';
         inviteRef = '';
 
-        modalIdKey.classList.remove('open');
-        openPendingScreen({
+        savePendingLocal({
           ID_BENGKEL: res.idBengkel || generatedIdKey,
           NAMA_BENGKEL: draftRegisterData.NAMA_BENGKEL,
           OWNER: draftRegisterData.OWNER,
           STATUS: 'PENDING'
         }, currentUser);
 
-        // Tampilkan pop-up keterangan 1x24 jam + tombol install 1 klik
-        refreshInstallButtons();
+        modalIdKey.classList.remove('open');
         document.getElementById('modalInstallGuide').style.display = 'none';
         modalSuccessWait.classList.add('open');
       } catch (err) {
@@ -1183,20 +992,41 @@
       }
     });
 
-    // Tombol Install PWA 1 Klik (di Pop-up Sukses & di Layar Pending)
-    document.getElementById('btnModalInstall').addEventListener('click', () => {
-      triggerPwaInstall(document.getElementById('modalInstallGuide'));
+    // TOMBOL INSTALL -> LANGSUNG MASUK HOMESCREEN (MODE PENDING)
+    document.getElementById('btnModalInstall').addEventListener('click', async () => {
+      const guideBox = document.getElementById('modalInstallGuide');
+
+      if (isStandalone) {
+        goToHomeScreen();
+        return;
+      }
+
+      if (deferredInstallPrompt) {
+        guideBox.style.display = 'none';
+        deferredInstallPrompt.prompt();
+        const choice = await deferredInstallPrompt.userChoice;
+        if (choice && choice.outcome === 'accepted') {
+          deferredInstallPrompt = null;
+          setTimeout(goToHomeScreen, 500);
+        }
+        return;
+      }
+
+      // Jika tombol install bawaan browser belum tersedia (misal dari browser dalam WA)
+      guideBox.style.display = 'block';
+      if (isInAppBrowser()) {
+        guideBox.innerHTML =
+          '<strong>Dibuka di browser WhatsApp:</strong> Klik <strong>titik 3 (⋮)</strong> di pojok kanan atas → pilih <strong>Buka di Chrome</strong> agar bisa diinstall, atau klik tombol di bawah untuk langsung melihat Home Screen.';
+      } else {
+        guideBox.innerHTML =
+          '<strong>Cara install cepat:</strong> Klik <strong>titik 3 (⋮)</strong> di pojok kanan atas Chrome → pilih <strong>Instal aplikasi</strong>. Klik tombol di bawah untuk langsung masuk ke Home Screen.';
+      }
     });
 
-    document.getElementById('btnCloseSuccessModal').addEventListener('click', () => {
-      modalSuccessWait.classList.remove('open');
+    document.getElementById('btnGoPendingHome').addEventListener('click', () => {
+      goToHomeScreen();
     });
 
-    document.getElementById('btnInstallPwa').addEventListener('click', () => {
-      triggerPwaInstall(document.getElementById('installGuideBox'));
-    });
-
-    // Tombol Verifikasi Kode Kunci Manual
     document.getElementById('btnVerifyManualKey').addEventListener('click', async () => {
       const code = document.getElementById('manualKeyInput').value.trim();
       if (!code) {
@@ -1210,81 +1040,18 @@
       }
     });
 
-    // Tombol Salin ID Key
-    document.getElementById('btnCopyIdKey').addEventListener('click', async () => {
-      if (!currentPendingBengkel) return;
-      try {
-        await navigator.clipboard.writeText(currentPendingBengkel.ID_BENGKEL);
-        showAlert('ID Key ' + currentPendingBengkel.ID_BENGKEL + ' berhasil disalin!', 'success');
-      } catch (e) {
-        showAlert('Salin manual ID Key: ' + currentPendingBengkel.ID_BENGKEL, 'info');
-      }
-    });
-
-    // Fungsi Cek Status Aktivasi (bisa dipanggil tombol maupun otomatis saat buka shortcut)
-    const btnCheckStatus = document.getElementById('btnCheckStatus');
-    async function runCheckPendingStatus(isSilent) {
-      if (!currentPendingBengkel || !currentPendingBengkel.ID_BENGKEL) return;
-      btnCheckStatus.disabled = true;
-      btnCheckStatus.textContent = 'Memeriksa Status...';
-      if (!isSilent) showAlert('Mengecek status aktivasi di server pusat...', 'info');
-
-      try {
-        const res = await postJson(APP_CONFIG.PUSAT_API_URL, {
-          action: 'cekStatusBengkel',
-          idBengkel: currentPendingBengkel.ID_BENGKEL
-        });
-
-        if (!res.ok) {
-          if (!isSilent) showAlert(res.error || 'Gagal mengecek status.', 'error');
-        } else {
-          const st = String(res.data.STATUS || '').toUpperCase();
-          if (st === 'AKTIF') {
-            const userForLogin = currentUser || {
-              email: currentPendingBengkel.email,
-              name: currentPendingBengkel.name || currentPendingBengkel.OWNER || res.data.NAMA_BENGKEL,
-              picture: currentPendingBengkel.picture || ''
-            };
-            if (!userForLogin.email) {
-              showAlert('Akun Anda sudah AKTIF! Silakan login ulang dengan Google untuk masuk.', 'success');
-              localStorage.removeItem('ksm_pending_bengkel');
-              backToDisclaimer();
-              return;
-            }
-            await finalizeActiveLogin(userForLogin, res.data);
-          } else if (st === 'PENDING') {
-            if (!isSilent) showAlert('Status masih PENDING. Harap sabar menunggu proses aktivasi 1 x 24 jam.', 'info');
-          } else {
-            localStorage.removeItem('ksm_pending_bengkel');
-            showAlert('Status akun berubah menjadi: ' + st, 'error');
-          }
-        }
-      } catch (err) {
-        if (!isSilent) showAlert('Gagal terhubung: ' + err.message, 'error');
-      } finally {
-        btnCheckStatus.disabled = false;
-        btnCheckStatus.textContent = 'Cek Status Aktivasi Sekarang';
-      }
-    }
-
-    btnCheckStatus.addEventListener('click', () => runCheckPendingStatus(false));
-
-    // Tombol Ganti Akun Google
     function backToDisclaimer() {
       clearAlert();
       localStorage.removeItem('ksm_pending_bengkel');
       currentIdToken = '';
       currentUser = null;
-      currentPendingBengkel = null;
       updateInviteBadge();
       showView('viewDisclaimer', 'Kebijakan Privasi, Disclaimer & Akses Mitra');
     }
     document.getElementById('btnBackFromReg').addEventListener('click', backToDisclaimer);
-    document.getElementById('btnBackFromPending').addEventListener('click', backToDisclaimer);
     document.getElementById('btnBackFromNeedKey').addEventListener('click', backToDisclaimer);
     document.getElementById('btnBackFromBlocked').addEventListener('click', backToDisclaimer);
 
-    // Tombol Reset Sesi Lokal (untuk uji coba)
     document.getElementById('btnResetTest').addEventListener('click', () => {
       if (!confirm('Reset sesi lokal di browser ini? Data di Google Sheets tetap aman.')) return;
       [
@@ -1298,38 +1065,9 @@
       showAlert('Sesi lokal dibersihkan.', 'info');
     });
 
-    // Pulihkan tampilan PENDING otomatis jika user menutup lalu membuka aplikasi saat masih menunggu 1x24 jam
-    function restorePendingIfAny() {
-      if (viewOnlyPolicy) return false;
-      const rawPending = localStorage.getItem('ksm_pending_bengkel');
-      if (!rawPending) return false;
-      try {
-        const parsed = JSON.parse(rawPending);
-        if (parsed && parsed.ID_BENGKEL) {
-          openPendingScreen(parsed, {
-            email: parsed.email || '',
-            name: parsed.name || parsed.OWNER || '',
-            picture: parsed.picture || ''
-          });
-          // Otomatis cek diam-diam ke server pusat: jika Developer sudah mengaktifkan, langsung masuk Home Screen
-          runCheckPendingStatus(true);
-          return true;
-        }
-      } catch (e) {
-        localStorage.removeItem('ksm_pending_bengkel');
-      }
-      return false;
-    }
-
-    // Inisialisasi halaman & tombol Google Sign-In
     window.addEventListener('load', () => {
-      refreshInstallButtons();
-      restorePendingIfAny();
-
       if (typeof google === 'undefined' || !google.accounts || !APP_CONFIG || !APP_CONFIG.GOOGLE_CLIENT_ID) {
-        if (!currentPendingBengkel) {
-          showAlert('Gagal memuat layanan Google Sign-In. Pastikan koneksi internet aktif.', 'error');
-        }
+        showAlert('Gagal memuat layanan Google Sign-In. Pastikan koneksi internet aktif.', 'error');
         return;
       }
       google.accounts.id.initialize({
