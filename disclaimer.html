@@ -6,7 +6,6 @@
   <meta name="theme-color" content="#0B192C">
   <title>Kebijakan Privasi, Disclaimer &amp; Akses - KeyStore Manager</title>
 
-  <!-- Manifest Statis -->
   <link rel="manifest" href="./manifest.json" id="appManifest">
   
   <link rel="icon" type="image/png" href="./icons/icon-192.png">
@@ -58,10 +57,9 @@
     .alert-success { background: rgba(34, 197, 94, 0.15); border: 1px solid rgba(34, 197, 94, 0.35); color: #86EFAC; }
     .alert-info { background: rgba(56, 189, 248, 0.15); border: 1px solid rgba(56, 189, 248, 0.35); color: #7DD3FC; }
     
-    /* MODAL STYLING */
-    .modal-overlay { position: fixed; inset: 0; background: rgba(4, 10, 22, 0.85); backdrop-filter: blur(5px); display: none; justify-content: center; align-items: center; padding: 18px; z-index: 999; }
+    .modal-overlay { position: fixed; inset: 0; background: rgba(4, 10, 22, 0.9); backdrop-filter: blur(5px); display: none; justify-content: center; align-items: center; padding: 18px; z-index: 999; }
     .modal-overlay.open { display: flex; animation: fadeIn 0.2s ease-out; }
-    .modal-box { width: 100%; max-width: 400px; background: #112240; border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 16px; padding: 20px 18px; box-shadow: 0 20px 48px rgba(0, 0, 0, 0.55); }
+    .modal-box { width: 100%; max-width: 400px; background: #112240; border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 16px; padding: 20px 18px; box-shadow: 0 20px 48px rgba(0, 0, 0, 0.55); position: relative; }
     .modal-logo { width: 48px; height: 48px; object-fit: contain; display: block; margin: 0 auto 10px; filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.35)); }
     .modal-title { font-size: 16px; font-weight: 700; color: #F8FAFC; text-align: center; margin-bottom: 6px; }
     .modal-desc { font-size: 12.5px; color: #CBD5E1; text-align: center; line-height: 1.5; margin-bottom: 12px; }
@@ -77,22 +75,33 @@
     /* ANIMASI PANAH PENUNJUK TITIK 3 */
     @keyframes floatArrow {
       0%, 100% { transform: translateY(0) scale(1); }
-      50% { transform: translateY(-10px) scale(1.1); }
+      50% { transform: translateY(-15px) scale(1.1); }
     }
     .arrow-guide {
       display: none;
       position: fixed;
-      top: 15px;
-      right: 15px;
-      z-index: 9999;
+      top: 20px;
+      right: 20px;
+      z-index: 10000;
       pointer-events: none;
+      text-align: center;
     }
     .arrow-guide svg {
-      width: 80px;
-      height: 80px;
+      width: 70px;
+      height: 70px;
       fill: #FBBF24;
-      filter: drop-shadow(0 0 10px rgba(251, 191, 36, 0.8));
-      animation: floatArrow 1.5s infinite;
+      filter: drop-shadow(0 0 15px rgba(251, 191, 36, 0.9));
+      animation: floatArrow 1.2s infinite;
+    }
+    .arrow-text {
+      background: #FBBF24;
+      color: #000;
+      font-weight: 800;
+      font-size: 12px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      margin-bottom: 5px;
+      display: inline-block;
     }
   </style>
 </head>
@@ -100,6 +109,7 @@
 
   <!-- PANAH PENUNJUK KE TITIK 3 -->
   <div class="arrow-guide" id="arrowGuide">
+    <div class="arrow-text">Klik Titik 3 Ini</div>
     <svg viewBox="0 0 24 24">
       <path d="M12 2L22 12H17V22H7V12H2L12 2Z"/>
     </svg>
@@ -197,7 +207,6 @@
         <p class="modal-desc">
           Silakan klik tombol <strong>Install Aplikasi</strong> di bawah dan ikuti instruksi penginstalan agar bisa melanjutkan ke proses registrasi.
         </p>
-        <div class="modal-error" id="setupChoiceNote"></div>
         <button type="button" class="btn-success" id="btnOptInstallApp">
           Install Aplikasi
         </button>
@@ -281,17 +290,12 @@
     if (urlParams.get('key')) localStorage.setItem('ksm_pending_key', inviteKey);
     if (urlParams.get('ref')) localStorage.setItem('ksm_pending_ref', inviteRef);
 
-    let deferredInstallPrompt = null;
-    window.addEventListener('beforeinstallprompt', (e) => {
-      e.preventDefault();
-      deferredInstallPrompt = e;
-    });
-
-    function ensureSwRegistered() {
-      if ('serviceWorker' in navigator) { return navigator.serviceWorker.register('./sw.js').catch(() => {}); }
-      return Promise.resolve();
+    // KITA MATIKAN SERVICE WORKER AGAR CHROME TIDAK MENDETEKSI INI SEBAGAI WEBAPP
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.getRegistrations().then(function(registrations) {
+        for(let registration of registrations) { registration.unregister(); }
+      });
     }
-    ensureSwRegistered();
 
     if (typeof APP_CONFIG !== 'undefined') {
       document.getElementById('appName').textContent = APP_CONFIG.APP_NAME;
@@ -310,7 +314,6 @@
     const setupStepChoose = document.getElementById('setupStepChoose');
     const setupStepLoading = document.getElementById('setupStepLoading');
     const setupStepInstalled = document.getElementById('setupStepInstalled');
-    const setupChoiceNote = document.getElementById('setupChoiceNote');
 
     function showSetupStep(stepName) {
       setupStepChoose.style.display = (stepName === 'choose') ? 'block' : 'none';
@@ -323,67 +326,35 @@
       showSetupStep('choose');
     }
 
-    let isInstallLoading = false;
-    let installCountdownDone = false;
-    const INSTALL_WAIT_SECONDS = 6;
-
-    async function runInstallCountdown(seconds) {
-      if (isInstallLoading || installCountdownDone) return;
-      isInstallLoading = true;
-      document.getElementById('setupLoadTitle').textContent = 'Menginstal Aplikasi KSM...';
-      showSetupStep('loading');
-      for (let s = seconds; s >= 1; s--) {
-        document.getElementById('setupLoadDesc').textContent = 'Mohon tunggu ' + s + ' detik...';
-        await new Promise((r) => setTimeout(r, 1000));
-      }
-      isInstallLoading = false;
-      installCountdownDone = true;
-      showSetupStep('installed');
-    }
-
-    // TOMBOL INSTALL APLIKASI DENGAN LOGIKA PINTASAN
+    // TOMBOL INSTALL -> MUNCULKAN PANAH PENUNJUK
     document.getElementById('btnOptInstallApp').addEventListener('click', async () => {
-      setupChoiceNote.style.display = 'none';
-      installCountdownDone = false;
-
-      document.getElementById('setupLoadTitle').textContent = 'Memproses Install...';
-      document.getElementById('setupLoadDesc').textContent = 'Sedang menyiapkan...';
+      document.getElementById('setupLoadTitle').textContent = 'Menyiapkan Pintasan...';
+      document.getElementById('setupLoadDesc').textContent = 'Aplikasi akan dipasang di layar utama HP Anda...';
       showSetupStep('loading');
 
-      await ensureSwRegistered();
-      let waited = 0;
-      while (!deferredInstallPrompt && waited < 2000) {
-        await new Promise((r) => setTimeout(r, 200));
-        waited += 200;
-      }
+      await new Promise((r) => setTimeout(r, 1500)); // Pura-pura loading
 
-      if (deferredInstallPrompt) {
-        try {
-          deferredInstallPrompt.prompt();
-          const choice = await deferredInstallPrompt.userChoice;
-          if (choice && choice.outcome === 'accepted') {
-            deferredInstallPrompt = null;
-            await runInstallCountdown(INSTALL_WAIT_SECONDS);
-            return;
-          } else {
-            showSetupStep('choose');
-            setupChoiceNote.textContent = 'Instalasi dibatalkan. Silakan klik Install Aplikasi lagi.';
-            setupChoiceNote.style.display = 'block';
-            return;
-          }
-        } catch (err) { /* fallback */ }
-      }
-
-      // JIKA BROWSER TIDAK MENDUKUNG AUTO-INSTALL / IZIN DITOLAK
+      // Tampilkan instruksi klik titik 3
       showSetupStep('choose');
-      if (navigator.userAgent.match(/FBAN|FBAV|Instagram|Line\/|WhatsApp|wv\)/i)) {
-        setupChoiceNote.innerHTML = 'Link dibuka di dalam WhatsApp. Klik <strong>titik 3 (⋮)</strong> pojok kanan atas → pilih <strong>Buka di Chrome</strong>, lalu klik Install lagi.';
-      } else {
-        setupChoiceNote.innerHTML = 'Karena batasan browser, silakan klik <strong>titik 3 (⋮)</strong> di pojok kanan atas Chrome → pilih <strong>Tambahkan ke Layar Utama</strong>.';
-        // MUNCULKAN PANAH PENUNJUK
-        arrowGuide.style.display = 'block';
-      }
-      setupChoiceNote.style.display = 'block';
+      modalSetupChoice.classList.remove('open'); // Tutup modal
+      
+      // Munculkan panah penunjuk
+      arrowGuide.style.display = 'block';
+      
+      // Ganti teks tombol di halaman utama
+      const btn = document.getElementById('btnOptInstallApp');
+      btn.textContent = 'Klik Titik 3 (⋮) di Kanan Atas';
+      btn.style.background = '#FBBF24';
+      btn.style.color = '#000';
+      
+      // Tampilkan pop-up alert untuk memastikan user paham
+      alert('Sistem Chrome mewajibkan: Silakan klik TITIK 3 (⋮) di pojok kanan atas layar, lalu pilih "Tambahkan ke Layar Utama".');
+      
+      // Buka kembali modal agar user tidak bingung
+      modalSetupChoice.classList.add('open');
+      document.querySelector('.modal-title').textContent = 'Tinggal 1 Langkah Lagi!';
+      document.querySelector('.modal-desc').innerHTML = 'Klik <strong>Titik 3 (⋮)</strong> di pojok kanan atas Chrome, lalu pilih <strong>Tambahkan ke Layar Utama</strong>.';
+      document.querySelector('.modal-logo').style.display = 'none';
     });
 
     // TOMBOL OK SETELAH INSTALL
@@ -399,13 +370,6 @@
           </div>
         </div>
       `;
-    });
-
-    window.addEventListener('appinstalled', () => {
-      deferredInstallPrompt = null;
-      if (!isInstallLoading && !installCountdownDone && modalSetupChoice.classList.contains('open')) {
-        runInstallCountdown(INSTALL_WAIT_SECONDS);
-      }
     });
 
     // SISA LOGIKA (TIDAK DIUBAH)
