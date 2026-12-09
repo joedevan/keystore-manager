@@ -922,10 +922,8 @@
       setupChoiceNote.style.display = 'block';
     });
 
-    // TOMBOL OK SETELAH INSTALL -> LAYAR KUNCI SELESAI
+    // TOMBOL OK SETELAH INSTALL -> LAYAR KUNCI SELESAI (TIDAK LEMPAR BALIK KE WA)
     document.getElementById('btnOK').addEventListener('click', () => {
-      try { window.close(); } catch (e) {}
-
       document.body.innerHTML = `
         <div style="
           min-height: 100dvh;
@@ -965,7 +963,7 @@
               line-height: 1.6;
               margin-bottom: 14px;
             ">
-              Silakan tekan tombol <strong>Home</strong> HP Anda, lalu buka ikon <strong>KeyStore Manager</strong> di layar depan.
+              Silakan tekan tombol <strong>Home</strong> HP Anda, lalu buka ikon <strong>KeyStore Manager</strong> di layar depan atau di dalam <strong>daftar semua aplikasi</strong>.
             </p>
             <div style="
               background: rgba(245, 158, 11, 0.12);
