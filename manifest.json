@@ -1,11 +1,11 @@
 {
   "id": "/keystore-manager/",
   "name": "KeyStore Manager",
-  "short_name": "KeyStore Manager",
+  "short_name": "KSM", 
   "description": "Aplikasi Manajemen dan Pembukuan KeyStore Manager",
   "start_url": "/keystore-manager/index.html",
   "scope": "/keystore-manager/",
-  "display": "standalone",
+  "display": "minimal-ui",
   "background_color": "#0B192C",
   "theme_color": "#0B192C",
   "icons": [
