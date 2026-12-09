@@ -24,31 +24,40 @@
       background-color: #0B192C;
       background-image: radial-gradient(circle at top, #132C4E 0%, #0B192C 70%);
       color: #F8FAFC;
-      min-height: 100vh;
-      min-height: 100dvh;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 18px 16px 28px;
+      padding: 14px 12px 12px;
+      padding: clamp(10px, 3vw, 18px) clamp(10px, 3.5vw, 16px) 12px;
     }
 
     .card {
       width: 100%;
-      max-width: 440px;
+      max-width: 480px;
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
       background: rgba(17, 34, 64, 0.9);
       border: 1px solid rgba(125, 211, 252, 0.16);
       border-radius: 18px;
-      padding: 22px 18px;
+      padding: 16px 14px;
+      padding: clamp(14px, 4vw, 22px) clamp(14px, 4vw, 18px);
       box-shadow: 0 14px 36px rgba(0, 0, 0, 0.38);
       animation: fadeIn 0.35s ease-out;
     }
 
     .brand-header {
+      flex-shrink: 0;
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      margin-bottom: 16px;
+      margin-bottom: 12px;
     }
 
     .brand-logo {
@@ -95,10 +104,16 @@
     }
 
     .view-section.active {
-      display: block;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
     }
 
     .policy-box {
+      flex: 1;
+      min-height: 120px;
       background: #0B192C;
       border: 1px solid rgba(148, 163, 184, 0.22);
       border-radius: 12px;
@@ -106,8 +121,7 @@
       font-size: 12px;
       color: #CBD5E1;
       line-height: 1.55;
-      margin-bottom: 14px;
-      max-height: 270px;
+      margin-bottom: 12px;
       overflow-y: auto;
     }
 
@@ -117,6 +131,13 @@
     .policy-box ul { padding-left: 16px; margin-bottom: 6px; }
     .policy-box li { margin-bottom: 4px; }
     .policy-meta { font-size: 11px; color: #64748B; margin-bottom: 8px; }
+
+    .checkbox-row,
+    .google-wrap,
+    .alert-box,
+    .footer-area {
+      flex-shrink: 0;
+    }
 
     .checkbox-row {
       display: flex;
@@ -407,11 +428,11 @@
     }
 
     .footer-area {
-      margin-top: 16px;
+      margin-top: 10px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
     }
 
     .btn-reset {
@@ -1049,6 +1070,8 @@
         client_id: APP_CONFIG.GOOGLE_CLIENT_ID,
         callback: handleGoogleCredential
       });
+      const wrapWidth = googleWrap ? googleWrap.clientWidth - 24 : 280;
+      const btnWidth = Math.max(220, Math.min(320, wrapWidth || 280));
       google.accounts.id.renderButton(
         document.getElementById('googleBtnContainer'),
         {
@@ -1056,7 +1079,7 @@
           size: 'large',
           shape: 'pill',
           text: 'continue_with',
-          width: 280
+          width: btnWidth
         }
       );
     });
