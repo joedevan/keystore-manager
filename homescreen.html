@@ -4,10 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <meta name="theme-color" content="#0B192C">
-  <!-- Meta mobile-web-app-capable DIHAPUS -->
   <title>Home - KeyStore Manager</title>
 
-  <link rel="manifest" href="./manifest.json" id="appManifest">
+  <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/png" href="./icons/icon-192.png">
 
   <style>
@@ -45,6 +44,7 @@
       gap: 9px;
     }
 
+    /* BAR STATUS PENDING DI PALING ATAS (MUNCUl HANYA SEBELUM AKTIVASI ADMIN) */
     .pending-topbar {
       display: none;
       align-items: center;
@@ -109,6 +109,7 @@
       cursor: wait;
     }
 
+    /* Header Atas */
     .topbar {
       display: flex;
       justify-content: space-between;
@@ -217,6 +218,7 @@
       border-color: #38BDF8;
     }
 
+    /* Baris Info Akun Tipis */
     .account-strip {
       display: flex;
       justify-content: space-between;
@@ -245,6 +247,7 @@
       text-align: right;
     }
 
+    /* Banner Notifikasi Pusat */
     .notif-banner {
       display: none;
       align-items: flex-start;
@@ -273,6 +276,7 @@
       flex-shrink: 0;
     }
 
+    /* Judul HOME MENU */
     .menu-heading {
       text-align: center;
       font-size: 12px;
@@ -283,6 +287,7 @@
       flex-shrink: 0;
     }
 
+    /* Grid 3 x 4 */
     .menu-grid {
       flex: 1;
       min-height: 0;
@@ -311,6 +316,7 @@
       transition: transform 0.12s, border-color 0.2s;
     }
 
+    /* Slot Aktif */
     .menu-slot.active {
       background: rgba(17, 34, 64, 0.92);
       border: 1px solid rgba(56, 189, 248, 0.42);
@@ -333,6 +339,7 @@
       text-transform: uppercase;
     }
 
+    /* Slot Nonaktif sementara saat status masih PENDING */
     .menu-slot.pending-locked {
       background: rgba(15, 29, 52, 0.58) !important;
       border: 1px dashed rgba(251, 191, 36, 0.3) !important;
@@ -363,6 +370,7 @@
       letter-spacing: 0.3px;
     }
 
+    /* Slot Cadangan (Not Available) */
     .menu-slot.locked {
       background: rgba(15, 29, 52, 0.55);
       border: 1px solid rgba(148, 163, 184, 0.14);
@@ -424,6 +432,7 @@
 <body>
 
   <div class="app-shell">
+    <!-- BAR STATUS PENDING DI PALING ATAS -->
     <div class="pending-topbar" id="pendingTopbar">
       <div class="pending-topbar-info">
         <div class="pending-topbar-title">
@@ -437,6 +446,7 @@
       <button type="button" class="btn-check-pending" id="btnCheckPending">Cek Status</button>
     </div>
 
+    <!-- HEADER -->
     <header class="topbar">
       <div class="brand-group">
         <img src="./icons/icon-192.png" alt="Logo" class="brand-logo">
@@ -458,24 +468,30 @@
       </div>
     </header>
 
+    <!-- INFO AKUN RINGKAS -->
     <div class="account-strip">
       <span class="account-user" id="valUser">-</span>
       <span class="account-db" id="valFile">-</span>
     </div>
 
+    <!-- NOTIFIKASI DARI DEVELOPER PUSAT -->
     <div class="notif-banner" id="notifBanner">
       <div class="notif-text" id="notifText"></div>
       <button type="button" class="notif-close" id="btnCloseNotif" aria-label="Tutup notifikasi">&times;</button>
     </div>
 
+    <!-- JUDUL MENU -->
     <div class="menu-heading">HOME MENU</div>
 
+    <!-- GRID 3 x 4 (12 SLOT) -->
     <main class="menu-grid" id="menuGrid">
+      <!-- Slot 1: Histori Service -->
       <button type="button" class="menu-slot active" id="btnHistoriService" data-release="1.0.1">
         <img src="./icons/historiservice578x578.png" alt="Histori Service" class="slot-logo">
         <span class="slot-label">Histori Service</span>
       </button>
 
+      <!-- Slot 2 sampai Slot 12: Cadangan -->
       <button type="button" class="menu-slot locked" id="slot2" disabled>
         <span class="slot-icon" aria-hidden="true">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -598,6 +614,7 @@
       </button>
     </main>
 
+    <!-- FOOTER -->
     <footer class="app-footer">
       <span>&copy; Copyright 2026 - KD.TECH PABUARAN</span>
       <span id="appVersion">v1.0.3</span>
@@ -606,11 +623,6 @@
 
   <script src="./config.js"></script>
   <script>
-    // MENCEGAH POP-UP INSTALL BERULANG
-    window.addEventListener('beforeinstallprompt', (e) => {
-      e.preventDefault();
-    });
-
     const PAGE_VERSION = '1.0.3';
 
     function compareVersion(v1, v2) {
@@ -624,6 +636,7 @@
       return 0;
     }
 
+    // Cek mode aktif vs mode pending
     const rawSession = localStorage.getItem('ks_session');
     const ssId = localStorage.getItem('ks_ss_id');
     const rawPending = localStorage.getItem('ksm_pending_bengkel');
@@ -657,6 +670,7 @@
       document.getElementById('valFile').textContent = localStorage.getItem('ks_file_name') || '-';
       pendingTopbar.style.display = 'none';
     } else if (isPendingMode) {
+      // Tampilkan bar PENDING di paling atas & kunci seluruh slot menu
       pendingTopbar.style.display = 'flex';
       pendingSubText.textContent = 'ID: ' + pendingData.ID_BENGKEL + ' • Fitur terkunci hingga aktif';
       document.getElementById('valUser').textContent = 'Halo, ' + (pendingData.OWNER || pendingData.NAMA_BENGKEL || '-');
@@ -664,6 +678,7 @@
       roleBadge.textContent = 'PENDING';
       roleBadge.classList.add('is-pending');
 
+      // Nonaktifkan seluruh tombol menu saat status PENDING
       document.querySelectorAll('#menuGrid .menu-slot').forEach((slot) => {
         slot.disabled = true;
         if (slot.classList.contains('active')) {
@@ -676,6 +691,7 @@
       });
     }
 
+    // Banner Notifikasi Pusat
     const notifBanner = document.getElementById('notifBanner');
     const notifText = document.getElementById('notifText');
 
@@ -695,6 +711,7 @@
       notifBanner.style.display = 'none';
     });
 
+    // Aktivasi otomatis begitu Admin Pusat mengubah status jadi AKTIF
     async function activateFromPending(serverData) {
       if (!pendingData || !pendingData.email) {
         alert('Akun Anda sudah AKTIF! Silakan login ulang dengan Google untuk menyinkronkan database.');
@@ -744,6 +761,7 @@
       window.location.reload();
     }
 
+    // Sinkronisasi status ke server pusat (tanpa blokir expired)
     async function syncPusatStatus(isManualClick) {
       const idBengkel = isActiveMode
         ? localStorage.getItem('ks_id_bengkel')
@@ -786,6 +804,7 @@
           return;
         }
 
+        // Mode AKTIF: perbarui banner notifikasi & cek apakah dinonaktifkan
         localStorage.setItem('ks_notif_pusat', notif);
         renderNotifPusat(notif);
 
@@ -828,6 +847,7 @@
 
     document.getElementById('appVersion').textContent = 'v' + savedVersion;
 
+    // Tahan slot aktif baru sampai tombol Update ditekan (hanya di mode aktif)
     if (isActiveMode) {
       document.querySelectorAll('[data-release]').forEach((el) => {
         const releaseVer = el.getAttribute('data-release');
@@ -907,6 +927,7 @@
       }
     });
 
+    // Buka halaman Histori Service (diblokir total saat mode PENDING)
     const btnHistoriService = document.getElementById('btnHistoriService');
     if (btnHistoriService) {
       btnHistoriService.addEventListener('click', () => {
@@ -915,6 +936,7 @@
       });
     }
 
+    // Keluar akun aplikasi
     document.getElementById('btnLogout').addEventListener('click', () => {
       localStorage.removeItem('ks_session');
       localStorage.removeItem('ksm_pending_bengkel');
