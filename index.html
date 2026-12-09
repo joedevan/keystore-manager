@@ -152,8 +152,9 @@
   <script>
     const hasSession = Boolean(localStorage.getItem('ks_session') && localStorage.getItem('ks_ss_id'));
     const hasPending = Boolean(localStorage.getItem('ksm_pending_bengkel'));
+    const savedMode = localStorage.getItem('ksm_install_mode') || '';
 
-    // Amankan ?key=... / ?ref=... hanya jika user belum punya sesi aktif maupun pending
+    // Amankan ?key=... / ?ref=... sebelum pindah halaman
     const urlParams = new URLSearchParams(window.location.search);
     if (!hasSession && !hasPending) {
       const inviteKey = urlParams.get('key');
@@ -167,11 +168,17 @@
       document.getElementById('appVersion').textContent = 'v' + APP_CONFIG.APP_VERSION;
     }
 
-    // Lepas Service Worker lama agar Chrome tipe lama memakai mode Pintasan (anti force close)
+    // Atur Service Worker sesuai mode yang dipilih user
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.getRegistrations()
-        .then((regs) => regs.forEach((reg) => reg.unregister()))
-        .catch(() => {});
+      if (savedMode === 'pintasan') {
+        navigator.serviceWorker.getRegistrations()
+          .then((regs) => regs.forEach((reg) => reg.unregister()))
+          .catch(() => {});
+      } else {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js').catch(() => {});
+        });
+      }
     }
 
     setTimeout(() => {
