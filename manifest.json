@@ -1,7 +1,7 @@
 {
   "id": "/keystore-manager/",
   "name": "KeyStore Manager",
-  "short_name": "KeyStore",
+  "short_name": "KeyStore Manager",
   "description": "Aplikasi Manajemen dan Pembukuan KeyStore Manager",
   "start_url": "/keystore-manager/index.html",
   "scope": "/keystore-manager/",
