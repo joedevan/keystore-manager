@@ -53,27 +53,9 @@
       animation: pulseGlow 2.4s ease-in-out infinite;
     }
 
-    .logo-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-    }
-
-    .app-title {
-      font-size: 26px;
-      font-weight: 700;
-      letter-spacing: 0.5px;
-      color: #F8FAFC;
-      margin-bottom: 6px;
-    }
-
-    .app-subtitle {
-      font-size: 13px;
-      color: #7DD3FC;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      opacity: 0.9;
-    }
+    .logo-wrap img { width: 100%; height: 100%; object-fit: contain; }
+    .app-title { font-size: 26px; font-weight: 700; letter-spacing: 0.5px; color: #F8FAFC; margin-bottom: 6px; }
+    .app-subtitle { font-size: 13px; color: #7DD3FC; letter-spacing: 1px; text-transform: uppercase; opacity: 0.9; }
 
     .loader-area {
       position: fixed;
@@ -86,74 +68,156 @@
       gap: 10px;
     }
 
-    .progress-track {
+    .progress-track { width: 100%; height: 4px; background: rgba(255, 255, 255, 0.12); border-radius: 99px; overflow: hidden; }
+    .progress-bar { width: 0%; height: 100%; background: linear-gradient(90deg, #0284C7, #38BDF8); border-radius: 99px; animation: loadBar 4.8s ease-in-out forwards; }
+    .status-text { font-size: 12px; color: #94A3B8; letter-spacing: 0.3px; }
+    .version-text { font-size: 11px; color: #475569; }
+
+    @keyframes fadeInUp { from { opacity: 0; transform: translateY(16px) scale(0.95); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes pulseGlow { 0%, 100% { filter: drop-shadow(0 0 14px rgba(56, 189, 248, 0.3)); } 50% { filter: drop-shadow(0 0 24px rgba(56, 189, 248, 0.6)); } }
+    @keyframes loadBar { 0% { width: 0%; } 60% { width: 75%; } 100% { width: 100%; } }
+
+    /* === [TES SEMENTARA: POP-UP DETEKSI PERANGKAT] === */
+    .test-modal-overlay {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      background: rgba(5, 12, 24, 0.85);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      z-index: 9999;
+      user-select: text;
+    }
+
+    .test-modal-card {
       width: 100%;
-      height: 4px;
-      background: rgba(255, 255, 255, 0.12);
-      border-radius: 99px;
-      overflow: hidden;
+      max-width: 380px;
+      background: #112240;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      border-radius: 16px;
+      padding: 18px 16px;
+      color: #F8FAFC;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
     }
 
-    .progress-bar {
-      width: 0%;
-      height: 100%;
-      background: linear-gradient(90deg, #0284C7, #38BDF8);
-      border-radius: 99px;
-      animation: loadBar 4.8s ease-in-out forwards;
+    .test-modal-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #38BDF8;
+      margin-bottom: 12px;
+      text-align: center;
     }
 
-    .status-text {
+    .test-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.15);
       font-size: 12px;
-      color: #94A3B8;
-      letter-spacing: 0.3px;
     }
 
-    .version-text {
+    .test-label { color: #94A3B8; flex-shrink: 0; }
+    .test-val { color: #F8FAFC; font-weight: 600; text-align: right; word-break: break-word; }
+
+    .test-raw-label {
       font-size: 11px;
-      color: #475569;
+      color: #94A3B8;
+      margin-top: 10px;
+      margin-bottom: 4px;
     }
 
-    @keyframes fadeInUp {
-      from { opacity: 0; transform: translateY(16px) scale(0.95); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
+    .test-raw-ua {
+      background: #0B192C;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 8px;
+      padding: 8px;
+      font-family: monospace;
+      font-size: 10.5px;
+      color: #CBD5E1;
+      line-height: 1.4;
+      max-height: 82px;
+      overflow-y: auto;
+      word-break: break-all;
+      margin-bottom: 14px;
     }
 
-    @keyframes pulseGlow {
-      0%, 100% { filter: drop-shadow(0 0 14px rgba(56, 189, 248, 0.3)); }
-      50% { filter: drop-shadow(0 0 24px rgba(56, 189, 248, 0.6)); }
+    .test-btn-ok {
+      width: 100%;
+      padding: 11px;
+      border: none;
+      border-radius: 10px;
+      background: #0284C7;
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
     }
 
-    @keyframes loadBar {
-      0% { width: 0%; }
-      60% { width: 75%; }
-      100% { width: 100%; }
-    }
+    .test-btn-ok:active { opacity: 0.85; }
+    /* === [AKHIR TES SEMENTARA] === */
   </style>
 </head>
 <body>
-
   <div class="splash-container">
-    <div class="logo-wrap">
-      <img src="./icons/icon-512.png" alt="Logo KeyStore Manager">
-    </div>
+    <div class="logo-wrap"><img src="./icons/icon-512.png" alt="Logo KeyStore Manager"></div>
     <h1 class="app-title" id="appName">KeyStore Manager</h1>
     <p class="app-subtitle">Pembukuan &amp; Manajemen Usaha</p>
   </div>
 
   <div class="loader-area">
-    <div class="progress-track">
-      <div class="progress-bar"></div>
-    </div>
+    <div class="progress-track"><div class="progress-bar"></div></div>
     <span class="status-text" id="statusText">Memuat aplikasi...</span>
     <span class="version-text" id="appVersion">v1.0.0</span>
   </div>
+
+  <!-- === [TES SEMENTARA: POP-UP DETEKSI PERANGKAT] === -->
+  <div class="test-modal-overlay" id="testDeviceModal">
+    <div class="test-modal-card">
+      <div class="test-modal-title">Uji Deteksi Android &amp; Chrome</div>
+
+      <div class="test-row">
+        <span class="test-label">Versi Android</span>
+        <span class="test-val" id="tdAndroid">Mendeteksi...</span>
+      </div>
+      <div class="test-row">
+        <span class="test-label">Versi Chrome</span>
+        <span class="test-val" id="tdChrome">Mendeteksi...</span>
+      </div>
+      <div class="test-row">
+        <span class="test-label">Model HP</span>
+        <span class="test-val" id="tdModel">-</span>
+      </div>
+      <div class="test-row">
+        <span class="test-label">Metode Baca</span>
+        <span class="test-val" id="tdMetode">-</span>
+      </div>
+      <div class="test-row">
+        <span class="test-label">Mode Buka</span>
+        <span class="test-val" id="tdMode">-</span>
+      </div>
+      <div class="test-row">
+        <span class="test-label">Kategori</span>
+        <span class="test-val" id="tdKategori">-</span>
+      </div>
+
+      <div class="test-raw-label">Raw navigator.userAgent:</div>
+      <div class="test-raw-ua" id="tdRawUa">-</div>
+
+      <button type="button" class="test-btn-ok" id="btnOkTesDevice">OK</button>
+    </div>
+  </div>
+  <!-- === [AKHIR TES SEMENTARA] === -->
 
   <script src="./config.js"></script>
   <script>
     const hasSession = Boolean(localStorage.getItem('ks_session') && localStorage.getItem('ks_ss_id'));
     const hasPending = Boolean(localStorage.getItem('ksm_pending_bengkel'));
 
-    // Amankan ?key=... / ?ref=... hanya jika user belum punya sesi aktif maupun pending
     const urlParams = new URLSearchParams(window.location.search);
     if (!hasSession && !hasPending) {
       const inviteKey = urlParams.get('key');
@@ -167,16 +231,19 @@
       document.getElementById('appVersion').textContent = 'v' + APP_CONFIG.APP_VERSION;
     }
 
-    // Lepas Service Worker lama agar Chrome tipe lama memakai mode Pintasan (anti force close)
+    // Lepas Service Worker agar Chrome tipe lama memakai mode Pintasan (anti force close WebAPK)
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.getRegistrations()
         .then((regs) => regs.forEach((reg) => reg.unregister()))
         .catch(() => {});
     }
 
-    setTimeout(() => {
-      const statusEl = document.getElementById('statusText');
+    // === [TES SEMENTARA: FUNGSI DETEKSI + TAHAN REDIRECT SAMPAI KLIK OK] ===
+    const splashStart = Date.now();
+    let sudahKlikOk = false;
 
+    function lanjutRedirect() {
+      const statusEl = document.getElementById('statusText');
       if (hasSession || hasPending) {
         statusEl.textContent = hasSession ? 'Membuka Home Screen...' : 'Membuka Home Screen (Pending)...';
         const savedVer = localStorage.getItem('ks_app_version');
@@ -185,12 +252,95 @@
         );
         return;
       }
-
       statusEl.textContent = 'Membuka halaman persetujuan...';
       const query = window.location.search || '';
       window.location.replace('./disclaimer.html' + query);
-    }, 5000);
-  </script>
+    }
 
+    (function jalankanTesPerangkat() {
+      const ua = navigator.userAgent || '';
+      const elAndroid = document.getElementById('tdAndroid');
+      const elChrome = document.getElementById('tdChrome');
+      const elModel = document.getElementById('tdModel');
+      const elMetode = document.getElementById('tdMetode');
+      const elMode = document.getElementById('tdMode');
+      const elKategori = document.getElementById('tdKategori');
+      const elRawUa = document.getElementById('tdRawUa');
+
+      elRawUa.textContent = ua;
+
+      const isStandalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches)
+        || window.navigator.standalone === true;
+      const isWebView = /;\s*wv\)/i.test(ua);
+      elMode.textContent = isStandalone
+        ? 'Standalone (Pintasan / WebAPK)'
+        : (isWebView ? 'In-App WebView (Bukan Chrome penuh)' : 'Browser Chrome (dari Link)');
+
+      const uaAndroidMatch = ua.match(/Android\s+([\d.]+)/i);
+      const uaChromeMatch = ua.match(/Chrome\/([\d.]+)/i);
+      const uaModelMatch = ua.match(/Android\s+[\d.]+;\s*([^;)]+)/i);
+
+      const androidVer = uaAndroidMatch ? uaAndroidMatch[1] : 'Tidak terdeteksi';
+      const chromeVer = uaChromeMatch ? uaChromeMatch[1] : 'Tidak terdeteksi';
+      const modelHp = uaModelMatch ? uaModelMatch[1].trim() : '-';
+
+      function tampilkanHasil(aVer, cVer, mHp, met) {
+        elAndroid.textContent = aVer !== 'Tidak terdeteksi' ? 'Android ' + aVer : aVer;
+        elChrome.textContent = cVer !== 'Tidak terdeteksi' ? 'Chrome ' + cVer : cVer;
+        elModel.textContent = mHp || '-';
+        elMetode.textContent = met;
+
+        const angkaUtama = parseInt(String(aVer).split('.')[0], 10);
+        if (isNaN(angkaUtama)) {
+          elKategori.textContent = 'Bukan Android / Tidak diketahui';
+        } else if (angkaUtama < 10) {
+          elKategori.textContent = 'ANDROID LAMA (di bawah 10)';
+          elKategori.style.color = '#FBBF24';
+        } else {
+          elKategori.textContent = 'ANDROID BARU (10 ke atas)';
+          elKategori.style.color = '#4ADE80';
+        }
+      }
+
+      if (navigator.userAgentData && typeof navigator.userAgentData.getHighEntropyValues === 'function') {
+        navigator.userAgentData.getHighEntropyValues(['platform', 'platformVersion', 'model', 'fullVersionList'])
+          .then((data) => {
+            const pv = data.platformVersion || '';
+            const finalAndroid = pv ? pv : androidVer;
+            const finalModel = data.model ? data.model : modelHp;
+            let finalChrome = chromeVer;
+
+            if (Array.isArray(data.fullVersionList)) {
+              for (let i = 0; i < data.fullVersionList.length; i++) {
+                const item = data.fullVersionList[i];
+                if (/Google Chrome|Chromium/i.test(item.brand) && item.version) {
+                  finalChrome = item.version;
+                  break;
+                }
+              }
+            }
+
+            const finalMetode = pv
+              ? 'userAgentData (Modern / Asli)'
+              : 'userAgentData ada, fallback userAgent';
+            tampilkanHasil(finalAndroid, finalChrome, finalModel, finalMetode);
+          })
+          .catch(() => {
+            tampilkanHasil(androidVer, chromeVer, modelHp, 'Fallback userAgent');
+          });
+      } else {
+        tampilkanHasil(androidVer, chromeVer, modelHp, 'navigator.userAgent (Lama)');
+      }
+    })();
+
+    document.getElementById('btnOkTesDevice').addEventListener('click', () => {
+      if (sudahKlikOk) return;
+      sudahKlikOk = true;
+      document.getElementById('testDeviceModal').style.display = 'none';
+      const sisa = Math.max(0, 5000 - (Date.now() - splashStart));
+      setTimeout(lanjutRedirect, sisa);
+    });
+    // === [AKHIR TES SEMENTARA] ===
+  </script>
 </body>
 </html>
