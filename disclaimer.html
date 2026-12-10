@@ -109,6 +109,7 @@
       flex: 1;
       min-height: 0;
       overflow-y: auto;
+      padding-right: 2px;
     }
 
     .policy-box {
@@ -190,7 +191,7 @@
       border-radius: 12px;
       background: #0B192C;
       border: 1px solid rgba(56, 189, 248, 0.25);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .user-chip img {
@@ -218,23 +219,23 @@
       text-overflow: ellipsis;
     }
 
-    .form-group { margin-bottom: 12px; }
+    .form-group { margin-bottom: 11px; }
     .form-label {
       display: block;
-      font-size: 12.5px;
+      font-size: 12px;
       color: #CBD5E1;
       margin-bottom: 5px;
-      font-weight: 500;
+      font-weight: 600;
     }
 
     .form-input {
       width: 100%;
-      padding: 11px 13px;
+      padding: 10px 12px;
       background: #0B192C;
       border: 1px solid rgba(148, 163, 184, 0.25);
       border-radius: 10px;
       color: #FFFFFF;
-      font-size: 14px;
+      font-size: 13.5px;
       outline: none;
       transition: border-color 0.2s, box-shadow 0.2s;
     }
@@ -243,6 +244,97 @@
       border-color: #38BDF8;
       box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
     }
+
+    /* INPUT LOGO BENGKEL */
+    .logo-picker-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      background: #0B192C;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 11px;
+    }
+
+    .logo-preview-frame {
+      width: 56px;
+      height: 56px;
+      border-radius: 12px;
+      background: rgba(17, 34, 64, 0.9);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      overflow: hidden;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-preview-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .logo-picker-controls {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .mini-btn-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .btn-mini {
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      background: rgba(56, 189, 248, 0.16);
+      color: #7DD3FC;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      text-decoration: none;
+    }
+
+    .btn-mini:active { transform: scale(0.97); }
+    .btn-mini:disabled { opacity: 0.5; cursor: wait; }
+
+    .btn-mini-green {
+      border-color: rgba(34, 197, 94, 0.48);
+      background: rgba(34, 197, 94, 0.16);
+      color: #86EFAC;
+    }
+
+    .btn-mini-muted {
+      border-color: rgba(148, 163, 184, 0.3);
+      background: rgba(148, 163, 184, 0.12);
+      color: #CBD5E1;
+    }
+
+    .btn-mini-red {
+      border-color: rgba(239, 68, 68, 0.42);
+      background: rgba(239, 68, 68, 0.14);
+      color: #FCA5A5;
+    }
+
+    .field-hint {
+      font-size: 10.8px;
+      color: #94A3B8;
+      line-height: 1.35;
+    }
+
+    .field-hint.ok { color: #86EFAC; }
+    .field-hint.err { color: #FCA5A5; }
 
     .btn-primary {
       width: 100%;
@@ -307,10 +399,10 @@
       background: rgba(11, 25, 44, 0.65);
       border: 1px solid rgba(148, 163, 184, 0.18);
       border-radius: 10px;
-      padding: 11px 12px;
+      padding: 10px 12px;
       font-size: 12px;
       color: #CBD5E1;
-      line-height: 1.55;
+      line-height: 1.5;
       margin-bottom: 10px;
     }
 
@@ -332,17 +424,12 @@
       margin-bottom: 6px;
     }
 
-    .shortcut-steps ol {
-      padding-left: 18px;
-    }
-
-    .shortcut-steps li {
-      margin-bottom: 4px;
-    }
+    .shortcut-steps ol { padding-left: 18px; }
+    .shortcut-steps li { margin-bottom: 4px; }
 
     .alert-box {
       display: none;
-      margin-top: 14px;
+      margin-top: 12px;
       padding: 10px 12px;
       border-radius: 10px;
       font-size: 12.5px;
@@ -521,6 +608,24 @@
         Perujuk undangan: <strong>-</strong>
       </div>
 
+      <!-- LOGO BENGKEL (AUTO-CROP & KOMPRES) -->
+      <div class="form-group">
+        <label class="form-label">Logo Bengkel (Opsional — Bebas Ukuran)</label>
+        <div class="logo-picker-box">
+          <div class="logo-preview-frame">
+            <img id="regLogoPreview" src="./icons/icon-192.png" alt="Preview Logo Bengkel">
+          </div>
+          <div class="logo-picker-controls">
+            <input type="file" id="regLogoFile" accept="image/*" style="display: none;">
+            <div class="mini-btn-row">
+              <button type="button" class="btn-mini" id="btnPickLogo">Pilih Logo</button>
+              <button type="button" class="btn-mini btn-mini-red" id="btnClearLogo" style="display: none;">Hapus</button>
+            </div>
+            <div class="field-hint" id="logoHint">Ambil dari galeri HP, ukuran otomatis disesuaikan.</div>
+          </div>
+        </div>
+      </div>
+
       <div class="form-group">
         <label class="form-label" for="regNamaBengkel">Nama Bengkel / Usaha *</label>
         <input type="text" id="regNamaBengkel" class="form-input" placeholder="contoh: KD.MOTOR" required>
@@ -541,9 +646,18 @@
         <input type="text" id="regAlamat" class="form-input" placeholder="Desa/Kelurahan, Kecamatan, Kabupaten" required>
       </div>
 
+      <!-- LINK GOOGLE MAPS (1-KLIK GPS + AUTO FILTER PASTE) -->
       <div class="form-group">
         <label class="form-label" for="regMaps">Link Google Maps Bengkel (Opsional)</label>
-        <input type="url" id="regMaps" class="form-input" placeholder="https://maps.app.goo.gl/...">
+        <input type="text" inputmode="url" id="regMaps" class="form-input" placeholder="Klik Ambil GPS atau tempel link Maps di sini">
+        <div class="mini-btn-row" style="margin-top: 7px;">
+          <button type="button" class="btn-mini btn-mini-green" id="btnAmbilGps">Ambil GPS Lokasi</button>
+          <a href="https://www.google.com/maps" target="_blank" rel="noopener" class="btn-mini btn-mini-muted">Buka Maps</a>
+          <a href="#" target="_blank" rel="noopener" class="btn-mini" id="btnCekPeta" style="display: none;">Cek Peta</a>
+        </div>
+        <div class="field-hint" id="mapsHint" style="margin-top: 5px;">
+          Sedang di bengkel? Tekan <strong>Ambil GPS Lokasi</strong>. Jika dari rumah, tempel hasil salinan Bagikan dari Google Maps.
+        </div>
       </div>
 
       <button type="submit" class="btn-primary" id="btnNextIdKey">Lanjut Konfirmasi ID Key</button>
@@ -606,13 +720,13 @@
         <div class="spinner"></div>
         <div class="modal-title" style="margin-bottom: 2px;">Mengirim Pengajuan...</div>
         <p class="modal-desc" style="margin-bottom: 0;">
-          Menyimpan data bengkel dan meneruskan notifikasi ke Admin Pusat...
+          Menyimpan profil, logo bengkel, dan meneruskan notifikasi ke Admin Pusat...
         </p>
       </div>
     </div>
   </div>
 
-  <!-- MODAL 2: POP-UP SUKSES KIRIM (PANDUAN TAMBAHKAN KE LAYAR UTAMA / PINTASAN) -->
+  <!-- MODAL 2: POP-UP SUKSES KIRIM -->
   <div class="modal-overlay" id="modalSuccessWait">
     <div class="modal-box">
       <div class="modal-title">Pengajuan Terkirim!</div>
@@ -620,7 +734,7 @@
         Aplikasi akan segera aktif setelah proses <strong>1 x 24 jam</strong>. Harap sabar menunggu.
       </p>
 
-      <div class="shortcut-steps">
+      <div class="shortcut-steps" id="shortcutStepsBox">
         <div class="shortcut-steps-title">Cara Buat Pintasan di Layar Depan HP (Chrome):</div>
         <ol>
           <li>Klik ikon <strong>titik 3 (⋮)</strong> di pojok kanan atas Chrome.</li>
@@ -644,6 +758,8 @@
   <script>
     const urlParams = new URLSearchParams(window.location.search);
     const viewOnlyPolicy = urlParams.get('view') === 'policy';
+    const isStandaloneMode = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches)
+      || window.navigator.standalone === true;
 
     function goToHomeScreen() {
       const savedVer = localStorage.getItem('ks_app_version');
@@ -659,12 +775,20 @@
       }
     }
 
-    // Lepas Service Worker lama agar Chrome tipe lama selalu menggunakan mode Pintasan
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.getRegistrations()
-        .then((regs) => regs.forEach((reg) => reg.unregister()))
-        .catch(() => {});
-    }
+    // Lepas SW hanya di Android versi lama agar WebAPK Android 10+ & Chrome 120+ tetap aman
+    (function checkLegacySW() {
+      if (!('serviceWorker' in navigator)) return;
+      const ua = navigator.userAgent || '';
+      const aMatch = ua.match(/Android\s+([\d.]+)/i);
+      const cMatch = ua.match(/Chrome\/([\d.]+)/i);
+      const aMaj = aMatch ? parseInt(aMatch[1].split('.')[0], 10) : 0;
+      const cMaj = cMatch ? parseInt(cMatch[1].split('.')[0], 10) : 0;
+      if (/Android/i.test(ua) && (aMaj < 10 || cMaj < 120)) {
+        navigator.serviceWorker.getRegistrations()
+          .then((regs) => regs.forEach((reg) => reg.unregister()))
+          .catch(() => {});
+      }
+    })();
 
     let inviteKey = (urlParams.get('key') || localStorage.getItem('ksm_pending_key') || '').trim();
     let inviteRef = (urlParams.get('ref') || localStorage.getItem('ksm_pending_ref') || '').trim();
@@ -687,6 +811,7 @@
     let currentUser = null;
     let draftRegisterData = null;
     let generatedIdKey = '';
+    let selectedLogoBase64 = '';
 
     function escHtml(str) {
       return String(str || '')
@@ -706,6 +831,13 @@
       if (!clean) clean = 'BENGKEL';
       const rand = String(Math.floor(1000000 + Math.random() * 9000000));
       return clean + '_' + rand;
+    }
+
+    function extractMapsUrl(rawText) {
+      const txt = String(rawText || '').trim();
+      if (!txt) return '';
+      const match = txt.match(/https?:\/\/[^\s"'<>]+/i);
+      return match ? match[0].trim() : txt;
     }
 
     function updateInviteBadge() {
@@ -754,6 +886,157 @@
       return await res.json();
     }
 
+    // === AUTO-CROP & KOMPRES LOGO BENGKEL (256x256 px) ===
+    const regLogoFile = document.getElementById('regLogoFile');
+    const regLogoPreview = document.getElementById('regLogoPreview');
+    const btnPickLogo = document.getElementById('btnPickLogo');
+    const btnClearLogo = document.getElementById('btnClearLogo');
+    const logoHint = document.getElementById('logoHint');
+
+    function resetLogoPicker() {
+      selectedLogoBase64 = '';
+      regLogoFile.value = '';
+      regLogoPreview.src = './icons/icon-192.png';
+      btnClearLogo.style.display = 'none';
+      logoHint.className = 'field-hint';
+      logoHint.textContent = 'Ambil dari galeri HP, ukuran otomatis disesuaikan.';
+    }
+
+    function processLogoImage(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('Gagal membaca file gambar.'));
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = () => reject(new Error('Format gambar tidak didukung.'));
+          img.onload = () => {
+            const size = 256;
+            const canvas = document.createElement('canvas');
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext('2d');
+
+            // Latar gelap serasi jika gambar PNG transparan
+            ctx.fillStyle = '#0B192C';
+            ctx.fillRect(0, 0, size, size);
+
+            // Potong tengah (center-crop) rasio 1:1 agar logo tidak gepeng
+            const minSide = Math.min(img.width, img.height);
+            const sx = (img.width - minSide) / 2;
+            const sy = (img.height - minSide) / 2;
+            ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+
+            const dataUrl = canvas.toDataURL('image/jpeg', 0.82);
+            const approxKb = Math.max(1, Math.round((dataUrl.length * 3 / 4) / 1024));
+            resolve({ dataUrl, approxKb });
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    btnPickLogo.addEventListener('click', () => regLogoFile.click());
+    btnClearLogo.addEventListener('click', resetLogoPicker);
+
+    regLogoFile.addEventListener('change', async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      if (!file.type || !file.type.startsWith('image/')) {
+        logoHint.className = 'field-hint err';
+        logoHint.textContent = 'Harap pilih file gambar (JPG / PNG / WebP).';
+        return;
+      }
+
+      logoHint.className = 'field-hint';
+      logoHint.textContent = 'Menyesuaikan ukuran logo...';
+      try {
+        const result = await processLogoImage(file);
+        selectedLogoBase64 = result.dataUrl;
+        regLogoPreview.src = result.dataUrl;
+        btnClearLogo.style.display = 'inline-flex';
+        logoHint.className = 'field-hint ok';
+        logoHint.textContent = 'Logo siap (' + result.approxKb + ' KB • otomatis 256×256 px).';
+      } catch (err) {
+        resetLogoPicker();
+        logoHint.className = 'field-hint err';
+        logoHint.textContent = err.message;
+      }
+    });
+
+    // === HELPER LINK GOOGLE MAPS (1-KLIK GPS + AUTO FILTER PASTE) ===
+    const regMaps = document.getElementById('regMaps');
+    const btnAmbilGps = document.getElementById('btnAmbilGps');
+    const btnCekPeta = document.getElementById('btnCekPeta');
+    const mapsHint = document.getElementById('mapsHint');
+
+    function syncMapsPreview() {
+      const cleaned = extractMapsUrl(regMaps.value);
+      if (cleaned !== regMaps.value) {
+        regMaps.value = cleaned;
+      }
+      if (/^https?:\/\/.+/i.test(cleaned)) {
+        btnCekPeta.href = cleaned;
+        btnCekPeta.style.display = 'inline-flex';
+      } else {
+        btnCekPeta.style.display = 'none';
+      }
+    }
+
+    regMaps.addEventListener('paste', () => {
+      setTimeout(() => {
+        const before = regMaps.value;
+        syncMapsPreview();
+        if (regMaps.value && regMaps.value !== before) {
+          mapsHint.className = 'field-hint ok';
+          mapsHint.textContent = 'Link Google Maps otomatis dirapikan.';
+        }
+      }, 40);
+    });
+    regMaps.addEventListener('change', syncMapsPreview);
+    regMaps.addEventListener('blur', syncMapsPreview);
+
+    btnAmbilGps.addEventListener('click', () => {
+      if (!navigator.geolocation) {
+        mapsHint.className = 'field-hint err';
+        mapsHint.textContent = 'Browser HP ini tidak mendukung GPS. Gunakan tombol Buka Maps lalu tempel link.';
+        return;
+      }
+
+      btnAmbilGps.disabled = true;
+      btnAmbilGps.textContent = 'Mencari GPS...';
+      mapsHint.className = 'field-hint';
+      mapsHint.textContent = 'Meminta koordinat lokasi bengkel dari GPS HP...';
+
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const lat = pos.coords.latitude.toFixed(6);
+          const lng = pos.coords.longitude.toFixed(6);
+          const acc = Math.round(pos.coords.accuracy || 0);
+          regMaps.value = 'https://www.google.com/maps?q=' + lat + ',' + lng;
+          syncMapsPreview();
+          btnAmbilGps.disabled = false;
+          btnAmbilGps.textContent = 'Ambil GPS Lokasi';
+          mapsHint.className = 'field-hint ok';
+          mapsHint.textContent = 'Lokasi berhasil diambil (akurasi ~' + acc + 'm). Tekan Cek Peta untuk memastikan.';
+        },
+        (err) => {
+          btnAmbilGps.disabled = false;
+          btnAmbilGps.textContent = 'Ambil GPS Lokasi';
+          mapsHint.className = 'field-hint err';
+          if (err.code === 1) {
+            mapsHint.textContent = 'Izin lokasi ditolak. Aktifkan izin Lokasi/GPS atau tempel link dari Google Maps.';
+          } else if (err.code === 2) {
+            mapsHint.textContent = 'Sinyal GPS belum terbaca. Nyalakan GPS/Lokasi di HP lalu coba lagi.';
+          } else {
+            mapsHint.textContent = 'Waktu pencarian GPS habis. Coba lagi di area terbuka atau tempel link Maps.';
+          }
+        },
+        { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }
+      );
+    });
+
+    // === PERSETUJUAN & LOGIN GOOGLE ===
     agreeCheck.addEventListener('change', () => {
       if (agreeCheck.checked) {
         googleWrap.classList.remove('locked');
@@ -764,11 +1047,26 @@
       }
     });
 
+    function saveBengkelProfileLocal(bengkel, fallbackLogo) {
+      const profile = {
+        ID_BENGKEL: bengkel.ID_BENGKEL || '',
+        NAMA_BENGKEL: bengkel.NAMA_BENGKEL || '-',
+        OWNER: bengkel.OWNER || '-',
+        NO_WA: bengkel.NO_WA || '-',
+        ALAMAT: bengkel.ALAMAT || '-',
+        LINK_MAPS: bengkel.LINK_MAPS || '',
+        LOGO_BENGKEL: bengkel.LOGO_BENGKEL || fallbackLogo || ''
+      };
+      localStorage.setItem('ks_bengkel_profile', JSON.stringify(profile));
+      return profile;
+    }
+
     async function finalizeActiveLogin(user, bengkel) {
       showAlert('Akun AKTIF! Menyiapkan database operasional bengkel...', 'info');
       const dbRes = await postJson(APP_CONFIG.API_URL, {
         action: 'init_account',
         email: user.email,
+        id_bengkel: bengkel.ID_BENGKEL,
         disclaimer_agreed: true
       });
 
@@ -777,12 +1075,14 @@
       }
 
       localStorage.setItem('ks_email', user.email);
-      localStorage.setItem('ks_file_name', dbRes.file_name || bengkel.NAMA_BENGKEL);
+      localStorage.setItem('ks_file_name', dbRes.file_name || bengkel.ID_BENGKEL || bengkel.NAMA_BENGKEL);
       localStorage.setItem('ks_ss_id', dbRes.spreadsheet_id);
       localStorage.setItem('ks_has_admin', 'true');
       localStorage.setItem('ks_id_bengkel', bengkel.ID_BENGKEL);
       localStorage.setItem('ks_nama_bengkel', bengkel.NAMA_BENGKEL);
       localStorage.setItem('ks_notif_pusat', bengkel.NOTIFIKASI_PUSAT || '');
+      localStorage.setItem('ks_status_pusat', 'AKTIF');
+      saveBengkelProfileLocal(bengkel, '');
 
       localStorage.setItem('ks_session', JSON.stringify({
         id: bengkel.ID_BENGKEL,
@@ -802,16 +1102,21 @@
       setTimeout(goToHomeScreen, 700);
     }
 
-    function savePendingLocal(bengkel, user) {
+    function savePendingLocal(bengkel, user, fallbackLogo) {
       const data = {
         ID_BENGKEL: bengkel.ID_BENGKEL,
         NAMA_BENGKEL: bengkel.NAMA_BENGKEL || '-',
         OWNER: bengkel.OWNER || (user ? user.name : ''),
+        NO_WA: bengkel.NO_WA || '',
+        ALAMAT: bengkel.ALAMAT || '',
+        LINK_MAPS: bengkel.LINK_MAPS || '',
+        LOGO_BENGKEL: bengkel.LOGO_BENGKEL || fallbackLogo || '',
         email: user ? user.email : (bengkel.email || ''),
         name: user ? user.name : (bengkel.OWNER || ''),
         picture: user ? (user.picture || '') : ''
       };
       localStorage.setItem('ksm_pending_bengkel', JSON.stringify(data));
+      saveBengkelProfileLocal(data, fallbackLogo);
       return data;
     }
 
@@ -840,6 +1145,8 @@
       document.getElementById('regOwner').value = currentUser.name || '';
       document.getElementById('regPerujukInfo').innerHTML =
         'Undangan valid dari: <strong>' + escHtml(res.perujukNama || res.perujukId) + '</strong>';
+      resetLogoPicker();
+      syncMapsPreview();
 
       showView('viewRegister', 'Lengkapi Profil Bengkel Mitra Baru');
     }
@@ -879,7 +1186,7 @@
           if (st === 'AKTIF') {
             await finalizeActiveLogin(currentUser, res.bengkel);
           } else if (st === 'PENDING') {
-            savePendingLocal(res.bengkel, currentUser);
+            savePendingLocal(res.bengkel, currentUser, '');
             showAlert('Akun Anda berstatus PENDING. Membuka Home Screen...', 'info');
             setTimeout(goToHomeScreen, 600);
           } else {
@@ -908,7 +1215,7 @@
       }
     }
 
-    // POP-UP KETIK ULANG ID KEY
+    // === POP-UP KETIK ULANG ID KEY ===
     const modalIdKey = document.getElementById('modalIdKey');
     const modalIdKeyFormArea = document.getElementById('modalIdKeyFormArea');
     const modalLoadingArea = document.getElementById('modalLoadingArea');
@@ -919,13 +1226,15 @@
     document.getElementById('viewRegister').addEventListener('submit', (e) => {
       e.preventDefault();
       clearAlert();
+      syncMapsPreview();
 
       draftRegisterData = {
         NAMA_BENGKEL: document.getElementById('regNamaBengkel').value.trim(),
         OWNER: document.getElementById('regOwner').value.trim(),
         NO_WA: document.getElementById('regNoWa').value.trim(),
         ALAMAT: document.getElementById('regAlamat').value.trim(),
-        LINK_MAPS: document.getElementById('regMaps').value.trim()
+        LINK_MAPS: extractMapsUrl(regMaps.value),
+        LOGO_BASE64: selectedLogoBase64
       };
 
       generatedIdKey = generateClientIdKey(draftRegisterData.NAMA_BENGKEL);
@@ -975,7 +1284,8 @@
             EMAIL: currentUser.email,
             NO_WA: draftRegisterData.NO_WA,
             ALAMAT: draftRegisterData.ALAMAT,
-            LINK_MAPS: draftRegisterData.LINK_MAPS
+            LINK_MAPS: draftRegisterData.LINK_MAPS,
+            LOGO_BASE64: draftRegisterData.LOGO_BASE64
           }
         });
 
@@ -1001,13 +1311,22 @@
           ID_BENGKEL: res.idBengkel || generatedIdKey,
           NAMA_BENGKEL: draftRegisterData.NAMA_BENGKEL,
           OWNER: draftRegisterData.OWNER,
+          NO_WA: draftRegisterData.NO_WA,
+          ALAMAT: draftRegisterData.ALAMAT,
+          LINK_MAPS: draftRegisterData.LINK_MAPS,
+          LOGO_BENGKEL: res.logoUrl || draftRegisterData.LOGO_BASE64 || '',
           STATUS: 'PENDING'
-        }, currentUser);
+        }, currentUser, draftRegisterData.LOGO_BASE64);
 
-        // Bersihkan URL jadi ./index.html agar pintasan layar utama yang dibuat mengarah ke halaman utama bersih
         try {
           window.history.replaceState(null, '', './index.html');
         } catch (e) {}
+
+        // Jika sudah dibuka dari ikon pintasan/WebAPK, tidak perlu tampilkan panduan buat pintasan lagi
+        const shortcutBox = document.getElementById('shortcutStepsBox');
+        if (shortcutBox) {
+          shortcutBox.style.display = isStandaloneMode ? 'none' : 'block';
+        }
 
         modalIdKey.classList.remove('open');
         modalSuccessWait.classList.add('open');
@@ -1041,6 +1360,7 @@
       localStorage.removeItem('ksm_pending_bengkel');
       currentIdToken = '';
       currentUser = null;
+      resetLogoPicker();
       updateInviteBadge();
       showView('viewDisclaimer', 'Kebijakan Privasi, Disclaimer & Akses Mitra');
     }
@@ -1052,8 +1372,8 @@
       if (!confirm('Reset sesi lokal di browser ini? Data di Google Sheets tetap aman.')) return;
       [
         'ks_email', 'ks_file_name', 'ks_ss_id', 'ks_has_admin', 'ks_session',
-        'ks_id_bengkel', 'ks_nama_bengkel', 'ks_notif_pusat',
-        'ksm_pending_bengkel', 'ksm_pending_key', 'ksm_pending_ref'
+        'ks_id_bengkel', 'ks_nama_bengkel', 'ks_notif_pusat', 'ks_status_pusat',
+        'ks_bengkel_profile', 'ksm_pending_bengkel', 'ksm_pending_key', 'ksm_pending_ref'
       ].forEach((k) => localStorage.removeItem(k));
       inviteKey = '';
       inviteRef = '';
