@@ -45,25 +45,33 @@
       gap: 9px;
     }
 
-    /* BAR STATUS PENDING DI PALING ATAS (MUNCUl HANYA SEBELUM AKTIVASI ADMIN) */
-    .pending-topbar {
+    /* BAR STATUS PENDING / NONAKTIF DI PALING ATAS */
+    .status-topbar {
       display: none;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
       padding: 8px 11px;
       border-radius: 12px;
-      background: linear-gradient(90deg, rgba(245, 158, 11, 0.24), rgba(217, 119, 6, 0.16));
-      border: 1px solid rgba(251, 191, 36, 0.58);
       flex-shrink: 0;
     }
 
-    .pending-topbar-info {
+    .status-topbar.is-pending {
+      background: linear-gradient(90deg, rgba(245, 158, 11, 0.24), rgba(217, 119, 6, 0.16));
+      border: 1px solid rgba(251, 191, 36, 0.58);
+    }
+
+    .status-topbar.is-nonaktif {
+      background: linear-gradient(90deg, rgba(239, 68, 68, 0.28), rgba(185, 28, 28, 0.18));
+      border: 1px solid rgba(248, 113, 113, 0.65);
+    }
+
+    .status-topbar-info {
       min-width: 0;
       flex: 1;
     }
 
-    .pending-topbar-title {
+    .status-topbar-title {
       font-size: 11px;
       font-weight: 800;
       color: #FDE68A;
@@ -73,7 +81,11 @@
       gap: 6px;
     }
 
-    .pending-dot {
+    .status-topbar.is-nonaktif .status-topbar-title {
+      color: #FECACA;
+    }
+
+    .status-dot {
       width: 7px;
       height: 7px;
       border-radius: 50%;
@@ -82,10 +94,15 @@
       flex-shrink: 0;
     }
 
-    .pending-topbar-sub {
+    .status-topbar.is-nonaktif .status-dot {
+      background-color: #EF4444;
+      box-shadow: 0 0 8px #EF4444;
+    }
+
+    .status-topbar-sub {
       font-size: 10px;
       color: #FEF3C7;
-      opacity: 0.9;
+      opacity: 0.92;
       margin-top: 2px;
       line-height: 1.3;
       white-space: nowrap;
@@ -93,7 +110,11 @@
       text-overflow: ellipsis;
     }
 
-    .btn-check-pending {
+    .status-topbar.is-nonaktif .status-topbar-sub {
+      color: #FEE2E2;
+    }
+
+    .btn-check-status {
       padding: 6px 10px;
       border-radius: 8px;
       border: 1px solid rgba(251, 191, 36, 0.6);
@@ -105,7 +126,13 @@
       flex-shrink: 0;
     }
 
-    .btn-check-pending:disabled {
+    .status-topbar.is-nonaktif .btn-check-status {
+      border-color: rgba(248, 113, 113, 0.65);
+      background: rgba(239, 68, 68, 0.22);
+      color: #FEE2E2;
+    }
+
+    .btn-check-status:disabled {
       opacity: 0.55;
       cursor: wait;
     }
@@ -199,6 +226,12 @@
       background: rgba(245, 158, 11, 0.2);
       border-color: rgba(251, 191, 36, 0.55);
       color: #FDE68A;
+    }
+
+    .role-badge.is-nonaktif {
+      background: rgba(239, 68, 68, 0.22);
+      border-color: rgba(248, 113, 113, 0.6);
+      color: #FCA5A5;
     }
 
     .btn-logout-icon {
@@ -340,35 +373,56 @@
       text-transform: uppercase;
     }
 
-    /* Slot Nonaktif sementara saat status masih PENDING */
+    /* Slot Terkunci saat PENDING atau NONAKTIF */
     .menu-slot.pending-locked {
       background: rgba(15, 29, 52, 0.58) !important;
-      border: 1px dashed rgba(251, 191, 36, 0.3) !important;
+      border: 1px dashed rgba(251, 191, 36, 0.32) !important;
       box-shadow: none !important;
       cursor: not-allowed !important;
-      opacity: 0.65;
+      pointer-events: none;
+      opacity: 0.62;
     }
 
-    .menu-slot.pending-locked .slot-logo {
-      filter: grayscale(1) opacity(0.45);
+    .menu-slot.nonaktif-locked {
+      background: rgba(30, 18, 28, 0.62) !important;
+      border: 1px dashed rgba(248, 113, 113, 0.42) !important;
+      box-shadow: none !important;
+      cursor: not-allowed !important;
+      pointer-events: none;
+      opacity: 0.55;
     }
 
-    .menu-slot.pending-locked .slot-label {
+    .menu-slot.pending-locked .slot-logo,
+    .menu-slot.nonaktif-locked .slot-logo {
+      filter: grayscale(1) opacity(0.4);
+    }
+
+    .menu-slot.pending-locked .slot-label,
+    .menu-slot.nonaktif-locked .slot-label {
       color: #94A3B8 !important;
     }
 
-    .pending-lock-tag {
+    .slot-lock-tag {
       position: absolute;
       top: 5px;
       right: 5px;
       padding: 2px 5px;
       border-radius: 6px;
-      background: rgba(245, 158, 11, 0.22);
-      border: 1px solid rgba(251, 191, 36, 0.45);
-      color: #FDE68A;
       font-size: 8px;
       font-weight: 700;
       letter-spacing: 0.3px;
+    }
+
+    .slot-lock-tag.tag-pending {
+      background: rgba(245, 158, 11, 0.22);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      color: #FDE68A;
+    }
+
+    .slot-lock-tag.tag-nonaktif {
+      background: rgba(239, 68, 68, 0.26);
+      border: 1px solid rgba(248, 113, 113, 0.55);
+      color: #FCA5A5;
     }
 
     /* Slot Cadangan (Not Available) */
@@ -433,18 +487,18 @@
 <body>
 
   <div class="app-shell">
-    <!-- BAR STATUS PENDING DI PALING ATAS -->
-    <div class="pending-topbar" id="pendingTopbar">
-      <div class="pending-topbar-info">
-        <div class="pending-topbar-title">
-          <span class="pending-dot"></span>
-          <span>STATUS: PENDING (MENUNGGU AKTIVASI ADMIN)</span>
+    <!-- BAR STATUS PENDING / NONAKTIF DI PALING ATAS -->
+    <div class="status-topbar" id="statusTopbar">
+      <div class="status-topbar-info">
+        <div class="status-topbar-title">
+          <span class="status-dot"></span>
+          <span id="statusTitleText">STATUS: PENDING</span>
         </div>
-        <div class="pending-topbar-sub" id="pendingSubText">
-          Semua fitur nonaktif sementara sampai diaktifkan (1x24 jam).
+        <div class="status-topbar-sub" id="statusSubText">
+          Semua fitur nonaktif sementara sampai diaktifkan Admin Pusat.
         </div>
       </div>
-      <button type="button" class="btn-check-pending" id="btnCheckPending">Cek Status</button>
+      <button type="button" class="btn-check-status" id="btnCheckStatus">Cek Status</button>
     </div>
 
     <!-- HEADER -->
@@ -487,7 +541,7 @@
     <!-- GRID 3 x 4 (12 SLOT) -->
     <main class="menu-grid" id="menuGrid">
       <!-- Slot 1: Histori Service -->
-      <button type="button" class="menu-slot active" id="btnHistoriService" data-release="1.0.1">
+      <button type="button" class="menu-slot active" id="btnHistoriService" data-feature="true" data-release="1.0.1">
         <img src="./icons/historiservice578x578.png" alt="Histori Service" class="slot-logo">
         <span class="slot-label">Histori Service</span>
       </button>
@@ -618,13 +672,14 @@
     <!-- FOOTER -->
     <footer class="app-footer">
       <span>&copy; Copyright 2026 - KD.TECH PABUARAN</span>
-      <span id="appVersion">v1.0.3</span>
+      <span id="appVersion">v1.0.4</span>
     </footer>
   </div>
 
   <script src="./config.js"></script>
   <script>
-    const PAGE_VERSION = '1.0.3';
+    const PAGE_VERSION = '1.0.4';
+    const HEARTBEAT_MS = 45000; // Kirim status Online & cek Aktif/Nonaktif tiap 45 detik
 
     function compareVersion(v1, v2) {
       const a = String(v1 || '0').split('.').map(Number);
@@ -637,17 +692,33 @@
       return 0;
     }
 
+    function clearLocalAccountState() {
+      localStorage.removeItem('ks_session');
+      localStorage.removeItem('ks_ss_id');
+      localStorage.removeItem('ks_file_name');
+      localStorage.removeItem('ks_id_bengkel');
+      localStorage.removeItem('ks_nama_bengkel');
+      localStorage.removeItem('ks_notif_pusat');
+      localStorage.removeItem('ks_status_pusat');
+      localStorage.removeItem('ksm_pending_bengkel');
+    }
+
     // Cek mode aktif vs mode pending
     const rawSession = localStorage.getItem('ks_session');
     const ssId = localStorage.getItem('ks_ss_id');
     const rawPending = localStorage.getItem('ksm_pending_bengkel');
+
+    let sessionObj = null;
+    if (rawSession) {
+      try { sessionObj = JSON.parse(rawSession); } catch (e) { sessionObj = null; }
+    }
 
     let pendingData = null;
     if (rawPending) {
       try { pendingData = JSON.parse(rawPending); } catch (e) { pendingData = null; }
     }
 
-    const isActiveMode = Boolean(rawSession && ssId);
+    const isActiveMode = Boolean(sessionObj && ssId);
     const isPendingMode = !isActiveMode && Boolean(pendingData && pendingData.ID_BENGKEL);
 
     if (!isActiveMode && !isPendingMode) {
@@ -658,39 +729,128 @@
       document.getElementById('appName').textContent = APP_CONFIG.APP_NAME.toUpperCase();
     }
 
-    const pendingTopbar = document.getElementById('pendingTopbar');
-    const pendingSubText = document.getElementById('pendingSubText');
-    const btnCheckPending = document.getElementById('btnCheckPending');
+    let savedVersion = localStorage.getItem('ks_app_version');
+    if (!savedVersion) {
+      savedVersion = PAGE_VERSION;
+      localStorage.setItem('ks_app_version', savedVersion);
+    }
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const currentUrlVer = urlParams.get('v');
+    if (compareVersion(savedVersion, PAGE_VERSION) > 0 && currentUrlVer !== savedVersion) {
+      window.location.replace('./homescreen.html?v=' + encodeURIComponent(savedVersion));
+    }
+
+    if (currentUrlVer) {
+      fetch('./homescreen.html', { cache: 'reload' }).catch(() => {});
+      fetch('./disclaimer.html', { cache: 'reload' }).catch(() => {});
+    }
+
+    document.getElementById('appVersion').textContent = 'v' + savedVersion;
+
+    const statusTopbar = document.getElementById('statusTopbar');
+    const statusTitleText = document.getElementById('statusTitleText');
+    const statusSubText = document.getElementById('statusSubText');
+    const btnCheckStatus = document.getElementById('btnCheckStatus');
     const roleBadge = document.getElementById('roleBadge');
+    const valUser = document.getElementById('valUser');
+    const valFile = document.getElementById('valFile');
 
-    if (isActiveMode) {
-      const session = JSON.parse(rawSession);
-      document.getElementById('valUser').textContent = 'Halo, ' + (session.username || session.name || '-');
-      roleBadge.textContent = session.role || 'OWNER';
-      roleBadge.classList.remove('is-pending');
-      document.getElementById('valFile').textContent = localStorage.getItem('ks_file_name') || '-';
-      pendingTopbar.style.display = 'none';
-    } else if (isPendingMode) {
-      // Tampilkan bar PENDING di paling atas & kunci seluruh slot menu
-      pendingTopbar.style.display = 'flex';
-      pendingSubText.textContent = 'ID: ' + pendingData.ID_BENGKEL + ' • Fitur terkunci hingga aktif';
-      document.getElementById('valUser').textContent = 'Halo, ' + (pendingData.OWNER || pendingData.NAMA_BENGKEL || '-');
-      document.getElementById('valFile').textContent = (pendingData.NAMA_BENGKEL || '-') + ' (Pending)';
-      roleBadge.textContent = 'PENDING';
-      roleBadge.classList.add('is-pending');
+    let isSuspendedNonaktif = isActiveMode && localStorage.getItem('ks_status_pusat') === 'NONAKTIF';
+    let heartbeatTimer = null;
 
-      // Nonaktifkan seluruh tombol menu saat status PENDING
-      document.querySelectorAll('#menuGrid .menu-slot').forEach((slot) => {
-        slot.disabled = true;
-        if (slot.classList.contains('active')) {
-          slot.classList.add('pending-locked');
-          const tag = document.createElement('span');
-          tag.className = 'pending-lock-tag';
-          tag.textContent = 'PENDING';
-          slot.appendChild(tag);
+    // Kunci / buka seluruh slot menu berdasarkan mode: 'ACTIVE' | 'PENDING' | 'NONAKTIF'
+    function applyHomeLockState(mode) {
+      const slots = document.querySelectorAll('#menuGrid .menu-slot');
+      slots.forEach((slot) => {
+        const oldTag = slot.querySelector('.slot-lock-tag');
+        if (oldTag) oldTag.remove();
+        slot.classList.remove('pending-locked', 'nonaktif-locked');
+
+        const isFeatureSlot = slot.getAttribute('data-feature') === 'true';
+        const releaseVer = slot.getAttribute('data-release');
+        const isUnreleased = releaseVer && compareVersion(releaseVer, savedVersion) > 0;
+
+        if (mode === 'PENDING') {
+          slot.disabled = true;
+          if (isFeatureSlot) {
+            slot.classList.add('pending-locked');
+            const tag = document.createElement('span');
+            tag.className = 'slot-lock-tag tag-pending';
+            tag.textContent = 'PENDING';
+            slot.appendChild(tag);
+          }
+          return;
+        }
+
+        if (mode === 'NONAKTIF') {
+          slot.disabled = true;
+          if (isFeatureSlot) {
+            slot.classList.add('nonaktif-locked');
+            const tag = document.createElement('span');
+            tag.className = 'slot-lock-tag tag-nonaktif';
+            tag.textContent = 'NONAKTIF';
+            slot.appendChild(tag);
+          }
+          return;
+        }
+
+        // Mode ACTIVE: hanya buka slot fitur yang sudah rilis
+        if (isFeatureSlot && !isUnreleased) {
+          slot.classList.remove('locked');
+          slot.classList.add('active');
+          slot.disabled = false;
+        } else {
+          slot.classList.remove('active');
+          slot.classList.add('locked');
+          slot.disabled = true;
+          if (isFeatureSlot && isUnreleased) {
+            const lbl = slot.querySelector('.slot-label');
+            if (lbl) lbl.textContent = 'Not Available';
+          }
         }
       });
     }
+
+    function renderHomeState() {
+      const baseFileName = localStorage.getItem('ks_file_name') || localStorage.getItem('ks_nama_bengkel') || '-';
+
+      if (isPendingMode) {
+        statusTopbar.className = 'status-topbar is-pending';
+        statusTopbar.style.display = 'flex';
+        statusTitleText.textContent = 'STATUS: PENDING (MENUNGGU AKTIVASI ADMIN)';
+        statusSubText.textContent = 'ID: ' + pendingData.ID_BENGKEL + ' • Semua fitur terkunci hingga aktif';
+        valUser.textContent = 'Halo, ' + (pendingData.OWNER || pendingData.NAMA_BENGKEL || '-');
+        valFile.textContent = (pendingData.NAMA_BENGKEL || '-') + ' (Pending)';
+        roleBadge.textContent = 'PENDING';
+        roleBadge.className = 'role-badge is-pending';
+        applyHomeLockState('PENDING');
+        return;
+      }
+
+      if (isActiveMode) {
+        valUser.textContent = 'Halo, ' + (sessionObj.username || sessionObj.name || '-');
+
+        if (isSuspendedNonaktif) {
+          statusTopbar.className = 'status-topbar is-nonaktif';
+          statusTopbar.style.display = 'flex';
+          statusTitleText.textContent = 'STATUS: NONAKTIF (AKSES DITANGGUHKAN)';
+          statusSubText.textContent = 'Seluruh fitur homescreen dikunci Admin Pusat. Hubungi Developer.';
+          valFile.textContent = baseFileName + ' (Nonaktif)';
+          roleBadge.textContent = 'NONAKTIF';
+          roleBadge.className = 'role-badge is-nonaktif';
+          applyHomeLockState('NONAKTIF');
+        } else {
+          statusTopbar.style.display = 'none';
+          valFile.textContent = baseFileName;
+          roleBadge.textContent = sessionObj.role || 'OWNER';
+          roleBadge.className = 'role-badge';
+          applyHomeLockState('ACTIVE');
+        }
+      }
+    }
+
+    renderHomeState();
 
     // Banner Notifikasi Pusat
     const notifBanner = document.getElementById('notifBanner');
@@ -721,9 +881,11 @@
         return;
       }
 
-      btnCheckPending.disabled = true;
-      btnCheckPending.textContent = 'Aktifkan...';
-      pendingSubText.textContent = 'Akun AKTIF! Menyiapkan database bengkel...';
+      btnCheckStatus.disabled = true;
+      btnCheckStatus.textContent = 'Aktifkan...';
+      statusSubText.textContent = 'Akun AKTIF! Menyiapkan folder & database bengkel...';
+
+      const officialIdBengkel = serverData.ID_BENGKEL || pendingData.ID_BENGKEL || '';
 
       const dbResRaw = await fetch(APP_CONFIG.API_URL, {
         method: 'POST',
@@ -731,6 +893,7 @@
         body: JSON.stringify({
           action: 'init_account',
           email: pendingData.email,
+          id_bengkel: officialIdBengkel,
           disclaimer_agreed: true
         })
       });
@@ -740,15 +903,16 @@
       }
 
       localStorage.setItem('ks_email', pendingData.email);
-      localStorage.setItem('ks_file_name', dbRes.file_name || serverData.NAMA_BENGKEL || pendingData.NAMA_BENGKEL);
+      localStorage.setItem('ks_file_name', dbRes.file_name || officialIdBengkel || serverData.NAMA_BENGKEL);
       localStorage.setItem('ks_ss_id', dbRes.spreadsheet_id);
       localStorage.setItem('ks_has_admin', 'true');
-      localStorage.setItem('ks_id_bengkel', serverData.ID_BENGKEL || pendingData.ID_BENGKEL);
+      localStorage.setItem('ks_id_bengkel', officialIdBengkel);
       localStorage.setItem('ks_nama_bengkel', serverData.NAMA_BENGKEL || pendingData.NAMA_BENGKEL);
       localStorage.setItem('ks_notif_pusat', serverData.NOTIFIKASI_PUSAT || '');
+      localStorage.setItem('ks_status_pusat', 'AKTIF');
 
       localStorage.setItem('ks_session', JSON.stringify({
-        id: serverData.ID_BENGKEL || pendingData.ID_BENGKEL,
+        id: officialIdBengkel,
         username: pendingData.OWNER || serverData.NAMA_BENGKEL || pendingData.name,
         name: pendingData.name || pendingData.OWNER || serverData.NAMA_BENGKEL,
         email: pendingData.email,
@@ -762,28 +926,64 @@
       window.location.reload();
     }
 
-    // Sinkronisasi status ke server pusat (tanpa blokir expired)
+    function stopHeartbeat() {
+      if (heartbeatTimer) {
+        clearInterval(heartbeatTimer);
+        heartbeatTimer = null;
+      }
+    }
+
+    function startHeartbeat() {
+      stopHeartbeat();
+      heartbeatTimer = setInterval(() => {
+        if (document.visibilityState === 'visible') {
+          syncPusatStatus(false);
+        }
+      }, HEARTBEAT_MS);
+    }
+
+    // Sinkronisasi status ke server pusat + kirim sinyal Online (LAST_SEEN)
+    let isSyncing = false;
     async function syncPusatStatus(isManualClick) {
+      if (isSyncing) return;
+
       const idBengkel = isActiveMode
-        ? localStorage.getItem('ks_id_bengkel')
+        ? (localStorage.getItem('ks_id_bengkel') || (sessionObj ? sessionObj.id : ''))
         : (pendingData ? pendingData.ID_BENGKEL : '');
 
       if (!idBengkel || typeof APP_CONFIG === 'undefined' || !APP_CONFIG.PUSAT_API_URL) return;
 
-      if (isManualClick && isPendingMode) {
-        btnCheckPending.disabled = true;
-        btnCheckPending.textContent = 'Mengecek...';
+      isSyncing = true;
+      if (isManualClick) {
+        btnCheckStatus.disabled = true;
+        btnCheckStatus.textContent = 'Mengecek...';
       }
 
       try {
         const res = await fetch(APP_CONFIG.PUSAT_API_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action: 'cekStatusBengkel', idBengkel: idBengkel })
+          body: JSON.stringify({
+            action: isManualClick ? 'cekStatusBengkel' : 'pingStatusBengkel',
+            idBengkel: idBengkel
+          })
         });
         if (!res.ok) return;
         const json = await res.json();
-        if (!json.ok || !json.data) return;
+
+        if (!json.ok) {
+          if (json.deleted) {
+            stopHeartbeat();
+            alert('Data bengkel Anda telah dihapus oleh Developer Pusat. Aplikasi kembali ke halaman awal.');
+            clearLocalAccountState();
+            window.location.replace('./disclaimer.html');
+          } else if (isManualClick) {
+            alert(json.error || 'Gagal memeriksa status akun.');
+          }
+          return;
+        }
+
+        if (!json.data) return;
 
         const st = String(json.data.STATUS || '').toUpperCase();
         const notif = String(json.data.NOTIFIKASI_PUSAT || '').trim();
@@ -798,76 +998,69 @@
               alert('Status masih PENDING. Harap tunggu proses aktivasi 1x24 jam dari Admin Pusat.');
             }
           } else {
+            stopHeartbeat();
             alert('Status pengajuan Anda: ' + st + '. Hubungi Developer Pusat.');
-            localStorage.removeItem('ksm_pending_bengkel');
+            clearLocalAccountState();
             window.location.replace('./disclaimer.html');
           }
           return;
         }
 
-        // Mode AKTIF: perbarui banner notifikasi & cek apakah dinonaktifkan
+        // Mode AKTIF / NONAKTIF
         localStorage.setItem('ks_notif_pusat', notif);
         renderNotifPusat(notif);
 
-        if (st === 'NONAKTIF' || st === 'DITOLAK') {
-          alert('Status akun bengkel Anda saat ini: ' + st + '. Hubungi Developer Pusat.');
-          localStorage.removeItem('ks_session');
+        if (st === 'DITOLAK') {
+          stopHeartbeat();
+          alert('Akses bengkel Anda ditolak oleh Developer Pusat.');
+          clearLocalAccountState();
           window.location.replace('./disclaimer.html');
+          return;
+        }
+
+        if (st === 'NONAKTIF') {
+          const wasActive = !isSuspendedNonaktif;
+          isSuspendedNonaktif = true;
+          localStorage.setItem('ks_status_pusat', 'NONAKTIF');
+          renderHomeState();
+          if (isManualClick) {
+            alert('Status bengkel Anda masih NONAKTIF. Seluruh menu homescreen terkunci hingga diaktifkan kembali oleh Admin Pusat.');
+          } else if (wasActive) {
+            alert('Perhatian: Akun bengkel Anda sedang dinonaktifkan oleh Admin Pusat. Seluruh menu terkunci sementara.');
+          }
+          return;
+        }
+
+        if (st === 'AKTIF') {
+          const wasSuspended = isSuspendedNonaktif;
+          isSuspendedNonaktif = false;
+          localStorage.setItem('ks_status_pusat', 'AKTIF');
+          renderHomeState();
+          if (wasSuspended) {
+            alert('Akun bengkel Anda sudah AKTIF kembali. Semua fitur homescreen kini dapat digunakan.');
+          }
         }
       } catch (err) {
         if (isManualClick) {
           alert('Gagal memeriksa status: ' + err.message);
         }
       } finally {
-        if (isPendingMode) {
-          btnCheckPending.disabled = false;
-          btnCheckPending.textContent = 'Cek Status';
-        }
+        isSyncing = false;
+        btnCheckStatus.disabled = false;
+        btnCheckStatus.textContent = 'Cek Status';
       }
     }
 
-    btnCheckPending.addEventListener('click', () => syncPusatStatus(true));
+    btnCheckStatus.addEventListener('click', () => syncPusatStatus(true));
     syncPusatStatus(false);
-
-    let savedVersion = localStorage.getItem('ks_app_version');
-    if (!savedVersion) {
-      savedVersion = PAGE_VERSION;
-      localStorage.setItem('ks_app_version', savedVersion);
-    }
-
-    const urlParams = new URLSearchParams(window.location.search);
-    const currentUrlVer = urlParams.get('v');
-    if (compareVersion(savedVersion, PAGE_VERSION) > 0 && currentUrlVer !== savedVersion) {
-      window.location.replace('./homescreen.html?v=' + encodeURIComponent(savedVersion));
-    }
-
-    if (currentUrlVer) {
-      fetch('./homescreen.html', { cache: 'reload' }).catch(() => {});
-      fetch('./disclaimer.html', { cache: 'reload' }).catch(() => {});
-    }
-
-    document.getElementById('appVersion').textContent = 'v' + savedVersion;
-
-    // Tahan slot aktif baru sampai tombol Update ditekan (hanya di mode aktif)
-    if (isActiveMode) {
-      document.querySelectorAll('[data-release]').forEach((el) => {
-        const releaseVer = el.getAttribute('data-release');
-        if (compareVersion(releaseVer, savedVersion) > 0) {
-          el.classList.remove('active');
-          el.classList.add('locked');
-          el.disabled = true;
-          const lbl = el.querySelector('.slot-label');
-          if (lbl) lbl.textContent = 'Not Available';
-        }
-      });
-    }
+    startHeartbeat();
 
     const ENABLE_UPDATE_CHECK = false;
     const btnUpdate = document.getElementById('btnUpdate');
     let latestRemoteVersion = null;
 
     async function checkAppUpdate() {
-      if (!ENABLE_UPDATE_CHECK || isPendingMode) {
+      if (!ENABLE_UPDATE_CHECK || isPendingMode || isSuspendedNonaktif) {
         btnUpdate.style.display = 'none';
         return;
       }
@@ -928,19 +1121,21 @@
       }
     });
 
-    // Buka halaman Histori Service (diblokir total saat mode PENDING)
+    // Buka halaman Histori Service (diblokir total saat mode PENDING atau NONAKTIF)
     const btnHistoriService = document.getElementById('btnHistoriService');
     if (btnHistoriService) {
       btnHistoriService.addEventListener('click', () => {
-        if (isPendingMode || btnHistoriService.disabled) return;
+        if (isPendingMode || isSuspendedNonaktif || btnHistoriService.disabled) return;
         window.location.href = './screenbtnhistoriservice.html';
       });
     }
 
     // Keluar akun aplikasi
     document.getElementById('btnLogout').addEventListener('click', () => {
+      stopHeartbeat();
       localStorage.removeItem('ks_session');
       localStorage.removeItem('ksm_pending_bengkel');
+      localStorage.removeItem('ks_status_pusat');
       window.location.replace('./disclaimer.html');
     });
   </script>
