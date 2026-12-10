@@ -1101,7 +1101,7 @@
       </div>
 
       <div class="history-list" id="historyList">
-        <div class="empty-state">Menghubungkan ke Google Sheets...</div>
+        <div class="empty-state">Menghubungkan ke Data_Base Server...</div>
       </div>
     </section>
 
@@ -1783,11 +1783,11 @@
 
     async function loadHistoriservice(successNotice) {
       if (typeof APP_CONFIG === 'undefined' || !APP_CONFIG.API_URL) {
-        setBanner('Konfigurasi API_URL di config.js tidak ditemukan.', 'error');
+        setBanner('Konfigurasi KONEKSI_SERVER di config.js tidak ditemukan.', 'error');
         return;
       }
 
-      showLoading('Memuat Data Histori', 'Mengambil data dari sheet historiservice...');
+      showLoading('Memuat Data Histori', 'Mengambil data dari Server historiservice...');
       setBanner('', '');
 
       try {
@@ -1821,7 +1821,7 @@
         if (successNotice) {
           setBanner(successNotice, 'success');
         } else if (res.created_now) {
-          setBanner('Sheet "historiservice" berhasil dibuat otomatis di file Google Sheets Anda.', 'success');
+          setBanner('Data "historiservice" berhasil dibuat otomatis di file Data_Base Server Anda.', 'success');
         } else {
           setBanner('', '');
         }
@@ -1829,7 +1829,7 @@
         setBanner('Gagal memuat data: ' + err.message, 'error');
         historyList.innerHTML =
           '<div class="empty-state">' +
-            '<strong>Gagal terhubung ke Google Sheets.</strong>' +
+            '<strong>Gagal terhubung ke Data_Base Server.</strong>' +
             '<span>Buka ulang halaman ini untuk mencoba memuat data kembali.</span>' +
           '</div>';
       } finally {
