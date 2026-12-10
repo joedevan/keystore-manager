@@ -77,9 +77,42 @@
     @keyframes pulseGlow { 0%, 100% { filter: drop-shadow(0 0 14px rgba(56, 189, 248, 0.3)); } 50% { filter: drop-shadow(0 0 24px rgba(56, 189, 248, 0.6)); } }
     @keyframes loadBar { 0% { width: 0%; } 60% { width: 75%; } 100% { width: 100%; } }
     @keyframes spin { to { transform: rotate(360deg); } }
-    @keyframes bouncePointer {
+    @keyframes arrowPointTopRight {
       0%, 100% { transform: translate(0, 0); }
-      50% { transform: translate(4px, -6px); }
+      50% { transform: translate(6px, -8px); }
+    }
+
+    /* === PENUNJUK PANAH POJOK KANAN ATAS (TRANSPARAN / NON-TOMBOL) === */
+    .top-pointer {
+      position: fixed;
+      top: 6px;
+      right: 10px;
+      display: none;
+      flex-direction: column;
+      align-items: flex-end;
+      pointer-events: none;
+      z-index: 10000;
+      animation: arrowPointTopRight 1.1s ease-in-out infinite;
+    }
+
+    .top-pointer.show {
+      display: flex;
+    }
+
+    .top-pointer svg {
+      width: 46px;
+      height: 46px;
+      filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.85));
+    }
+
+    .top-pointer-label {
+      margin-top: -4px;
+      margin-right: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #FACC15;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95);
+      letter-spacing: 0.2px;
     }
 
     /* === MODAL GERBANG INSTALASI ANDROID === */
@@ -89,37 +122,15 @@
       right: 0;
       bottom: 0;
       left: 0;
-      background: rgba(5, 12, 24, 0.88);
+      background: rgba(5, 12, 24, 0.9);
       display: none;
       justify-content: center;
       align-items: center;
-      padding: 16px;
+      padding: 64px 16px 16px;
       z-index: 9999;
     }
 
     .gate-overlay.show {
-      display: flex;
-    }
-
-    .top-pointer {
-      position: fixed;
-      top: 10px;
-      right: 12px;
-      display: none;
-      align-items: center;
-      gap: 6px;
-      background: rgba(239, 68, 68, 0.92);
-      color: #FFFFFF;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 6px 10px;
-      border-radius: 99px;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
-      animation: bouncePointer 1.2s ease-in-out infinite;
-      z-index: 10000;
-    }
-
-    .top-pointer.show {
       display: flex;
     }
 
@@ -136,9 +147,9 @@
     }
 
     .gate-icon {
-      width: 62px;
-      height: 62px;
-      margin: 0 auto 12px;
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 10px;
     }
 
     .gate-icon img {
@@ -182,9 +193,33 @@
       color: #38BDF8;
     }
 
-    .gate-desc .hl-red {
-      color: #F87171;
+    .gate-desc .hl-warn {
+      color: #FACC15;
       font-weight: 700;
+    }
+
+    .waiting-pill {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(250, 204, 21, 0.1);
+      border: 1px dashed rgba(250, 204, 21, 0.45);
+      color: #FDE047;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .waiting-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #FACC15;
+      flex-shrink: 0;
+      animation: pulseGlow 1.2s ease-in-out infinite;
     }
 
     .gate-note {
@@ -228,9 +263,21 @@
       cursor: pointer;
     }
 
+    .gate-btn-link {
+      margin-top: 12px;
+      background: none;
+      border: none;
+      color: #94A3B8;
+      font-size: 11.5px;
+      text-decoration: underline;
+      cursor: pointer;
+      padding: 4px;
+    }
+
     .gate-btn-secondary:active,
-    .gate-btn:active {
-      opacity: 0.85;
+    .gate-btn:active,
+    .gate-btn-link:active {
+      opacity: 0.8;
     }
 
     .gate-step {
@@ -275,31 +322,58 @@
       color: #7DD3FC;
     }
 
-    /* Success State */
+    /* Success & Already Installed States */
     .success-check {
-      width: 56px;
-      height: 56px;
+      width: 54px;
+      height: 54px;
       border-radius: 50%;
       background: rgba(34, 197, 94, 0.16);
       border: 2px solid #4ADE80;
       color: #4ADE80;
-      font-size: 28px;
+      font-size: 26px;
       font-weight: 700;
       display: flex;
       justify-content: center;
       align-items: center;
-      margin: 0 auto 14px;
+      margin: 0 auto 12px;
+    }
+
+    .warn-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: rgba(250, 204, 21, 0.14);
+      border: 2px solid #FACC15;
+      color: #FACC15;
+      font-size: 26px;
+      font-weight: 700;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 0 auto 12px;
     }
 
     .success-text {
-      font-size: 13.5px;
+      font-size: 13px;
       line-height: 1.6;
       color: #E2E8F0;
       background: rgba(34, 197, 94, 0.08);
       border: 1px solid rgba(74, 222, 128, 0.3);
       border-radius: 12px;
-      padding: 14px;
+      padding: 13px;
       margin-bottom: 14px;
+    }
+
+    .warn-text {
+      font-size: 13px;
+      line-height: 1.6;
+      color: #FEF08A;
+      background: rgba(250, 204, 21, 0.08);
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      border-radius: 12px;
+      padding: 13px;
+      margin-bottom: 14px;
+      text-align: left;
     }
 
     .close-hint {
@@ -327,25 +401,49 @@
     <span class="version-text" id="appVersion">v1.0.0</span>
   </div>
 
-  <!-- Panah Penunjuk Menu Pojok Kanan Atas (Khusus Jalur 1 / Cadangan) -->
-  <div class="top-pointer" id="topPointer">Klik Titik 3 / Logo Merah di Sini &#8599;</div>
+  <!-- Panah Penunjuk Pojok Kanan Atas (Transparan, Kuning Kontras, Non-Tombol) -->
+  <div class="top-pointer" id="topPointer">
+    <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <path d="M10 38L37 11" stroke="#FACC15" stroke-width="5.5" stroke-linecap="round"/>
+      <path d="M19 10H38V29" stroke="#FACC15" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <span class="top-pointer-label">Klik pojok kanan atas</span>
+  </div>
 
   <!-- Modal Gerbang Instalasi Android -->
   <div class="gate-overlay" id="installGateModal">
     <div class="gate-card">
 
-      <!-- JALUR 1: Android < 10 ATAU Chrome < 120 (Mode Pintasan) -->
+      <!-- PERINGATAN LOGO SUDAH ADA (ANTI SHORTCUT GANDA) -->
+      <div class="gate-step" id="stepAlreadyInstalled">
+        <div class="warn-icon">!</div>
+        <h2 class="gate-title">Logo Aplikasi Sudah Ada</h2>
+        <div class="warn-text">
+          Aplikasi <strong>KeyStore Manager</strong> sebelumnya sudah pernah dipasang di HP ini.<br><br>
+          Jangan klik <strong>"Tambahkan ke layar utama"</strong> lagi agar logo tidak ganda. Silakan tutup layar Chrome ini, lalu langsung buka ikon <strong>KeyStore Manager</strong> di layar utama HP Anda.
+        </div>
+        <button type="button" class="gate-btn-secondary" id="btnTutupSudahAda">Tutup Layar Ini</button>
+        <div class="close-hint" id="closeHintAlready">
+          Silakan tekan tombol Home / tutup tab Chrome ini, lalu buka logo KeyStore Manager di layar utama HP Anda.
+        </div>
+        <button type="button" class="gate-btn-link" id="btnPasangUlang">
+          Logo sudah saya hapus? Pasang ulang
+        </button>
+      </div>
+
+      <!-- JALUR 1: Android < 10 ATAU Chrome < 120 (Mode Pintasan - Tanpa Tombol Lewati) -->
       <div class="gate-step" id="stepLegacy">
         <div class="gate-icon"><img src="./icons/icon-192.png" alt="Logo KSM"></div>
         <div class="gate-badge" id="badgeLegacy">Mode Pintasan Android</div>
         <h2 class="gate-title">Install KeyStore Manager</h2>
         <div class="gate-desc">
-          Untuk melanjutkan ke sesi registrasi, harap install dulu aplikasi <strong>KeyStore Manager</strong> dengan cara mengklik <strong>titik 3</strong> atau <span class="hl-red">logo Rumah warna merah</span> di posisi sebelah kanan paling atas ujung, lalu pilih paling bawah tulisan <strong>"Tambahkan ke layar utama"</strong>.<br><br>
-          Jika sudah, tunggu proses aplikasi berlangsung.
+          Untuk melanjutkan ke sesi registrasi, harap install dulu aplikasi <strong>KeyStore Manager</strong> dengan cara mengklik <strong>titik 3</strong> atau <span class="hl-warn">logo Rumah warna merah</span> yang ditunjuk panah di pojok kanan paling atas, lalu pilih paling bawah tulisan <strong>"Tambahkan ke layar utama"</strong>.<br><br>
+          Jika sudah memilih <strong>Tambahkan</strong>, tunggu proses aplikasi berlangsung otomatis.
         </div>
-        <button type="button" class="gate-btn-secondary" id="btnSudahTambahkan">
-          Saya Sudah Klik "Tambahkan ke layar utama"
-        </button>
+        <div class="waiting-pill">
+          <span class="waiting-dot"></span>
+          <span>Menunggu proses "Tambahkan ke layar utama"...</span>
+        </div>
       </div>
 
       <!-- JALUR 2: Android >= 10 DAN Chrome >= 120 (Mode Install WebAPK) -->
@@ -360,16 +458,17 @@
         <button type="button" class="gate-btn" id="btnInstallAplikasi" disabled>
           Menyiapkan Instalasi...
         </button>
-        <button type="button" class="gate-btn-secondary" id="btnModernFallbackDone" style="display:none; margin-top:10px;">
-          Saya Sudah Install Lewat Menu Chrome
-        </button>
+        <div class="waiting-pill" id="modernFallbackWait" style="display:none; margin-top:10px;">
+          <span class="waiting-dot"></span>
+          <span>Menunggu proses instalasi dari menu Chrome...</span>
+        </div>
       </div>
 
       <!-- STEP LOADING INSTALASI -->
       <div class="gate-step" id="stepLoading">
         <div class="gate-spinner"></div>
         <h2 class="gate-title">Menginstall Aplikasi...</h2>
-        <p style="font-size:12.5px; color:#CBD5E1; line-height:1.5;" id="loadingDesc">
+        <p style="font-size:12.5px; color:#CBD5E1; line-height:1.5;">
           Mohon tunggu, sedang memproses penginstalan KeyStore Manager ke layar utama HP Anda.
         </p>
         <div class="gate-progress-wrap">
@@ -389,6 +488,9 @@
         <div class="close-hint" id="closeHint">
           Silakan tekan tombol Home / tutup tab Chrome ini secara manual, lalu klik ikon KeyStore Manager di layar utama HP Anda.
         </div>
+        <button type="button" class="gate-btn-link" id="btnUlangiPanduan">
+          Logo belum muncul di Home? Ulangi panduan
+        </button>
       </div>
 
     </div>
@@ -412,11 +514,21 @@
       document.getElementById('appVersion').textContent = 'v' + APP_CONFIG.APP_VERSION;
     }
 
-    // Tangkap event beforeinstallprompt & appinstalled sedini mungkin (untuk Jalur 2)
+    // State Gerbang Instalasi
     let deferredPrompt = null;
     let modernInstallAccepted = false;
     let modernInstalledEventFired = false;
     let activeMode = '';
+    let detectedInfo = null;
+
+    let loadingTimer = null;
+    let loadingFinished = false;
+
+    let focusWatchBound = false;
+    let focusWatchActive = false;
+    let focusArmed = false;
+    let focusLeftAt = 0;
+    let modernBtnBound = false;
 
     window.addEventListener('beforeinstallprompt', function (e) {
       e.preventDefault();
@@ -428,6 +540,7 @@
 
     window.addEventListener('appinstalled', function () {
       modernInstalledEventFired = true;
+      localStorage.setItem('ksm_shortcut_created', 'true');
       if (activeMode === 'modern' && modernInstallAccepted) {
         finishInstallToSuccess();
       }
@@ -468,18 +581,18 @@
       modal.classList.add('show');
     }
 
-    let loadingTimer = null;
-    let loadingFinished = false;
-
     function startInstallLoading(durationMs) {
       if (loadingTimer || loadingFinished) return;
+      focusWatchActive = false;
       document.getElementById('topPointer').classList.remove('show');
       showGateStep('stepLoading');
 
       const fillEl = document.getElementById('gateProgressFill');
       const pctEl = document.getElementById('gatePercent');
-      const startTime = Date.now();
+      fillEl.style.width = '0%';
+      pctEl.textContent = '0%';
 
+      const startTime = Date.now();
       loadingTimer = setInterval(function () {
         const elapsed = Date.now() - startTime;
         const pct = Math.min(100, Math.round((elapsed / durationMs) * 100));
@@ -495,24 +608,66 @@
     function finishInstallToSuccess() {
       if (loadingFinished) return;
       loadingFinished = true;
+      focusWatchActive = false;
       if (loadingTimer) {
         clearInterval(loadingTimer);
         loadingTimer = null;
       }
+      localStorage.setItem('ksm_shortcut_created', 'true');
       document.getElementById('gateProgressFill').style.width = '100%';
       document.getElementById('gatePercent').textContent = '100%';
       document.getElementById('topPointer').classList.remove('show');
       showGateStep('stepSuccess');
     }
 
+    function armFocusWatch() {
+      focusWatchActive = true;
+      focusArmed = false;
+      focusLeftAt = 0;
+      setTimeout(function () {
+        if (focusWatchActive) focusArmed = true;
+      }, 900);
+
+      if (focusWatchBound) return;
+      focusWatchBound = true;
+
+      function tandaiKeluarFokus() {
+        if (!focusWatchActive || !focusArmed || loadingTimer || loadingFinished) return;
+        focusLeftAt = Date.now();
+      }
+
+      function cekKembaliFokus() {
+        if (!focusWatchActive || !focusArmed || !focusLeftAt || loadingTimer || loadingFinished) return;
+        const durasi = Date.now() - focusLeftAt;
+        focusLeftAt = 0;
+        // Minimal 1 detik di luar fokus (dialog Tambahkan ke layar utama Chrome)
+        if (durasi >= 1000) {
+          startInstallLoading(5000);
+        }
+      }
+
+      window.addEventListener('blur', tandaiKeluarFokus);
+      window.addEventListener('focus', cekKembaliFokus);
+      document.addEventListener('visibilitychange', function () {
+        if (document.hidden) {
+          tandaiKeluarFokus();
+        } else {
+          cekKembaliFokus();
+        }
+      });
+    }
+
     function enableModernInstallButton() {
       const btn = document.getElementById('btnInstallAplikasi');
       const note = document.getElementById('modernNote');
-      const fbBtn = document.getElementById('btnModernFallbackDone');
+      const fbWait = document.getElementById('modernFallbackWait');
+      btn.style.display = 'block';
       btn.disabled = false;
       btn.textContent = 'Install Aplikasi';
       note.classList.remove('show');
-      fbBtn.style.display = 'none';
+      fbWait.style.display = 'none';
+      focusWatchActive = false;
+      document.getElementById('topPointer').classList.remove('show');
     }
 
     function detectAndroidAndChrome(callback) {
@@ -574,6 +729,20 @@
       }
     }
 
+    function mulaiGerbangSesuaiPerangkat(info) {
+      loadingFinished = false;
+      loadingTimer = null;
+      modernInstallAccepted = false;
+      document.getElementById('closeHint').classList.remove('show');
+      document.getElementById('closeHintAlready').classList.remove('show');
+
+      if (info.androidMajor >= 10 && info.chromeMajor >= 120) {
+        jalankanJalurModern(info);
+      } else {
+        jalankanJalurLegacy(info);
+      }
+    }
+
     function jalankanJalurLegacy(info) {
       activeMode = 'legacy';
       unregisterAllSW();
@@ -582,45 +751,12 @@
         'Android ' + info.androidStr + ' • Chrome ' + info.chromeMajor;
       document.getElementById('topPointer').classList.add('show');
       showGateStep('stepLegacy');
-
-      // Deteksi saat user kembali dari dialog "Tambahkan ke layar utama"
-      let armed = false;
-      let leftAt = 0;
-      setTimeout(function () { armed = true; }, 800);
-
-      function tandaiKeluarFokus() {
-        if (!armed || loadingTimer || loadingFinished) return;
-        leftAt = Date.now();
-      }
-
-      function cekKembaliFokus() {
-        if (!armed || !leftAt || loadingTimer || loadingFinished) return;
-        const durasi = Date.now() - leftAt;
-        leftAt = 0;
-        if (durasi >= 500) {
-          startInstallLoading(5000);
-        }
-      }
-
-      window.addEventListener('blur', tandaiKeluarFokus);
-      window.addEventListener('focus', cekKembaliFokus);
-      document.addEventListener('visibilitychange', function () {
-        if (document.hidden) {
-          tandaiKeluarFokus();
-        } else {
-          cekKembaliFokus();
-        }
-      });
-
-      document.getElementById('btnSudahTambahkan').addEventListener('click', function () {
-        startInstallLoading(5000);
-      });
+      armFocusWatch();
     }
 
     function jalankanJalurModern(info) {
       activeMode = 'modern';
 
-      // Daftar SW minimalis agar Chrome Android 10+ & Chrome 120+ memicu beforeinstallprompt
       if ('serviceWorker' in navigator) {
         navigator.serviceWorker.register('./sw.js').catch(function () {});
       }
@@ -632,66 +768,99 @@
       if (deferredPrompt) {
         enableModernInstallButton();
       } else {
-        // Jika dalam 4 detik Chrome tidak mengirim sinyal (misal WebAPK sudah terinstal atau bukan Chrome)
+        const btn = document.getElementById('btnInstallAplikasi');
+        btn.style.display = 'block';
+        btn.disabled = true;
+        btn.textContent = 'Menyiapkan Instalasi...';
+
         setTimeout(function () {
-          if (deferredPrompt || modernInstallAccepted || loadingFinished) return;
-          const btn = document.getElementById('btnInstallAplikasi');
+          if (deferredPrompt || modernInstallAccepted || loadingFinished || activeMode !== 'modern') return;
           const note = document.getElementById('modernNote');
           const desc = document.getElementById('modernDesc');
-          const fbBtn = document.getElementById('btnModernFallbackDone');
+          const fbWait = document.getElementById('modernFallbackWait');
 
           btn.style.display = 'none';
           document.getElementById('topPointer').classList.add('show');
           desc.innerHTML =
             'Jika aplikasi <strong>KeyStore Manager</strong> belum terpasang, klik <strong>titik 3 di pojok kanan atas</strong> lalu pilih <strong>"Instal aplikasi"</strong> atau <strong>"Tambahkan ke layar utama"</strong>.';
           note.textContent =
-            'Catatan: Jika aplikasi sudah pernah terinstal sebelumnya, silakan langsung tutup Chrome dan buka ikon KeyStore Manager di Home HP Anda.';
+            'Catatan: Jika logo KeyStore Manager sudah ada di Home HP, langsung tutup Chrome ini dan buka logonya agar tidak ganda.';
           note.classList.add('show');
-          fbBtn.style.display = 'block';
+          fbWait.style.display = 'flex';
+          armFocusWatch();
         }, 4000);
       }
 
-      document.getElementById('btnInstallAplikasi').addEventListener('click', function () {
-        if (!deferredPrompt) return;
-        const note = document.getElementById('modernNote');
-        note.classList.remove('show');
+      if (!modernBtnBound) {
+        modernBtnBound = true;
+        document.getElementById('btnInstallAplikasi').addEventListener('click', function () {
+          if (!deferredPrompt) return;
+          const note = document.getElementById('modernNote');
+          note.classList.remove('show');
 
-        deferredPrompt.prompt();
-        deferredPrompt.userChoice.then(function (choiceResult) {
-          if (choiceResult && choiceResult.outcome === 'accepted') {
-            modernInstallAccepted = true;
-            deferredPrompt = null;
-            startInstallLoading(6000);
-            if (modernInstalledEventFired) {
-              finishInstallToSuccess();
+          deferredPrompt.prompt();
+          deferredPrompt.userChoice.then(function (choiceResult) {
+            if (choiceResult && choiceResult.outcome === 'accepted') {
+              modernInstallAccepted = true;
+              deferredPrompt = null;
+              startInstallLoading(6000);
+              if (modernInstalledEventFired) {
+                finishInstallToSuccess();
+              }
+            } else {
+              // Chrome hanya mengizinkan 1x prompt per muat halaman; arahkan ulang jika batal
+              deferredPrompt = null;
+              const btn = document.getElementById('btnInstallAplikasi');
+              btn.style.display = 'none';
+              document.getElementById('topPointer').classList.add('show');
+              note.textContent = 'Instalasi dibatalkan. Silakan muat ulang halaman atau klik titik 3 di pojok kanan atas lalu pilih Instal aplikasi.';
+              note.classList.add('show');
+              document.getElementById('modernFallbackWait').style.display = 'flex';
+              armFocusWatch();
             }
-          } else {
-            note.textContent = 'Instalasi dibatalkan. Silakan tekan tombol "Install Aplikasi" lagi untuk melanjutkan.';
+          }).catch(function () {
+            note.textContent = 'Gagal memanggil dialog otomatis. Silakan klik titik 3 di pojok kanan atas lalu pilih Instal aplikasi.';
             note.classList.add('show');
-          }
-        }).catch(function () {
-          note.textContent = 'Gagal memanggil dialog otomatis. Silakan klik titik 3 di pojok kanan atas lalu pilih Instal aplikasi.';
-          note.classList.add('show');
+          });
         });
-      });
-
-      document.getElementById('btnModernFallbackDone').addEventListener('click', function () {
-        startInstallLoading(5000);
-      });
+      }
     }
 
+    // Tombol-tombol aksi
     document.getElementById('btnTutupLayar').addEventListener('click', function () {
       window.close();
       document.getElementById('closeHint').classList.add('show');
+    });
+
+    document.getElementById('btnTutupSudahAda').addEventListener('click', function () {
+      window.close();
+      document.getElementById('closeHintAlready').classList.add('show');
+    });
+
+    document.getElementById('btnPasangUlang').addEventListener('click', function () {
+      localStorage.removeItem('ksm_shortcut_created');
+      if (detectedInfo) {
+        mulaiGerbangSesuaiPerangkat(detectedInfo);
+      }
+    });
+
+    document.getElementById('btnUlangiPanduan').addEventListener('click', function () {
+      localStorage.removeItem('ksm_shortcut_created');
+      if (detectedInfo) {
+        mulaiGerbangSesuaiPerangkat(detectedInfo);
+      }
     });
 
     // === ROUTER UTAMA ===
     const isStandalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches)
       || window.navigator.standalone === true;
 
-    // Jika dibuka lewat Pintasan/WebAPK (layar penuh) ATAU user sudah punya sesi/pending -> jalan normal
+    // Jika dibuka dari ikon Pintasan/WebAPK -> tandai sudah terpasang & lanjut normal
+    if (isStandalone) {
+      localStorage.setItem('ksm_shortcut_created', 'true');
+    }
+
     if (isStandalone || hasSession || hasPending) {
-      // Tetap lepas SW di perangkat lama agar aman
       detectAndroidAndChrome(function (info) {
         if (info.isAndroid && (info.androidMajor < 10 || info.chromeMajor < 120)) {
           unregisterAllSW();
@@ -699,25 +868,30 @@
       });
       setTimeout(redirectNormal, 5000);
     } else {
-      // Dibuka dari link WA di browser -> cek Android & Chrome
       detectAndroidAndChrome(function (info) {
+        detectedInfo = info;
+
         if (!info.isAndroid) {
-          // Bukan HP Android (misal tes di browser PC) -> lanjut normal
           unregisterAllSW();
           setTimeout(redirectNormal, 5000);
           return;
         }
 
-        // Bersihkan URL ?key=/?ref= setelah disimpan ke localStorage agar pintasan bersih mengarah ke index.html
         try {
           window.history.replaceState(null, '', './index.html');
         } catch (e) {}
 
-        if (info.androidMajor >= 10 && info.chromeMajor >= 120) {
-          jalankanJalurModern(info);
-        } else {
-          jalankanJalurLegacy(info);
+        // Cek apakah HP ini sebelumnya sudah pernah membuat pintasan/install
+        if (localStorage.getItem('ksm_shortcut_created') === 'true') {
+          if (info.androidMajor < 10 || info.chromeMajor < 120) {
+            unregisterAllSW();
+          }
+          document.getElementById('topPointer').classList.remove('show');
+          showGateStep('stepAlreadyInstalled');
+          return;
         }
+
+        mulaiGerbangSesuaiPerangkat(info);
       });
     }
   </script>
