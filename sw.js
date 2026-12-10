@@ -1,21 +1,13 @@
-const CACHE_NAME = 'keystore-manager-v2';
-
-self.addEventListener('install', (event) => {
+// Service Worker minimalis khusus pemicu Install WebAPK (Android 10+ & Chrome 120+)
+// Tanpa cache file HTML/CSS/JS agar tidak memicu masalah cache membandel
+self.addEventListener('install', function () {
   self.skipWaiting();
 });
 
-self.addEventListener('activate', (event) => {
-  event.waitUntil(
-    caches.keys()
-      .then((keys) => Promise.all(
-        keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key))
-      ))
-      .then(() => self.clients.claim())
-  );
+self.addEventListener('activate', function (event) {
+  event.waitUntil(self.clients.claim());
 });
 
-self.addEventListener('fetch', (event) => {
-  event.respondWith(
-    fetch(event.request).catch(() => caches.match(event.request))
-  );
+self.addEventListener('fetch', function () {
+  // Pass-through langsung ke jaringan
 });
