@@ -19,125 +19,36 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    html, body {
+    html {
       height: 100%;
     }
 
     body {
       background-color: #0B192C;
       background-image: radial-gradient(circle at top, #132C4E 0%, #0B192C 70%);
+      background-attachment: fixed;
       color: #F8FAFC;
       min-height: 100vh;
       min-height: 100dvh;
       display: flex;
       justify-content: center;
       overflow-x: hidden;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
     }
 
     .app-shell {
       width: 100%;
       max-width: 480px;
-      height: 100vh;
-      height: 100dvh;
-      padding: 12px 14px 10px;
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding: 12px 14px 18px;
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 10px;
     }
 
-    /* BAR STATUS PENDING / NONAKTIF DI PALING ATAS */
-    .status-topbar {
-      display: none;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 8px 11px;
-      border-radius: 12px;
-      flex-shrink: 0;
-    }
-
-    .status-topbar.is-pending {
-      background: linear-gradient(90deg, rgba(245, 158, 11, 0.24), rgba(217, 119, 6, 0.16));
-      border: 1px solid rgba(251, 191, 36, 0.58);
-    }
-
-    .status-topbar.is-nonaktif {
-      background: linear-gradient(90deg, rgba(239, 68, 68, 0.28), rgba(185, 28, 28, 0.18));
-      border: 1px solid rgba(248, 113, 113, 0.65);
-    }
-
-    .status-topbar-info {
-      min-width: 0;
-      flex: 1;
-    }
-
-    .status-topbar-title {
-      font-size: 11px;
-      font-weight: 800;
-      color: #FDE68A;
-      letter-spacing: 0.4px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .status-topbar.is-nonaktif .status-topbar-title {
-      color: #FECACA;
-    }
-
-    .status-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background-color: #FBBF24;
-      box-shadow: 0 0 8px #FBBF24;
-      flex-shrink: 0;
-    }
-
-    .status-topbar.is-nonaktif .status-dot {
-      background-color: #EF4444;
-      box-shadow: 0 0 8px #EF4444;
-    }
-
-    .status-topbar-sub {
-      font-size: 10px;
-      color: #FEF3C7;
-      opacity: 0.92;
-      margin-top: 2px;
-      line-height: 1.3;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .status-topbar.is-nonaktif .status-topbar-sub {
-      color: #FEE2E2;
-    }
-
-    .btn-check-status {
-      padding: 6px 10px;
-      border-radius: 8px;
-      border: 1px solid rgba(251, 191, 36, 0.6);
-      background: rgba(251, 191, 36, 0.2);
-      color: #FEF3C7;
-      font-size: 10.5px;
-      font-weight: 700;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .status-topbar.is-nonaktif .btn-check-status {
-      border-color: rgba(248, 113, 113, 0.65);
-      background: rgba(239, 68, 68, 0.22);
-      color: #FEE2E2;
-    }
-
-    .btn-check-status:disabled {
-      opacity: 0.55;
-      cursor: wait;
-    }
-
-    /* Header Atas */
+    /* Header Atas (Nama Aplikasi) */
     .topbar {
       display: flex;
       justify-content: space-between;
@@ -156,8 +67,8 @@
     }
 
     .brand-logo {
-      width: 32px;
-      height: 32px;
+      width: 30px;
+      height: 30px;
       object-fit: contain;
       flex-shrink: 0;
       filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.25));
@@ -252,33 +163,209 @@
       border-color: #38BDF8;
     }
 
-    /* Baris Info Akun Tipis */
-    .account-strip {
-      display: flex;
-      justify-content: space-between;
+    /* BAR STATUS PENDING / NONAKTIF */
+    .status-topbar {
+      display: none;
       align-items: center;
+      justify-content: space-between;
       gap: 8px;
-      padding: 7px 11px;
-      border-radius: 10px;
-      background: rgba(17, 34, 64, 0.72);
-      border: 1px solid rgba(125, 211, 252, 0.14);
-      font-size: 11px;
-      color: #CBD5E1;
+      padding: 8px 11px;
+      border-radius: 12px;
       flex-shrink: 0;
     }
 
-    .account-user {
-      font-weight: 700;
-      color: #38BDF8;
-      white-space: nowrap;
+    .status-topbar.is-pending {
+      background: linear-gradient(90deg, rgba(245, 158, 11, 0.24), rgba(217, 119, 6, 0.16));
+      border: 1px solid rgba(251, 191, 36, 0.58);
     }
 
-    .account-db {
-      color: #94A3B8;
+    .status-topbar.is-nonaktif {
+      background: linear-gradient(90deg, rgba(239, 68, 68, 0.28), rgba(185, 28, 28, 0.18));
+      border: 1px solid rgba(248, 113, 113, 0.65);
+    }
+
+    .status-topbar-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .status-topbar-title {
+      font-size: 11px;
+      font-weight: 800;
+      color: #FDE68A;
+      letter-spacing: 0.4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .status-topbar.is-nonaktif .status-topbar-title {
+      color: #FECACA;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: #FBBF24;
+      box-shadow: 0 0 8px #FBBF24;
+      flex-shrink: 0;
+    }
+
+    .status-topbar.is-nonaktif .status-dot {
+      background-color: #EF4444;
+      box-shadow: 0 0 8px #EF4444;
+    }
+
+    .status-topbar-sub {
+      font-size: 10px;
+      color: #FEF3C7;
+      opacity: 0.92;
+      margin-top: 2px;
+      line-height: 1.3;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      text-align: right;
+    }
+
+    .status-topbar.is-nonaktif .status-topbar-sub {
+      color: #FEE2E2;
+    }
+
+    .btn-check-status {
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(251, 191, 36, 0.6);
+      background: rgba(251, 191, 36, 0.2);
+      color: #FEF3C7;
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .status-topbar.is-nonaktif .btn-check-status {
+      border-color: rgba(248, 113, 113, 0.65);
+      background: rgba(239, 68, 68, 0.22);
+      color: #FEE2E2;
+    }
+
+    .btn-check-status:disabled {
+      opacity: 0.55;
+      cursor: wait;
+    }
+
+    /* WADAH PROFIL BENGKEL (LOGO, NAMA, OWNER, WA, ALAMAT, MAPS) */
+    .profile-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 11px 12px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(17, 34, 64, 0.94), rgba(11, 25, 44, 0.9));
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.24);
+      flex-shrink: 0;
+    }
+
+    .profile-logo-wrap {
+      width: 62px;
+      height: 62px;
+      border-radius: 13px;
+      background: #0B192C;
+      border: 1.5px solid rgba(56, 189, 248, 0.42);
+      overflow: hidden;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .profile-logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .profile-info {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .profile-name {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #F8FAFC;
+      line-height: 1.25;
+      word-break: break-word;
+    }
+
+    .profile-meta {
+      font-size: 11px;
+      color: #CBD5E1;
+      line-height: 1.35;
+      word-break: break-word;
+    }
+
+    .profile-meta strong {
+      color: #7DD3FC;
+      font-weight: 700;
+    }
+
+    .profile-address {
+      font-size: 10.8px;
+      color: #94A3B8;
+      line-height: 1.35;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      word-break: break-word;
+    }
+
+    .profile-tags {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 3px;
+    }
+
+    .profile-id-chip {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 9.8px;
+      font-weight: 700;
+      color: #7DD3FC;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 6px;
+      padding: 2px 6px;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .profile-maps-link {
+      display: none;
+      align-items: center;
+      gap: 3px;
+      font-size: 10px;
+      font-weight: 700;
+      color: #86EFAC;
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.36);
+      border-radius: 6px;
+      padding: 2px 7px;
+      text-decoration: none;
+    }
+
+    .profile-maps-link:active {
+      opacity: 0.8;
     }
 
     /* Banner Notifikasi Pusat */
@@ -313,39 +400,38 @@
     /* Judul HOME MENU */
     .menu-heading {
       text-align: center;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 800;
-      letter-spacing: 1.4px;
-      color: #E2E8F0;
+      letter-spacing: 1.5px;
+      color: #CBD5E1;
       text-transform: uppercase;
+      margin-top: 2px;
       flex-shrink: 0;
     }
 
-    /* Grid 3 x 4 */
+    /* Grid 3 x 4 (Tinggi Proporsional & Nyaman Di-Scroll) */
     .menu-grid {
-      flex: 1;
-      min-height: 0;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      grid-template-rows: repeat(4, 1fr);
-      row-gap: 12px;
-      column-gap: 12px;
-      padding: 4px;
+      grid-auto-rows: minmax(94px, 1fr);
+      row-gap: 11px;
+      column-gap: 11px;
+      padding: 2px 2px 6px;
     }
 
     .menu-slot {
       position: relative;
       width: 100%;
-      height: 100%;
-      min-height: 0;
+      aspect-ratio: 1 / 0.96;
+      min-height: 92px;
       border-radius: 14px;
-      padding: 6px 6px 7px;
+      padding: 8px 6px 7px;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
       text-align: center;
-      gap: 4px;
+      gap: 5px;
       overflow: hidden;
       transition: transform 0.12s, border-color 0.2s;
     }
@@ -452,18 +538,17 @@
     }
 
     .slot-logo {
-      flex: 1;
-      min-height: 0;
-      width: 100%;
-      height: 100%;
+      width: 50px;
+      height: 50px;
       object-fit: contain;
       display: block;
       filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.35));
     }
 
     .app-footer {
+      margin-top: auto;
       text-align: center;
-      padding-top: 6px;
+      padding-top: 8px;
       border-top: 1px solid rgba(148, 163, 184, 0.12);
       font-size: 10.5px;
       color: #64748B;
@@ -472,36 +557,12 @@
       justify-content: space-between;
       align-items: center;
     }
-
-    @media (max-height: 560px) {
-      .app-shell {
-        height: auto;
-        min-height: 100dvh;
-      }
-      .menu-grid {
-        grid-template-rows: repeat(4, 82px);
-      }
-    }
   </style>
 </head>
 <body>
 
   <div class="app-shell">
-    <!-- BAR STATUS PENDING / NONAKTIF DI PALING ATAS -->
-    <div class="status-topbar" id="statusTopbar">
-      <div class="status-topbar-info">
-        <div class="status-topbar-title">
-          <span class="status-dot"></span>
-          <span id="statusTitleText">STATUS: PENDING</span>
-        </div>
-        <div class="status-topbar-sub" id="statusSubText">
-          Semua fitur nonaktif sementara sampai diaktifkan Admin Pusat.
-        </div>
-      </div>
-      <button type="button" class="btn-check-status" id="btnCheckStatus">Cek Status</button>
-    </div>
-
-    <!-- HEADER -->
+    <!-- 1. HEADER NAMA APLIKASI -->
     <header class="topbar">
       <div class="brand-group">
         <img src="./icons/icon-192.png" alt="Logo" class="brand-logo">
@@ -523,22 +584,46 @@
       </div>
     </header>
 
-    <!-- INFO AKUN RINGKAS -->
-    <div class="account-strip">
-      <span class="account-user" id="valUser">-</span>
-      <span class="account-db" id="valFile">-</span>
+    <!-- 2. BAR STATUS PENDING / NONAKTIF -->
+    <div class="status-topbar" id="statusTopbar">
+      <div class="status-topbar-info">
+        <div class="status-topbar-title">
+          <span class="status-dot"></span>
+          <span id="statusTitleText">STATUS: PENDING</span>
+        </div>
+        <div class="status-topbar-sub" id="statusSubText">
+          Semua fitur nonaktif sementara sampai diaktifkan Admin Pusat.
+        </div>
+      </div>
+      <button type="button" class="btn-check-status" id="btnCheckStatus">Cek Status</button>
     </div>
 
-    <!-- NOTIFIKASI DARI DEVELOPER PUSAT -->
+    <!-- 3. WADAH PROFIL BENGKEL -->
+    <section class="profile-card" id="profileCard">
+      <div class="profile-logo-wrap">
+        <img id="profLogo" src="./icons/icon-192.png" alt="Logo Bengkel">
+      </div>
+      <div class="profile-info">
+        <div class="profile-name" id="profNama">-</div>
+        <div class="profile-meta" id="profOwnerWa">Owner: <strong>-</strong></div>
+        <div class="profile-address" id="profAlamat">Alamat belum diisi</div>
+        <div class="profile-tags">
+          <span class="profile-id-chip" id="profIdKey">ID: -</span>
+          <a href="#" target="_blank" rel="noopener" class="profile-maps-link" id="profMapsLink">Lihat Maps</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. NOTIFIKASI DARI DEVELOPER PUSAT -->
     <div class="notif-banner" id="notifBanner">
       <div class="notif-text" id="notifText"></div>
       <button type="button" class="notif-close" id="btnCloseNotif" aria-label="Tutup notifikasi">&times;</button>
     </div>
 
-    <!-- JUDUL MENU -->
+    <!-- 5. JUDUL HOME MENU -->
     <div class="menu-heading">HOME MENU</div>
 
-    <!-- GRID 3 x 4 (12 SLOT) -->
+    <!-- 6. GRID 3 x 4 (12 SLOT — SCROLLABLE) -->
     <main class="menu-grid" id="menuGrid">
       <!-- Slot 1: Histori Service -->
       <button type="button" class="menu-slot active" id="btnHistoriService" data-feature="true" data-release="1.0.1">
@@ -669,16 +754,16 @@
       </button>
     </main>
 
-    <!-- FOOTER -->
+    <!-- 7. FOOTER -->
     <footer class="app-footer">
       <span>&copy; Copyright 2026 - KD.TECH PABUARAN</span>
-      <span id="appVersion">v1.0.4</span>
+      <span id="appVersion">v1.0.5</span>
     </footer>
   </div>
 
   <script src="./config.js"></script>
   <script>
-    const PAGE_VERSION = '1.0.4';
+    const PAGE_VERSION = '1.0.5';
     const HEARTBEAT_MS = 45000; // Kirim status Online & cek Aktif/Nonaktif tiap 45 detik
 
     function compareVersion(v1, v2) {
@@ -693,14 +778,11 @@
     }
 
     function clearLocalAccountState() {
-      localStorage.removeItem('ks_session');
-      localStorage.removeItem('ks_ss_id');
-      localStorage.removeItem('ks_file_name');
-      localStorage.removeItem('ks_id_bengkel');
-      localStorage.removeItem('ks_nama_bengkel');
-      localStorage.removeItem('ks_notif_pusat');
-      localStorage.removeItem('ks_status_pusat');
-      localStorage.removeItem('ksm_pending_bengkel');
+      [
+        'ks_session', 'ks_ss_id', 'ks_file_name', 'ks_id_bengkel',
+        'ks_nama_bengkel', 'ks_notif_pusat', 'ks_status_pusat',
+        'ks_bengkel_profile', 'ksm_pending_bengkel'
+      ].forEach((k) => localStorage.removeItem(k));
     }
 
     // Cek mode aktif vs mode pending
@@ -753,8 +835,87 @@
     const statusSubText = document.getElementById('statusSubText');
     const btnCheckStatus = document.getElementById('btnCheckStatus');
     const roleBadge = document.getElementById('roleBadge');
-    const valUser = document.getElementById('valUser');
-    const valFile = document.getElementById('valFile');
+
+    // Elemen Wadah Profil Bengkel
+    const profLogo = document.getElementById('profLogo');
+    const profNama = document.getElementById('profNama');
+    const profOwnerWa = document.getElementById('profOwnerWa');
+    const profAlamat = document.getElementById('profAlamat');
+    const profIdKey = document.getElementById('profIdKey');
+    const profMapsLink = document.getElementById('profMapsLink');
+
+    profLogo.addEventListener('error', () => {
+      if (!profLogo.src.endsWith('/icons/icon-192.png')) {
+        profLogo.src = './icons/icon-192.png';
+      }
+    });
+
+    function loadProfileLocal() {
+      let saved = {};
+      try {
+        saved = JSON.parse(localStorage.getItem('ks_bengkel_profile') || '{}') || {};
+      } catch (e) {
+        saved = {};
+      }
+      const src = isPendingMode ? (pendingData || {}) : {};
+      return {
+        ID_BENGKEL: saved.ID_BENGKEL || src.ID_BENGKEL || localStorage.getItem('ks_id_bengkel') || (sessionObj ? sessionObj.id : '') || '-',
+        NAMA_BENGKEL: saved.NAMA_BENGKEL || src.NAMA_BENGKEL || localStorage.getItem('ks_nama_bengkel') || localStorage.getItem('ks_file_name') || '-',
+        OWNER: saved.OWNER || src.OWNER || (sessionObj ? (sessionObj.username || sessionObj.name) : '') || '-',
+        NO_WA: saved.NO_WA || src.NO_WA || '',
+        ALAMAT: saved.ALAMAT || src.ALAMAT || '',
+        LINK_MAPS: saved.LINK_MAPS || src.LINK_MAPS || '',
+        LOGO_BENGKEL: saved.LOGO_BENGKEL || src.LOGO_BENGKEL || ''
+      };
+    }
+
+    function saveProfileFromServer(serverData) {
+      if (!serverData) return;
+      const cur = loadProfileLocal();
+      const updated = {
+        ID_BENGKEL: serverData.ID_BENGKEL || cur.ID_BENGKEL,
+        NAMA_BENGKEL: serverData.NAMA_BENGKEL || cur.NAMA_BENGKEL,
+        OWNER: serverData.OWNER || cur.OWNER,
+        NO_WA: serverData.NO_WA !== undefined && serverData.NO_WA !== '' ? serverData.NO_WA : cur.NO_WA,
+        ALAMAT: serverData.ALAMAT !== undefined && serverData.ALAMAT !== '' ? serverData.ALAMAT : cur.ALAMAT,
+        LINK_MAPS: serverData.LINK_MAPS !== undefined ? serverData.LINK_MAPS : cur.LINK_MAPS,
+        LOGO_BENGKEL: serverData.LOGO_BENGKEL ? serverData.LOGO_BENGKEL : (cur.LOGO_BENGKEL && cur.LOGO_BENGKEL.indexOf('data:image') === 0 ? cur.LOGO_BENGKEL : '')
+      };
+      localStorage.setItem('ks_bengkel_profile', JSON.stringify(updated));
+      if (isPendingMode && pendingData) {
+        pendingData = Object.assign({}, pendingData, updated);
+        localStorage.setItem('ksm_pending_bengkel', JSON.stringify(pendingData));
+      }
+      renderProfileCard();
+    }
+
+    function renderProfileCard() {
+      const p = loadProfileLocal();
+      profLogo.src = p.LOGO_BENGKEL || './icons/icon-192.png';
+      profNama.textContent = p.NAMA_BENGKEL || '-';
+
+      const ownerClean = p.OWNER || '-';
+      const waClean = String(p.NO_WA || '').trim();
+      profOwnerWa.textContent = '';
+      const strongOwner = document.createElement('strong');
+      strongOwner.textContent = ownerClean;
+      profOwnerWa.appendChild(document.createTextNode('Owner: '));
+      profOwnerWa.appendChild(strongOwner);
+      if (waClean) {
+        profOwnerWa.appendChild(document.createTextNode(' • ' + waClean));
+      }
+
+      profAlamat.textContent = p.ALAMAT ? p.ALAMAT : 'Alamat bengkel belum dilengkapi';
+      profIdKey.textContent = 'ID: ' + (p.ID_BENGKEL || '-');
+
+      const mapsUrl = String(p.LINK_MAPS || '').trim();
+      if (/^https?:\/\/.+/i.test(mapsUrl)) {
+        profMapsLink.href = mapsUrl;
+        profMapsLink.style.display = 'inline-flex';
+      } else {
+        profMapsLink.style.display = 'none';
+      }
+    }
 
     let isSuspendedNonaktif = isActiveMode && localStorage.getItem('ks_status_pusat') === 'NONAKTIF';
     let heartbeatTimer = null;
@@ -813,15 +974,13 @@
     }
 
     function renderHomeState() {
-      const baseFileName = localStorage.getItem('ks_file_name') || localStorage.getItem('ks_nama_bengkel') || '-';
+      renderProfileCard();
 
       if (isPendingMode) {
         statusTopbar.className = 'status-topbar is-pending';
         statusTopbar.style.display = 'flex';
-        statusTitleText.textContent = 'STATUS: PENDING (MENUNGGU AKTIVASI ADMIN)';
-        statusSubText.textContent = 'ID: ' + pendingData.ID_BENGKEL + ' • Semua fitur terkunci hingga aktif';
-        valUser.textContent = 'Halo, ' + (pendingData.OWNER || pendingData.NAMA_BENGKEL || '-');
-        valFile.textContent = (pendingData.NAMA_BENGKEL || '-') + ' (Pending)';
+        statusTitleText.textContent = 'STATUS: PENDING (MENUNGGU AKTIVASI)';
+        statusSubText.textContent = 'Semua fitur terkunci sementara hingga diaktifkan Admin Pusat.';
         roleBadge.textContent = 'PENDING';
         roleBadge.className = 'role-badge is-pending';
         applyHomeLockState('PENDING');
@@ -829,20 +988,16 @@
       }
 
       if (isActiveMode) {
-        valUser.textContent = 'Halo, ' + (sessionObj.username || sessionObj.name || '-');
-
         if (isSuspendedNonaktif) {
           statusTopbar.className = 'status-topbar is-nonaktif';
           statusTopbar.style.display = 'flex';
           statusTitleText.textContent = 'STATUS: NONAKTIF (AKSES DITANGGUHKAN)';
           statusSubText.textContent = 'Seluruh fitur homescreen dikunci Admin Pusat. Hubungi Developer.';
-          valFile.textContent = baseFileName + ' (Nonaktif)';
           roleBadge.textContent = 'NONAKTIF';
           roleBadge.className = 'role-badge is-nonaktif';
           applyHomeLockState('NONAKTIF');
         } else {
           statusTopbar.style.display = 'none';
-          valFile.textContent = baseFileName;
           roleBadge.textContent = sessionObj.role || 'OWNER';
           roleBadge.className = 'role-badge';
           applyHomeLockState('ACTIVE');
@@ -910,11 +1065,12 @@
       localStorage.setItem('ks_nama_bengkel', serverData.NAMA_BENGKEL || pendingData.NAMA_BENGKEL);
       localStorage.setItem('ks_notif_pusat', serverData.NOTIFIKASI_PUSAT || '');
       localStorage.setItem('ks_status_pusat', 'AKTIF');
+      saveProfileFromServer(serverData);
 
       localStorage.setItem('ks_session', JSON.stringify({
         id: officialIdBengkel,
-        username: pendingData.OWNER || serverData.NAMA_BENGKEL || pendingData.name,
-        name: pendingData.name || pendingData.OWNER || serverData.NAMA_BENGKEL,
+        username: serverData.OWNER || pendingData.OWNER || serverData.NAMA_BENGKEL || pendingData.name,
+        name: pendingData.name || serverData.OWNER || pendingData.OWNER || serverData.NAMA_BENGKEL,
         email: pendingData.email,
         picture: pendingData.picture || '',
         role: 'OWNER',
@@ -942,7 +1098,7 @@
       }, HEARTBEAT_MS);
     }
 
-    // Sinkronisasi status ke server pusat + kirim sinyal Online (LAST_SEEN)
+    // Sinkronisasi status ke server pusat + kirim sinyal Online (LAST_SEEN) + update profil
     let isSyncing = false;
     async function syncPusatStatus(isManualClick) {
       if (isSyncing) return;
@@ -984,6 +1140,9 @@
         }
 
         if (!json.data) return;
+
+        // Perbarui wadah profil bengkel setiap kali data pusat masuk
+        saveProfileFromServer(json.data);
 
         const st = String(json.data.STATUS || '').toUpperCase();
         const notif = String(json.data.NOTIFIKASI_PUSAT || '').trim();
