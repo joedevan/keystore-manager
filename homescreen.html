@@ -720,7 +720,7 @@
         <span class="slot-label">Data Konsumen</span>
       </button>
 
-      <!-- Slot 3 sampai Slot 12: Cadangan -->
+      <!-- Slot 3 sampai Slot 11: Cadangan -->
       <button type="button" class="menu-slot locked" id="slot3" disabled>
         <span class="slot-icon" aria-hidden="true">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -820,15 +820,10 @@
         <span class="slot-label">Not Available</span>
       </button>
 
-      <button type="button" class="menu-slot locked" id="slot12" disabled>
-        <span class="slot-icon" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
-            <line x1="12" y1="9" x2="12" y2="13"></line>
-            <line x1="12" y1="17" x2="12.01" y2="17"></line>
-          </svg>
-        </span>
-        <span class="slot-label">Not Available</span>
+      <!-- Slot 12: About / Tentang -->
+      <button type="button" class="menu-slot active" id="btnAbout" data-feature="true" data-release="1.0.1">
+        <img src="./icons/About578x578.png" alt="About" class="slot-logo">
+        <span class="slot-label">About</span>
       </button>
     </main>
 
@@ -1376,7 +1371,7 @@
       }
     });
 
-    // Buka halaman Histori Service (diblokir total saat mode PENDING atau NONAKTIF)
+    // Slot 1: Buka halaman Histori Service (diblokir total saat mode PENDING atau NONAKTIF)
     const btnHistoriService = document.getElementById('btnHistoriService');
     if (btnHistoriService) {
       btnHistoriService.addEventListener('click', () => {
@@ -1385,9 +1380,19 @@
       });
     }
 
-    // Pop-up untuk slot yang masih dalam tahap pengembangan (Slot 2 dst.)
+    // Slot 12: Buka halaman About / Tentang
+    const btnAbout = document.getElementById('btnAbout');
+    if (btnAbout) {
+      btnAbout.addEventListener('click', () => {
+        if (isPendingMode || isSuspendedNonaktif || btnAbout.disabled) return;
+        window.location.href = './screenbtnabout.html';
+      });
+    }
+
+    // Pop-up untuk slot yang masih dalam tahap pengembangan (Slot 2, 3, 4, 5, 6, 7, 9, 10, 11)
     const devModal = document.getElementById('devModal');
     const devModalTitle = document.getElementById('devModalTitle');
+    const devModalMsg = document.getElementById('devModalMsg');
     const btnCloseDevModal = document.getElementById('btnCloseDevModal');
 
     document.querySelectorAll('#menuGrid .menu-slot[data-dev="true"]').forEach((btn) => {
@@ -1395,6 +1400,11 @@
         if (isPendingMode || isSuspendedNonaktif || btn.disabled) return;
         const menuName = btn.getAttribute('data-menu-name') || 'Informasi Fitur';
         devModalTitle.textContent = menuName;
+        devModalMsg.textContent =
+          'Untuk sementara fungsi * ' + menuName.toUpperCase() + ' * ini dalam tahap pengembangan Developer, ' +
+          'Saran!! silahkan untuk melihat dan mempelajari seluruh Fungsi - Fungsi dalam Aplikasi KeyStore Manager ini ' +
+          'dengan Meng Klik "ABOUT" di bagian paling bawah Lalu Pilih "Cara Mengunakan Aplikasi ",, ' +
+          'pantau terus aplikasi di HP nanti akan ada notifikasi Update... Terima kasih.';
         devModal.classList.add('open');
       });
     });
