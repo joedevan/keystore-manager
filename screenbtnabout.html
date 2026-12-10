@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#0B192C">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>About - KeyStore Manager</title>
+
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      height: 100%;
+    }
+
+    body {
+      background-color: #0B192C;
+      background-image: radial-gradient(circle at top, #132C4E 0%, #0B192C 70%);
+      background-attachment: fixed;
+      color: #F8FAFC;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 480px;
+      height: 100vh;
+      height: 100dvh;
+      padding: 12px 14px 12px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* Header Atas */
+    .topbar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+      flex-shrink: 0;
+    }
+
+    .btn-back {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: rgba(17, 34, 64, 0.88);
+      color: #E2E8F0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.12s, border-color 0.2s, color 0.2s;
+    }
+
+    .btn-back:active {
+      transform: scale(0.94);
+      border-color: #38BDF8;
+      color: #38BDF8;
+    }
+
+    .topbar-title-wrap {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .topbar-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      color: #F8FAFC;
+      text-transform: uppercase;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-sub {
+      font-size: 10.8px;
+      color: #7DD3FC;
+      margin-top: 1px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Area Konten Scrollable */
+    .content-scroll {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 2px 2px 16px;
+    }
+
+    .view-panel {
+      display: none;
+      animation: fadeSlide 0.2s ease-out;
+    }
+
+    .view-panel.active {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Banner Hero Menu Utama */
+    .hero-card {
+      background: linear-gradient(135deg, rgba(17, 34, 64, 0.96), rgba(11, 25, 44, 0.92));
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 16px;
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.26);
+    }
+
+    .hero-logo {
+      width: 68px;
+      height: 68px;
+      object-fit: contain;
+      margin-bottom: 10px;
+      filter: drop-shadow(0 0 12px rgba(56, 189, 248, 0.35));
+    }
+
+    .hero-name {
+      font-size: 18px;
+      font-weight: 800;
+      color: #F8FAFC;
+      letter-spacing: 0.4px;
+    }
+
+    .hero-tagline {
+      font-size: 11.5px;
+      color: #94A3B8;
+      margin-top: 4px;
+      line-height: 1.4;
+    }
+
+    .version-pill {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 4px 12px;
+      border-radius: 99px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #7DD3FC;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    /* 2 Pilihan Utama */
+    .choice-heading {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: #94A3B8;
+      text-transform: uppercase;
+      padding: 2px 4px 0;
+    }
+
+    .choice-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      padding: 15px 14px;
+      border-radius: 15px;
+      background: rgba(17, 34, 64, 0.92);
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      color: #F8FAFC;
+      text-align: left;
+      cursor: pointer;
+      box-shadow: 0 5px 16px rgba(2, 132, 199, 0.14);
+      transition: transform 0.12s, border-color 0.2s, background 0.2s;
+    }
+
+    .choice-btn:active {
+      transform: scale(0.98);
+      border-color: #38BDF8;
+      background: rgba(20, 44, 82, 0.95);
+    }
+
+    .choice-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #38BDF8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .choice-icon.green {
+      background: rgba(34, 197, 94, 0.14);
+      border-color: rgba(34, 197, 94, 0.38);
+      color: #4ADE80;
+    }
+
+    .choice-text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .choice-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #F8FAFC;
+      margin-bottom: 3px;
+    }
+
+    .choice-desc {
+      font-size: 11.5px;
+      color: #94A3B8;
+      line-height: 1.4;
+    }
+
+    .choice-arrow {
+      color: #7DD3FC;
+      flex-shrink: 0;
+    }
+
+    /* Kartu Informasi (View 1: Tentang Aplikasi) */
+    .info-card {
+      background: rgba(17, 34, 64, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 14px;
+      padding: 14px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+    }
+
+    .info-card-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: #38BDF8;
+      letter-spacing: 0.3px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .info-p {
+      font-size: 12.2px;
+      color: #CBD5E1;
+      line-height: 1.6;
+      margin-bottom: 8px;
+    }
+
+    .info-p:last-child {
+      margin-bottom: 0;
+    }
+
+    .info-list {
+      padding-left: 17px;
+      font-size: 12px;
+      color: #CBD5E1;
+      line-height: 1.55;
+    }
+
+    .info-list li {
+      margin-bottom: 6px;
+    }
+
+    .info-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    .info-list strong {
+      color: #F8FAFC;
+    }
+
+    .meta-table {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-top: 4px;
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed rgba(148, 163, 184, 0.16);
+    }
+
+    .meta-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .meta-key {
+      color: #94A3B8;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .meta-val {
+      color: #F8FAFC;
+      font-weight: 700;
+      text-align: right;
+      word-break: break-word;
+    }
+
+    .btn-wa {
+      width: 100%;
+      margin-top: 12px;
+      padding: 11px 14px;
+      border-radius: 11px;
+      border: 1px solid rgba(34, 197, 94, 0.5);
+      background: linear-gradient(90deg, rgba(22, 163, 74, 0.25), rgba(34, 197, 94, 0.18));
+      color: #86EFAC;
+      font-size: 13px;
+      font-weight: 800;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-wa:active {
+      transform: scale(0.98);
+      background: rgba(34, 197, 94, 0.28);
+    }
+
+    /* Accordion Panduan (View 2: Cara Menggunakan Aplikasi) */
+    .guide-banner {
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.34);
+      border-radius: 13px;
+      padding: 12px 13px;
+      font-size: 12px;
+      color: #E2E8F0;
+      line-height: 1.55;
+    }
+
+    .guide-banner strong {
+      color: #7DD3FC;
+    }
+
+    .acc-item {
+      background: rgba(17, 34, 64, 0.92);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .acc-item.open {
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+
+    .acc-head {
+      width: 100%;
+      padding: 13px 14px;
+      background: transparent;
+      border: none;
+      color: #F8FAFC;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .acc-head-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .acc-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.36);
+      color: #7DD3FC;
+      font-size: 11.5px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .acc-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: #F8FAFC;
+      line-height: 1.3;
+    }
+
+    .acc-chevron {
+      color: #94A3B8;
+      transition: transform 0.2s;
+      flex-shrink: 0;
+    }
+
+    .acc-item.open .acc-chevron {
+      transform: rotate(180deg);
+      color: #38BDF8;
+    }
+
+    .acc-body {
+      display: none;
+      padding: 0 14px 14px;
+      border-top: 1px solid rgba(148, 163, 184, 0.14);
+      padding-top: 11px;
+    }
+
+    .acc-item.open .acc-body {
+      display: block;
+    }
+
+    .step-box {
+      background: rgba(8, 18, 33, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 11px;
+      padding: 11px 12px;
+      margin-bottom: 9px;
+    }
+
+    .step-box:last-child {
+      margin-bottom: 0;
+    }
+
+    .step-box-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: #7DD3FC;
+      margin-bottom: 5px;
+    }
+
+    .step-box-title.warn {
+      color: #FDE047;
+    }
+
+    .step-box-title.green {
+      color: #86EFAC;
+    }
+
+    .step-ol {
+      padding-left: 17px;
+      font-size: 11.8px;
+      color: #CBD5E1;
+      line-height: 1.55;
+    }
+
+    .step-ol li {
+      margin-bottom: 4px;
+    }
+
+    .step-ol li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Daftar 12 Slot Menu */
+    .slot-map-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .slot-map-row {
+      background: rgba(8, 18, 33, 0.7);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 10px;
+      padding: 9px 11px;
+    }
+
+    .slot-map-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .slot-map-name {
+      font-size: 12px;
+      font-weight: 800;
+      color: #F8FAFC;
+    }
+
+    .status-chip {
+      font-size: 9px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 99px;
+      letter-spacing: 0.3px;
+      flex-shrink: 0;
+    }
+
+    .status-chip.aktif {
+      background: rgba(34, 197, 94, 0.18);
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      color: #86EFAC;
+    }
+
+    .status-chip.dev {
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(251, 191, 36, 0.42);
+      color: #FDE68A;
+    }
+
+    .slot-map-desc {
+      font-size: 11.4px;
+      color: #94A3B8;
+      line-height: 1.45;
+    }
+
+    /* Footer */
+    .app-footer {
+      margin-top: 6px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(148, 163, 184, 0.12);
+      font-size: 10.5px;
+      color: #64748B;
+      flex-shrink: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-shell">
+    <!-- HEADER -->
+    <header class="topbar">
+      <button type="button" class="btn-back" id="btnBack" title="Kembali" aria-label="Kembali">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </button>
+      <div class="topbar-title-wrap">
+        <div class="topbar-title" id="topbarTitle">ABOUT</div>
+        <div class="topbar-sub" id="topbarSub">Informasi &amp; Panduan KeyStore Manager</div>
+      </div>
+    </header>
+
+    <!-- KONTEN -->
+    <main class="content-scroll" id="contentScroll">
+
+      <!-- VIEW 0: MENU 2 PILIHAN UTAMA -->
+      <section class="view-panel active" id="viewMenu">
+        <div class="hero-card">
+          <img src="./icons/icon-192.png" alt="Logo KeyStore Manager" class="hero-logo">
+          <div class="hero-name" id="heroAppName">KeyStore Manager</div>
+          <div class="hero-tagline">Pembukuan &amp; Manajemen Usaha Bengkel Sepeda Motor</div>
+          <span class="version-pill" id="heroVersion">Versi 1.0.5</span>
+        </div>
+
+        <div class="choice-heading">Pilih Menu Informasi</div>
+
+        <!-- Pilihan 1: Tentang Aplikasi -->
+        <button type="button" class="choice-btn" id="btnOpenTentang">
+          <div class="choice-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="16" x2="12" y2="12"></line>
+              <line x1="12" y1="8" x2="12.01" y2="8"></line>
+            </svg>
+          </div>
+          <div class="choice-text">
+            <div class="choice-title">1. Tentang Aplikasi</div>
+            <div class="choice-desc">Profil sistem, visi ekosistem bengkel mitra, kebijakan privasi, dan kontak pengembang.</div>
+          </div>
+          <svg class="choice-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+
+        <!-- Pilihan 2: Cara Menggunakan Aplikasi -->
+        <button type="button" class="choice-btn" id="btnOpenCara">
+          <div class="choice-icon green" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+            </svg>
+          </div>
+          <div class="choice-text">
+            <div class="choice-title">2. Cara Menggunakan Aplikasi</div>
+            <div class="choice-desc">Panduan praktis harian, cara kerja Scan Nota, serta fungsi seluruh 12 menu utama KSM.</div>
+          </div>
+          <svg class="choice-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+      </section>
+
+      <!-- VIEW 1: TENTANG APLIKASI -->
+      <section class="view-panel" id="viewTentang">
+        <div class="info-card">
+          <div class="info-card-title">Identitas Aplikasi</div>
+          <div class="meta-table">
+            <div class="meta-row">
+              <span class="meta-key">Nama Aplikasi</span>
+              <span class="meta-val" id="aboutAppName">KeyStore Manager (KSM)</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-key">Versi Terpasang</span>
+              <span class="meta-val" id="aboutVersion">v1.0.5</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-key">Pengembang</span>
+              <span class="meta-val">KD.TECH PABUARAN</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-key">ID Bengkel Aktif</span>
+              <span class="meta-val" id="aboutIdBengkel">-</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <div class="info-card-title">Tujuan &amp; Konsep Sistem</div>
+          <p class="info-p">
+            <strong>KeyStore Manager (KSM)</strong> dirancang khusus untuk membantu pemilik bengkel sepeda motor mandiri—terutama yang menangani pekerjaan mekanik sekaligus pencatatan sendiri tanpa staf admin khusus.
+          </p>
+          <p class="info-p">
+            Seluruh fitur dibangun dengan prinsip <strong>sekali input, saling terhubung</strong> agar pencatatan nota, riwayat servis, data pelanggan, stok part, hingga pembukuan harian tetap ringan, rapi, dan tidak menyita waktu saat jam tutup bengkel.
+          </p>
+        </div>
+
+        <div class="info-card">
+          <div class="info-card-title">Ringkasan Privasi &amp; Disclaimer</div>
+          <ul class="info-list">
+            <li><strong>Privasi Akun:</strong> Data tiap bengkel disimpan terpisah pada Data_Base Server masing-masing bengkel mitra dan tidak dibagikan ke pihak lain di luar ekosistem layanan.</li>
+            <li><strong>Tanggung Jawab Data:</strong> Seluruh data transaksi, harga suku cadang, garansi perbaikan, dan informasi bengkel sepenuhnya menjadi tanggung jawab pengelola bengkel mitra.</li>
+            <li><strong>Keamanan Ekosistem:</strong> Pengembang menyediakan sarana pencatatan digital dan berhak menonaktifkan akses apabila ditemukan penyalahgunaan sistem.</li>
+          </ul>
+        </div>
+
+        <div class="info-card">
+          <div class="info-card-title">Kontak Pengembang</div>
+          <p class="info-p">
+            Mengalami kendala, butuh bantuan aktivasi, atau ingin menyampaikan saran pengembangan fitur? Hubungi pengembang langsung melalui WhatsApp resmi:
+          </p>
+          <a href="https://wa.me/6287864731582?text=Halo%20Developer%20KeyStore%20Manager%2C%20saya%20ingin%20bertanya%20terkait%20aplikasi%20KSM." target="_blank" rel="noopener" class="btn-wa">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+            </svg>
+            <span>Hubungi WA Developer (087864731582)</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- VIEW 2: CARA MENGGUNAKAN APLIKASI -->
+      <section class="view-panel" id="viewCara">
+        <div class="guide-banner">
+          Panduan ini disusun mengikuti alur kerja nyata bengkel mandiri tanpa admin. Ketuk setiap bagian di bawah untuk membaca langkah penggunaan dan fungsi <strong>12 Menu Utama KSM</strong>.
+        </div>
+
+        <!-- Panduan 1: Alur Harian Slot 1 (Histori Service) — Terbuka Default -->
+        <div class="acc-item open">
+          <button type="button" class="acc-head">
+            <div class="acc-head-left">
+              <span class="acc-num">1</span>
+              <span class="acc-title">Cara Pakai Menu HISTORI SERVICE (Aktif)</span>
+            </div>
+            <svg class="acc-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="acc-body">
+            <p class="info-p">
+              Menu <strong>Histori Service</strong> membantu mencatat nota kertas harian ke arsip digital dengan cepat sehingga saat bengkel tutup Anda tidak perlu mengetik ulang pembukuan manual.
+            </p>
+
+            <div class="step-box">
+              <div class="step-box-title green">A. Kondisi Bengkel Normal (Pakai Kamera Langsung)</div>
+              <ol class="step-ol">
+                <li>Selesai servis dan membuat nota manual seperti biasa.</li>
+                <li>Sebelum nota diserahkan ke konsumen, buka <strong>Histori Service → Scan Nota</strong> lalu foto nota langsung dari kamera.</li>
+                <li>Tunggu sistem membaca tulisan nota secara otomatis, periksa/revisi singkat jika ada yang kurang pas, lalu tekan <strong>Simpan</strong>.</li>
+                <li>Data riwayat &amp; foto nota otomatis tersimpan rapi—saat bengkel tutup tidak perlu input ulang.</li>
+              </ol>
+            </div>
+
+            <div class="step-box">
+              <div class="step-box-title warn">B. Kondisi Bengkel Sedang Ramai (Pakai Tombol Galeri)</div>
+              <ol class="step-ol">
+                <li>Saat antrean padat dan tidak sempat menunggu proses pindai, cukup foto dulu nota manual memakai kamera HP biasa sebelum diserahkan ke konsumen.</li>
+                <li>Setelah bengkel senggang atau setelah jam tutup, buka <strong>Histori Service → Scan Nota</strong> lalu pilih tombol <strong>Galeri</strong>.</li>
+                <li>Pilih foto nota yang sudah tersimpan di HP satu per satu untuk dipindai, direvisi, dan disimpan ke Data_Base Server.</li>
+              </ol>
+            </div>
+
+            <div class="step-box">
+              <div class="step-box-title">C. Cari Riwayat, Edit, Lihat Foto Nota &amp; Cetak PDF</div>
+              <ol class="step-ol">
+                <li><strong>Pencarian Cepat:</strong> Ketuk kotak panjang bertuliskan <strong>HISTORI SERVICE</strong> di bagian atas, lalu ketik <em>Nama</em>, <em>Alamat</em>, atau <em>Type Motor</em>.</li>
+                <li><strong>Cetak / Simpan PDF:</strong> Setelah hasil pencarian tampil, tekan ikon <strong>Cari (Lup)</strong> di kanan atas—tombol merah <strong>PDF</strong> akan muncul di bagian bawah layar.</li>
+                <li><strong>Edit &amp; Bukti Nota:</strong> Gunakan tombol <strong>Edit</strong> pada tiap kartu untuk memperbaiki tulisan, dan tombol <strong>Lihat Foto Nota</strong> untuk membuka gambar nota asli.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panduan 2: Peta Lengkap 12 Menu Utama KSM -->
+        <div class="acc-item">
+          <button type="button" class="acc-head">
+            <div class="acc-head-left">
+              <span class="acc-num">2</span>
+              <span class="acc-title">Pengenalan Seluruh 12 Menu Utama KSM</span>
+            </div>
+            <svg class="acc-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="acc-body">
+            <div class="slot-map-list">
+              <div class="slot-map-row">
+                <div class="slot-map-top">
+                  <span class="slot-map-name">1. Histori Service</span>
+                  <span class="status-chip aktif">AKTIF</span>
+                </div>
+                <div class="slot-map-desc">Arsip riwayat servis pelanggan, pindai nota otomatis (kamera &amp; galeri), edit data, cek foto nota, dan cetak PDF.</div>
+              </div>
+
+              <div class="slot-map-row">
+                <div class="slot-map-top">
+                  <span class="slot-map-name">2. Data Konsumen</span>
+                  <span class="status-chip dev">PENGEMBANGAN</span>
+                </div>
+                <div class="slot-map-desc">Buku data pelanggan &amp; daftar motornya, pembuatan Kunci Akses untuk aplikasi pelanggan (KMK), serta sinkron catatan servis bengkel luar.</div>
+              </div>
+
+              <div class="slot-map-row">
+                <div class="slot-map-top">
+                  <span class="slot-map-name">3. Part &amp; Jasa</span>
+                  <span class="status-chip dev">PENGEMBANGAN</span>
+                </div>
+                <div class="slot-map-desc">Daftar suku cadang, oli, harga modal/jual, kontrol stok barang, dan daftar tarif jasa servis bengkel.</div>
+              </div>
+
+              <div class="slot-map-row">
+                <div class="slot-map-top">
+                  <span class="slot-map-name">4. Buat Nota</span>
+                  <span class="status-chip dev">PENGEMBANGAN</span>
+                </div>
+                <div class="slot-map-desc">Pembuatan nota digital langsung dari HP yang otomatis terhubung ke Data Konsumen, stok Part &amp; Jasa, Histori Service, Kas, dan Jadwal Pengingat.</div>
+              </div>
+
+              <div class="slot-map-row">
+                <div class="slot-map-top">
+                  <span class="slot-map-name">5. Kas &amp; Pembukuan</span>
+                  <span class="status-chip dev">PENGEMBANGAN</span>
+                </div>
+                <div class="slot-map-desc">Pencatatan uang masuk-keluar harian, kulakan part, operasional, barang titipan, kasbon, dan rekap saldo/laba bersih siap cetak PDF.</div>
+              </div>
+
+              <div class="slot-map-row">
+                <div class="slot-map-top">
+                  <span class="slot-map-name">6. Jadwal &amp; Pengingat</span>
+                  <span class="status-chip dev">PENGEMBANGAN</span>
+                </div>
+                <div class="slot-map-desc">Daftar jatuh tempo ganti oli &amp; servis berkala yang ditarik dari saran mekanik dan jadwal perawatan konsumen.</div>
+              </div>
+
+              <div class="slot-map-row">
+                <div class="slot-map-top">
+                  <span class="slot-map-name">7. WA Delivery</span>
+                  <span class="status-chip dev">PENGEMBANGAN</span>
+                </div>
+                <div class="slot-map-desc">Kirim nota atau pengingat personal ke konsumen tertentu (dilengkapi peringatan anti-spam; promo massal tetap lewat Notifikasi Pusat).</div>
+              </div>
+
+              <div class="slot-map-row">
+                <div class="slot-map-top">
+                  <span class="slot-map-name">8. Chat Asisten</span>
+                  <span class="status-chip dev">PENGEMBANGAN</span>
+                </div>
+                <div class="slot-map-desc">Asisten pintar khusus menjawab pertanyaan dan membantu kendala teknis seputar penggunaan aplikasi KeyStore Manager.</div>
+              </div>
+
+              <div class="slot-map-row">
+                <div class="slot-map-top">
+                  <span class="slot-map-name">9. Grup Mitra</span>
+                  <span class="status-chip dev">PENGEMBANGAN</span>
+                </div>
+                <div class="slot-map-desc">Ruang diskusi dan berbagi pengalaman antar sesama bengkel mitra aktif bersama Admin Pusat.</div>
+              </div>
+
+              <div class="slot-map-row">
+                <div class="slot-map-top">
+                  <span class="slot-map-name">10. Buku Catatan</span>
+                  <span class="status-chip dev">PENGEMBANGAN</span>
+                </div>
+                <div class="slot-map-desc">Arsip pribadi mekanik untuk menyimpan temuan kerusakan (trouble) sepeda motor, penyebab, dan solusinya agar mudah dicari kembali.</div>
+              </div>
+
+              <div class="slot-map-row">
+                <div class="slot-map-top">
+                  <span class="slot-map-name">11. Setting</span>
+                  <span class="status-chip dev">PENGEMBANGAN</span>
+                </div>
+                <div class="slot-map-desc">Pengaturan profil &amp; logo bengkel, format nota, serta tombol salin tautan aplikasi konsumen (KMK) dan rujukan mitra.</div>
+              </div>
+
+              <div class="slot-map-row">
+                <div class="slot-map-top">
+                  <span class="slot-map-name">12. About / Tentang</span>
+                  <span class="status-chip aktif">AKTIF</span>
+                </div>
+                <div class="slot-map-desc">Informasi aplikasi, kontak pengembang, serta pusat panduan cara penggunaan seluruh menu KeyStore Manager.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panduan 3: Hubungan KSM dengan Aplikasi Pelanggan (KMK) -->
+        <div class="acc-item">
+          <button type="button" class="acc-head">
+            <div class="acc-head-left">
+              <span class="acc-num">3</span>
+              <span class="acc-title">Alur Kerja KSM dengan Aplikasi Pelanggan (KMK)</span>
+            </div>
+            <svg class="acc-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="acc-body">
+            <ul class="info-list">
+              <li><strong>Privasi Kunci Akses:</strong> Pelanggan yang memasang aplikasi <em>KeyMotorku (KMK)</em> tidak langsung melihat riwayat servis bengkel mitra sampai mendapatkan <strong>Kunci Akses</strong> resmi dari bengkel Anda.</li>
+              <li><strong>Catatan Servis Bengkel Luar:</strong> Pelanggan bebas mencatat servis atau ganti oli yang dilakukan di bengkel lain secara mandiri di aplikasinya.</li>
+              <li><strong>Anti Salah Ganti Part:</strong> Setelah Kunci Akses dibuka, riwayat bengkel mitra dan catatan servis bengkel luar menyatu rapi—bengkel mitra dapat melihat part apa saja yang baru diganti di luar sehingga tidak terjadi pergantian ganda.</li>
+              <li><strong>Pembaruan Aplikasi:</strong> Pantau notifikasi pembaruan di layar utama KSM saat fitur-fitur baru selesai dirilis oleh Developer.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="app-footer">
+      <span>&copy; Copyright 2026 - KD.TECH PABUARAN</span>
+      <span id="footerVersion">v1.0.5</span>
+    </footer>
+  </div>
+
+  <script src="./config.js"></script>
+  <script>
+    const rawSession = localStorage.getItem('ks_session');
+    const ssId = localStorage.getItem('ks_ss_id');
+
+    if (!rawSession || !ssId) {
+      window.location.replace('./disclaimer.html');
+    }
+
+    const savedVersion = localStorage.getItem('ks_app_version')
+      || (typeof APP_CONFIG !== 'undefined' && APP_CONFIG.APP_VERSION ? APP_CONFIG.APP_VERSION : '1.0.5');
+    const appName = (typeof APP_CONFIG !== 'undefined' && APP_CONFIG.APP_NAME)
+      ? APP_CONFIG.APP_NAME
+      : 'KeyStore Manager';
+    const idBengkel = localStorage.getItem('ks_id_bengkel') || '-';
+
+    document.getElementById('heroAppName').textContent = appName;
+    document.getElementById('aboutAppName').textContent = appName + ' (KSM)';
+    document.getElementById('heroVersion').textContent = 'Versi ' + savedVersion;
+    document.getElementById('aboutVersion').textContent = 'v' + savedVersion;
+    document.getElementById('footerVersion').textContent = 'v' + savedVersion;
+    document.getElementById('aboutIdBengkel').textContent = idBengkel;
+
+    const topbarTitle = document.getElementById('topbarTitle');
+    const topbarSub = document.getElementById('topbarSub');
+    const contentScroll = document.getElementById('contentScroll');
+
+    const views = {
+      menu: {
+        el: document.getElementById('viewMenu'),
+        title: 'ABOUT',
+        sub: 'Informasi & Panduan KeyStore Manager'
+      },
+      tentang: {
+        el: document.getElementById('viewTentang'),
+        title: 'TENTANG APLIKASI',
+        sub: 'Profil, Privasi & Kontak Pengembang'
+      },
+      cara: {
+        el: document.getElementById('viewCara'),
+        title: 'CARA MENGGUNAKAN',
+        sub: 'Panduan Operasional & 12 Menu KSM'
+      }
+    };
+
+    let activeViewKey = 'menu';
+
+    function switchView(key) {
+      if (!views[key]) return;
+      Object.keys(views).forEach((k) => {
+        views[k].el.classList.toggle('active', k === key);
+      });
+      activeViewKey = key;
+      topbarTitle.textContent = views[key].title;
+      topbarSub.textContent = views[key].sub;
+      contentScroll.scrollTop = 0;
+    }
+
+    document.getElementById('btnOpenTentang').addEventListener('click', () => switchView('tentang'));
+    document.getElementById('btnOpenCara').addEventListener('click', () => switchView('cara'));
+
+    document.getElementById('btnBack').addEventListener('click', () => {
+      if (activeViewKey !== 'menu') {
+        switchView('menu');
+        return;
+      }
+      window.location.href = './homescreen.html';
+    });
+
+    // Accordion buka-tutup pada halaman Cara Menggunakan Aplikasi
+    document.querySelectorAll('.acc-head').forEach((headBtn) => {
+      headBtn.addEventListener('click', () => {
+        const item = headBtn.closest('.acc-item');
+        if (!item) return;
+        item.classList.toggle('open');
+      });
+    });
+  </script>
+
+</body>
+</html>
