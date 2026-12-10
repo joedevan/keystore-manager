@@ -425,13 +425,13 @@
       aspect-ratio: 1 / 0.96;
       min-height: 92px;
       border-radius: 14px;
-      padding: 8px 6px 7px;
+      padding: 6px 6px 6px;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
       text-align: center;
-      gap: 5px;
+      gap: 3px;
       overflow: hidden;
       transition: transform 0.12s, border-color 0.2s;
     }
@@ -452,7 +452,7 @@
 
     .menu-slot.active .slot-label {
       flex-shrink: 0;
-      font-size: 10px;
+      font-size: 9.8px;
       font-weight: 700;
       color: #F8FAFC;
       line-height: 1.2;
@@ -538,11 +538,94 @@
     }
 
     .slot-logo {
-      width: 70px;
-      height: 70px;
+      width: 80px;
+      height: 80px;
       object-fit: contain;
       display: block;
+      border-radius: 12px;
       filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.35));
+    }
+
+    /* Pop-Up Info Fitur Dalam Pengembangan */
+    .dev-modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 10, 22, 0.82);
+      backdrop-filter: blur(4px);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      z-index: 9999;
+    }
+
+    .dev-modal-overlay.open {
+      display: flex;
+      animation: fadeModal 0.18s ease-out;
+    }
+
+    @keyframes fadeModal {
+      from { opacity: 0; transform: scale(0.96); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .dev-modal-box {
+      width: 100%;
+      max-width: 340px;
+      background: #112240;
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      border-radius: 18px;
+      padding: 20px 18px 16px;
+      text-align: center;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55);
+    }
+
+    .dev-modal-icon {
+      width: 52px;
+      height: 52px;
+      margin: 0 auto 10px;
+      border-radius: 14px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #38BDF8;
+    }
+
+    .dev-modal-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: #F8FAFC;
+      letter-spacing: 0.3px;
+      margin-bottom: 8px;
+    }
+
+    .dev-modal-msg {
+      font-size: 12.8px;
+      color: #CBD5E1;
+      line-height: 1.55;
+      background: rgba(11, 25, 44, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+
+    .dev-modal-btn {
+      width: 100%;
+      padding: 11px 14px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(90deg, #0284C7, #38BDF8);
+      color: #0B192C;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .dev-modal-btn:active {
+      transform: scale(0.98);
     }
 
     .app-footer {
@@ -631,18 +714,13 @@
         <span class="slot-label">Histori Service</span>
       </button>
 
-      <!-- Slot 2 sampai Slot 12: Cadangan -->
-      <button type="button" class="menu-slot locked" id="slot2" disabled>
-        <span class="slot-icon" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
-            <line x1="12" y1="9" x2="12" y2="13"></line>
-            <line x1="12" y1="17" x2="12.01" y2="17"></line>
-          </svg>
-        </span>
-        <span class="slot-label">Not Available</span>
+      <!-- Slot 2: Data Konsumen (Sementara Info Pengembangan) -->
+      <button type="button" class="menu-slot active" id="btnDataKonsumen" data-feature="true" data-release="1.0.1" data-dev="true" data-menu-name="Data Konsumen">
+        <img src="./icons/datakonsumen578x578.png" alt="Data Konsumen" class="slot-logo">
+        <span class="slot-label">Data Konsumen</span>
       </button>
 
+      <!-- Slot 3 sampai Slot 12: Cadangan -->
       <button type="button" class="menu-slot locked" id="slot3" disabled>
         <span class="slot-icon" aria-hidden="true">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -759,6 +837,24 @@
       <span>&copy; Copyright 2026 - KD.TECH PABUARAN</span>
       <span id="appVersion">v1.0.5</span>
     </footer>
+  </div>
+
+  <!-- POP-UP INFO TAHAP PENGEMBANGAN -->
+  <div class="dev-modal-overlay" id="devModal" role="dialog" aria-modal="true" aria-labelledby="devModalTitle">
+    <div class="dev-modal-box">
+      <div class="dev-modal-icon" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="8" x2="12" y2="12"></line>
+          <line x1="12" y1="16" x2="12.01" y2="16"></line>
+        </svg>
+      </div>
+      <div class="dev-modal-title" id="devModalTitle">Data Konsumen</div>
+      <div class="dev-modal-msg" id="devModalMsg">
+        Untuk sementara fungsi ini dalam tahap pengembangan Developer, pantau terus aplikasi di HP nanti akan ada notifikasi Update... Terima kasih.
+      </div>
+      <button type="button" class="dev-modal-btn" id="btnCloseDevModal">Mengerti</button>
+    </div>
   </div>
 
   <script src="./config.js"></script>
@@ -1288,6 +1384,30 @@
         window.location.href = './screenbtnhistoriservice.html';
       });
     }
+
+    // Pop-up untuk slot yang masih dalam tahap pengembangan (Slot 2 dst.)
+    const devModal = document.getElementById('devModal');
+    const devModalTitle = document.getElementById('devModalTitle');
+    const btnCloseDevModal = document.getElementById('btnCloseDevModal');
+
+    document.querySelectorAll('#menuGrid .menu-slot[data-dev="true"]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (isPendingMode || isSuspendedNonaktif || btn.disabled) return;
+        const menuName = btn.getAttribute('data-menu-name') || 'Informasi Fitur';
+        devModalTitle.textContent = menuName;
+        devModal.classList.add('open');
+      });
+    });
+
+    btnCloseDevModal.addEventListener('click', () => {
+      devModal.classList.remove('open');
+    });
+
+    devModal.addEventListener('click', (e) => {
+      if (e.target === devModal) {
+        devModal.classList.remove('open');
+      }
+    });
 
     // Keluar akun aplikasi
     document.getElementById('btnLogout').addEventListener('click', () => {
