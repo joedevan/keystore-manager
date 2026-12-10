@@ -720,7 +720,7 @@
         <span class="slot-label">Data Konsumen</span>
       </button>
 
-      <!-- Slot 3 sampai Slot 11: Cadangan -->
+      <!-- Slot 3 sampai Slot 7: Cadangan -->
       <button type="button" class="menu-slot locked" id="slot3" disabled>
         <span class="slot-icon" aria-hidden="true">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -776,17 +776,13 @@
         <span class="slot-label">Not Available</span>
       </button>
 
-      <button type="button" class="menu-slot locked" id="slot8" disabled>
-        <span class="slot-icon" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
-            <line x1="12" y1="9" x2="12" y2="13"></line>
-            <line x1="12" y1="17" x2="12.01" y2="17"></line>
-          </svg>
-        </span>
-        <span class="slot-label">Not Available</span>
+      <!-- Slot 8: Chat Asisten -->
+      <button type="button" class="menu-slot active" id="btnChatAsisten" data-feature="true" data-release="1.0.1">
+        <img src="./icons/Chat Asisten578x578.png" alt="Chat Asisten" class="slot-logo">
+        <span class="slot-label">Chat Asisten</span>
       </button>
 
+      <!-- Slot 9 sampai Slot 11: Cadangan -->
       <button type="button" class="menu-slot locked" id="slot9" disabled>
         <span class="slot-icon" aria-hidden="true">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -1377,6 +1373,15 @@
       btnHistoriService.addEventListener('click', () => {
         if (isPendingMode || isSuspendedNonaktif || btnHistoriService.disabled) return;
         window.location.href = './screenbtnhistoriservice.html';
+      });
+    }
+
+    // Slot 8: Buka halaman Chat Asisten
+    const btnChatAsisten = document.getElementById('btnChatAsisten');
+    if (btnChatAsisten) {
+      btnChatAsisten.addEventListener('click', () => {
+        if (isPendingMode || isSuspendedNonaktif || btnChatAsisten.disabled) return;
+        window.location.href = './screenbtnchatasisten.html';
       });
     }
 
