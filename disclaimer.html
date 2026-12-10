@@ -559,28 +559,28 @@
       <div class="policy-box">
         <h2>Kebijakan Privasi &amp; Disclaimer — KeyStore Manager (KSM)</h2>
         <div class="policy-meta">Terakhir diperbarui: Desember 2026</div>
-        <p><strong>KeyStore Manager (KSM)</strong> adalah aplikasi manajemen operasional, pencatatan, dan histori servis bagi bengkel mitra.</p>
+        <p><strong>KeyStore Manager </strong> adalah aplikasi manajemen operasional, pencatatan, dan histori servis bagi bengkel mitra.</p>
 
         <h3>1. Kebijakan Privasi &amp; Autentikasi Google</h3>
         <p>Saat Anda masuk menggunakan akun Google (Google Sign-In), aplikasi hanya meminta profil dasar berupa <strong>alamat email (Gmail)</strong>, <strong>nama profil</strong>, dan <strong>foto profil</strong> untuk memverifikasi identitas akun bengkel Anda.</p>
         <ul>
-          <li>Digunakan semata-mata untuk autentikasi pemilik bengkel ke dalam sistem KSM.</li>
+          <li>Digunakan semata-mata untuk autentikasi pemilik bengkel ke dalam sistem KeyStore Manager</li>
           <li>Menghubungkan data operasional dan histori servis bengkel dengan identitas akun yang sah.</li>
           <li>Aplikasi ini tidak membaca, mengubah, atau mengakses isi kotak masuk Gmail maupun berkas pribadi di Google Drive Anda.</li>
         </ul>
 
         <h3>2. Keamanan &amp; Penyimpanan Data</h3>
-        <p>Data pendaftaran dan aktivitas bengkel disimpan terpisah pada basis data internal sistem KSM dan tidak diperjualbelikan atau dibagikan kepada pihak ketiga di luar ekosistem layanan bengkel mitra.</p>
+        <p>Data pendaftaran dan aktivitas bengkel disimpan terpisah pada basis data internal sistem KeyStore Manager dan tidak diperjualbelikan atau dibagikan kepada pihak ketiga di luar ekosistem layanan bengkel mitra.</p>
 
         <h3>3. Disclaimer (Penafian)</h3>
         <ul>
-          <li>Seluruh data transaksi, catatan servis, harga suku cadang, dan keakuratan informasi bengkel yang diinput ke dalam KSM sepenuhnya menjadi tanggung jawab masing-masing pengelola/pemilik bengkel mitra.</li>
-          <li>Pengembang KSM hanya menyediakan sarana pencatatan digital dan tidak bertanggung jawab atas segala perselisihan layanan, garansi perbaikan, atau kerugian transaksi antara bengkel dan pelanggan.</li>
+          <li>Seluruh data transaksi, catatan servis, harga suku cadang, dan keakuratan informasi bengkel yang diinput ke dalam KeyStore Manager sepenuhnya menjadi tanggung jawab masing-masing pengelola/pemilik bengkel mitra.</li>
+          <li>Pengembang KeyStore Manager hanya menyediakan sarana pencatatan digital dan tidak bertanggung jawab atas segala perselisihan layanan, garansi perbaikan, atau kerugian transaksi antara bengkel dan pelanggan.</li>
           <li>Pengembang berhak menonaktifkan akses akun bengkel apabila ditemukan penyalahgunaan sistem atau pelanggaran ketentuan jaringan mitra.</li>
         </ul>
 
         <h3>4. Kontak Pengembang</h3>
-        <p>Pertanyaan terkait privasi, disclaimer, atau pengelolaan akun bengkel dapat menghubungi pengembang melalui email: <strong>vivojoesep@gmail.com</strong></p>
+        <p>Pertanyaan terkait privasi, disclaimer, atau pengelolaan akun bengkel dapat menghubungi pengembang melalui No WA: <strong>087864731582</strong></p>
       </div>
 
       <label class="checkbox-row">
@@ -675,7 +675,7 @@
       </div>
 
       <div class="info-list">
-        Akun Gmail Anda belum terdaftar di jaringan mitra KSM. Pendaftaran bengkel baru hanya dibuka melalui <strong>Link Kunci Undangan</strong> dari Developer atau rekomendasi bengkel mitra aktif.
+        Akun Gmail Anda belum terdaftar di jaringan mitra KeyStore Manager Pendaftaran bengkel baru hanya dibuka melalui <strong>Link Kunci Undangan</strong> dari Developer atau rekomendasi bengkel mitra aktif.
       </div>
 
       <div class="form-group">
@@ -875,7 +875,7 @@
 
     async function postJson(url, payload) {
       if (!url || url.includes('TEMPEL_URL')) {
-        throw new Error('Alamat URL Apps Script belum diatur di config.js.');
+        throw new Error('Koneksi server belum siap.');
       }
       const res = await fetch(url, {
         method: 'POST',
@@ -1071,7 +1071,7 @@
       });
 
       if (dbRes.status !== 'success') {
-        throw new Error(dbRes.message || 'Gagal menyiapkan Google Sheets bengkel.');
+        throw new Error(dbRes.message || 'Gagal menyiapkan Data_Base Server bengkel.');
       }
 
       localStorage.setItem('ks_email', user.email);
