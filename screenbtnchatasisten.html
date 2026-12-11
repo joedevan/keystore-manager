@@ -901,13 +901,15 @@
               headers: { 'Content-Type': 'text/plain;charset=utf-8' },
               body: JSON.stringify({
                 action: 'kirimUmpanBalik',
-                kategori: 'RATING',
-                idBengkel: bengkelCtx.idBengkel,
-                namaBengkel: bengkelCtx.namaBengkel,
-                owner: bengkelCtx.owner,
-                rating: selectedRating,
-                pesan: '[RATING ' + selectedRating + '/5] Penilaian aplikasi dari Chat Asisten KSM',
-                sumber: 'CHAT_ASISTEN_KSM'
+                payload: {
+                  SUMBER_APP: 'KSM',
+                  PENGIRIM_ID: bengkelCtx.idBengkel,
+                  PENGIRIM_NAMA: bengkelCtx.namaBengkel + ' (' + bengkelCtx.owner + ')',
+                  TARGET_BENGKEL: bengkelCtx.idBengkel,
+                  KATEGORI: 'RATING',
+                  RATING: String(selectedRating),
+                  PESAN: '[RATING ' + selectedRating + '/5] Penilaian aplikasi dari Chat Asisten KSM'
+                }
               })
             });
           }
@@ -1095,14 +1097,15 @@
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
             body: JSON.stringify({
               action: 'kirimUmpanBalik',
-              kategori: kategori,
-              idBengkel: bengkelCtx.idBengkel,
-              namaBengkel: bengkelCtx.namaBengkel,
-              owner: bengkelCtx.owner,
-              rating: 5,
-              pesan: '[' + kategori + '] ' + isiPesan,
-              isiAsli: isiPesan,
-              sumber: 'CHAT_ASISTEN_KSM'
+              payload: {
+                SUMBER_APP: 'KSM',
+                PENGIRIM_ID: bengkelCtx.idBengkel,
+                PENGIRIM_NAMA: bengkelCtx.namaBengkel + ' (' + bengkelCtx.owner + ')',
+                TARGET_BENGKEL: bengkelCtx.idBengkel,
+                KATEGORI: kategori,
+                RATING: '',
+                PESAN: isiPesan
+              }
             })
           });
         }
