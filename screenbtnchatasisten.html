@@ -132,18 +132,47 @@
       flex-shrink: 0;
     }
 
-    /* Info Strip */
-    .scope-strip {
+    /* Strip Status Mode & Kuota */
+    .status-strip {
       margin-top: 8px;
       padding: 6px 10px;
       border-radius: 9px;
-      background: rgba(56, 189, 248, 0.1);
-      border: 1px solid rgba(56, 189, 248, 0.26);
-      color: #BAE6FD;
-      font-size: 10.6px;
-      line-height: 1.35;
-      text-align: center;
+      background: rgba(17, 34, 64, 0.82);
+      border: 1px solid rgba(56, 189, 248, 0.24);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 10.5px;
       flex-shrink: 0;
+    }
+
+    .mode-badge {
+      color: #BAE6FD;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mode-badge.is-saran { color: #86EFAC; }
+    .mode-badge.is-kritik { color: #FDE68A; }
+
+    .quota-badge {
+      padding: 2px 8px;
+      border-radius: 99px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #7DD3FC;
+      font-size: 10px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .quota-badge.empty {
+      background: rgba(239, 68, 68, 0.18);
+      border-color: rgba(248, 113, 113, 0.45);
+      color: #FCA5A5;
     }
 
     /* Area Percakapan */
@@ -161,22 +190,17 @@
     .msg-row {
       display: flex;
       flex-direction: column;
-      max-width: 88%;
-      animation: msgIn 0.18s ease-out;
+      max-width: 90%;
+      animation: msgIn 0.2s ease-out;
     }
 
     @keyframes msgIn {
-      from { opacity: 0; transform: translateY(5px); }
+      from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    .msg-row.bot {
-      align-self: flex-start;
-    }
-
-    .msg-row.user {
-      align-self: flex-end;
-    }
+    .msg-row.bot { align-self: flex-start; }
+    .msg-row.user { align-self: flex-end; }
 
     .msg-sender {
       font-size: 9.8px;
@@ -194,7 +218,7 @@
     .msg-bubble {
       padding: 10px 12px;
       border-radius: 14px;
-      font-size: 12.6px;
+      font-size: 12.5px;
       line-height: 1.55;
       word-break: break-word;
     }
@@ -205,6 +229,12 @@
       border-top-left-radius: 4px;
       color: #E2E8F0;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    .msg-row.bot.is-warn .msg-bubble {
+      background: rgba(120, 53, 15, 0.28);
+      border-color: rgba(251, 191, 36, 0.45);
+      color: #FEF3C7;
     }
 
     .msg-row.bot.is-error .msg-bubble {
@@ -241,6 +271,149 @@
       text-align: right;
     }
 
+    /* Daftar 7 Pilihan Menu di Dalam Chat */
+    .menu-options-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .menu-opt-btn {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      background: rgba(11, 25, 44, 0.82);
+      color: #E0F2FE;
+      font-size: 11.8px;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      transition: transform 0.12s, border-color 0.2s, background 0.2s;
+    }
+
+    .menu-opt-btn:active {
+      transform: scale(0.98);
+      border-color: #38BDF8;
+      background: rgba(56, 189, 248, 0.18);
+    }
+
+    .menu-opt-btn.opt-saran {
+      border-color: rgba(34, 197, 94, 0.42);
+      color: #BBF7D0;
+    }
+
+    .menu-opt-btn.opt-kritik {
+      border-color: rgba(251, 191, 36, 0.45);
+      color: #FEF08A;
+    }
+
+    .menu-opt-btn.opt-bebas {
+      border-color: rgba(168, 85, 247, 0.48);
+      background: rgba(88, 28, 135, 0.22);
+      color: #E9D5FF;
+    }
+
+    .opt-tag {
+      font-size: 9.2px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(56, 189, 248, 0.16);
+      color: #7DD3FC;
+      flex-shrink: 0;
+    }
+
+    .menu-opt-btn.opt-saran .opt-tag {
+      background: rgba(34, 197, 94, 0.18);
+      color: #86EFAC;
+    }
+
+    .menu-opt-btn.opt-kritik .opt-tag {
+      background: rgba(251, 191, 36, 0.18);
+      color: #FDE68A;
+    }
+
+    .menu-opt-btn.opt-bebas .opt-tag {
+      background: rgba(168, 85, 247, 0.25);
+      color: #D8B4FE;
+    }
+
+    /* Kartu Notif Penilaian Aplikasi */
+    .rating-card {
+      margin-top: 8px;
+      padding: 11px;
+      border-radius: 12px;
+      background: rgba(11, 25, 44, 0.88);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      text-align: center;
+    }
+
+    .rating-stars {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin: 8px 0 10px;
+    }
+
+    .star-btn {
+      background: none;
+      border: none;
+      font-size: 26px;
+      line-height: 1;
+      color: #475569;
+      cursor: pointer;
+      transition: transform 0.12s, color 0.15s;
+    }
+
+    .star-btn.active {
+      color: #FBBF24;
+      text-shadow: 0 0 10px rgba(251, 191, 36, 0.45);
+    }
+
+    .star-btn:active {
+      transform: scale(1.18);
+    }
+
+    .rating-actions {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+    }
+
+    .btn-rate-submit {
+      flex: 1;
+      padding: 8px 10px;
+      border: none;
+      border-radius: 9px;
+      background: linear-gradient(90deg, #D97706, #FBBF24);
+      color: #0B192C;
+      font-size: 11.8px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-rate-submit:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-rate-skip {
+      padding: 8px 11px;
+      border-radius: 9px;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      background: transparent;
+      color: #94A3B8;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
     /* Indikator Mengetik */
     .typing-dots {
       display: inline-flex;
@@ -265,36 +438,36 @@
       40% { transform: scale(1.1); opacity: 1; }
     }
 
-    /* Pertanyaan Cepat */
-    .quick-wrap {
+    /* Bar Pintas di Atas Input */
+    .toolbar-mini {
       display: flex;
-      flex-wrap: wrap;
+      align-items: center;
       gap: 6px;
-      padding: 6px 2px 8px;
+      padding: 4px 2px 6px;
       flex-shrink: 0;
     }
 
-    .quick-wrap.hidden {
-      display: none;
-    }
-
-    .quick-chip {
-      padding: 6px 10px;
+    .btn-mini {
+      padding: 5px 10px;
       border-radius: 99px;
-      border: 1px solid rgba(56, 189, 248, 0.36);
+      border: 1px solid rgba(56, 189, 248, 0.34);
       background: rgba(17, 34, 64, 0.85);
       color: #BAE6FD;
-      font-size: 11px;
-      font-weight: 600;
+      font-size: 10.6px;
+      font-weight: 700;
       cursor: pointer;
-      text-align: left;
-      transition: transform 0.12s, background 0.2s, border-color 0.2s;
     }
 
-    .quick-chip:active {
+    .btn-mini:active {
       transform: scale(0.96);
-      background: rgba(56, 189, 248, 0.2);
       border-color: #38BDF8;
+    }
+
+    .btn-mini.exit-mode {
+      display: none;
+      border-color: rgba(248, 113, 113, 0.45);
+      background: rgba(127, 29, 29, 0.25);
+      color: #FCA5A5;
     }
 
     /* Bar Input Bawah */
@@ -348,9 +521,7 @@
       transition: transform 0.12s, opacity 0.2s;
     }
 
-    .btn-send:active {
-      transform: scale(0.94);
-    }
+    .btn-send:active { transform: scale(0.94); }
 
     .btn-send:disabled {
       opacity: 0.45;
@@ -375,11 +546,11 @@
           <span class="online-dot"></span>
           <div class="topbar-title">CHAT ASISTEN</div>
         </div>
-        <div class="topbar-sub">Bantuan Khusus Aplikasi KeyStore Manager</div>
+        <div class="topbar-sub">Asisten Resmi KeyStore Manager</div>
       </div>
 
       <div class="topbar-actions">
-        <button type="button" class="btn-icon" id="btnClearChat" title="Bersihkan Percakapan" aria-label="Bersihkan Percakapan">
+        <button type="button" class="btn-icon" id="btnClearChat" title="Mulai Ulang Sesi" aria-label="Mulai Ulang Sesi">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="3 6 5 6 21 6"></polyline>
             <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
@@ -401,30 +572,29 @@
       </div>
     </header>
 
-    <!-- INFO CAKUPAN ASISTEN -->
-    <div class="scope-strip">
-      Asisten ini khusus membantu penggunaan, fitur, dan kendala aplikasi KeyStore Manager &amp; KMK.
+    <!-- STRIP MODE & SISA KUOTA HARIAN -->
+    <div class="status-strip">
+      <div class="mode-badge" id="modeBadge">Mode: Asisten Aplikasi KSM</div>
+      <div class="quota-badge" id="quotaBadge">Kuota Bebas: 2/2</div>
     </div>
 
-    <!-- DAFTAR PESAN -->
+    <!-- DAFTAR PESAN (AWAL BLANK 1-3 DETIK) -->
     <main class="chat-list" id="chatList"></main>
 
-    <!-- TOMBOL PERTANYAAN CEPAT -->
-    <div class="quick-wrap" id="quickWrap">
-      <button type="button" class="quick-chip" data-q="Bagaimana cara pakai Scan Nota saat bengkel sedang ramai?">Scan nota saat ramai</button>
-      <button type="button" class="quick-chip" data-q="Bagaimana cara cari riwayat servis dan cetak PDF?">Cari riwayat &amp; PDF</button>
-      <button type="button" class="quick-chip" data-q="Apa saja fungsi 12 menu utama di KeyStore Manager?">Fungsi 12 menu KSM</button>
-      <button type="button" class="quick-chip" data-q="Bagaimana cara kerja aplikasi pelanggan KMK dan Kunci Akses?">Cara kerja KMK</button>
+    <!-- BAR PINTAS -->
+    <div class="toolbar-mini">
+      <button type="button" class="btn-mini" id="btnShowMenu">Menu Pilihan</button>
+      <button type="button" class="btn-mini exit-mode" id="btnExitMode">Selesai &amp; Kembali</button>
     </div>
 
-    <!-- INPUT PESAN -->
+    <!-- KOTAK INPUT BAWAH (TETAP TAMPIL SEJAK AWAL) -->
     <form class="composer" id="chatForm">
       <textarea
         class="composer-input"
         id="chatInput"
         rows="1"
         maxlength="1000"
-        placeholder="Tanyakan seputar aplikasi KSM..."
+        placeholder="Ketik pesan Kaka di sini..."
         autocomplete="off"></textarea>
       <button type="submit" class="btn-send" id="btnSend" title="Kirim Pesan" aria-label="Kirim Pesan">
         <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
@@ -437,7 +607,18 @@
 
   <script src="./config.js"></script>
   <script>
-    const STORAGE_CHAT_KEY = 'ksm_chat_asisten_session_v1';
+    const MAX_FREE_QUOTA = 2;
+    const QUOTA_STORAGE_KEY = 'ksm_chat_free_quota_v1';
+
+    const PENUTUP_KAKA =
+      '\n\nApakah ada lagi Ka pertanyaannya? Silakan jangan sungkan, Kaka tinggal kasih pertanyaan apa saja, insyaallah kami bantu maksimalkan.';
+
+    const PESAN_KUOTA_HABIS_1 =
+      'Mohon maaf Kaka, berhubung biaya layanan perawatan Servernya lumayan 😅😅 dan pengerjaan setiap kali updatenya membutuhkan waktu, untuk saat ini syukuri dulu yahh Ka, sabar ya Ka, nanti akan ada gebrakan Fitur Canggih dari aplikasi ini setara Aplikasi PRO dan PREMIUM.\n\n' +
+      'Jadi jatah untuk pertanyaan bebasnya di aplikasi ini hanya sampai 2 kali / hari, tunggu besok lagi kuota ter-reset. Tapi kalau untuk pertanyaan seputar aplikasi, saran, dan kritik Free ya Ka. Mohon Maaf 🙏🙏🙏, terima kasih Kaka.';
+
+    const PESAN_KUOTA_HABIS_2 =
+      'Sekali lagi saya mohon maaf Kaka, berhubung biaya layanan perawatan Servernya lumayan 😅😅 dan pengerjaan setiap kali updatenya membutuhkan waktu dan proses hanya dapat jatah chat bebas 2x 1 hari,,, sekali lagi saya mohon maaf 🙏🙏🙏, terima kasih Kaka.';
 
     // Validasi sesi login aktif
     const rawSession = localStorage.getItem('ks_session');
@@ -453,7 +634,7 @@
       window.location.replace('./homescreen.html');
     }
 
-    // Ambil konteks profil bengkel aktif
+    // Ambil konteks registrasi bengkel aktif
     let profObj = {};
     try {
       profObj = JSON.parse(localStorage.getItem('ks_bengkel_profile') || '{}') || {};
@@ -463,19 +644,115 @@
 
     const bengkelCtx = {
       namaBengkel: profObj.NAMA_BENGKEL || localStorage.getItem('ks_nama_bengkel') || localStorage.getItem('ks_file_name') || 'Mitra Bengkel',
-      owner: profObj.OWNER || (sessionObj ? (sessionObj.username || sessionObj.name) : '') || 'Owner',
+      owner: profObj.OWNER || (sessionObj ? (sessionObj.username || sessionObj.name) : '') || 'Kaka',
       idBengkel: profObj.ID_BENGKEL || localStorage.getItem('ks_id_bengkel') || (sessionObj ? sessionObj.id : '') || '-',
       appVersion: localStorage.getItem('ks_app_version') || (typeof APP_CONFIG !== 'undefined' && APP_CONFIG.APP_VERSION ? APP_CONFIG.APP_VERSION : '1.0.5')
     };
 
     const chatList = document.getElementById('chatList');
-    const quickWrap = document.getElementById('quickWrap');
     const chatForm = document.getElementById('chatForm');
     const chatInput = document.getElementById('chatInput');
     const btnSend = document.getElementById('btnSend');
+    const modeBadge = document.getElementById('modeBadge');
+    const quotaBadge = document.getElementById('quotaBadge');
+    const btnShowMenu = document.getElementById('btnShowMenu');
+    const btnExitMode = document.getElementById('btnExitMode');
 
-    let chatHistory = []; // Format: [{ role: 'user' | 'model', text: '...', time: '06:20' }]
+    // Mode chat: 'NORMAL' | 'SARAN' | 'KRITIK' | 'BEBAS'
+    let activeMode = 'NORMAL';
+    let chatHistory = [];
     let isSending = false;
+    let greetingTimers = [];
+    let totalQuestionsAnswered = 0;
+    let hasShownRatingPrompt = false;
+
+    function getTodayDateKey() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return y + '-' + m + '-' + d;
+    }
+
+    function getQuotaData() {
+      const today = getTodayDateKey();
+      try {
+        const raw = localStorage.getItem(QUOTA_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.date === today && typeof parsed.used === 'number') {
+            return {
+              date: today,
+              used: Math.max(0, parsed.used),
+              warnCount: typeof parsed.warnCount === 'number' ? Math.max(0, parsed.warnCount) : 0
+            };
+          }
+        }
+      } catch (e) {}
+      const fresh = { date: today, used: 0, warnCount: 0 };
+      localStorage.setItem(QUOTA_STORAGE_KEY, JSON.stringify(fresh));
+      return fresh;
+    }
+
+    function incrementQuotaUsed() {
+      const q = getQuotaData();
+      q.used += 1;
+      localStorage.setItem(QUOTA_STORAGE_KEY, JSON.stringify(q));
+      updateQuotaBadge();
+    }
+
+    function showQuotaExhaustedMessage() {
+      const q = getQuotaData();
+      const msg = q.warnCount === 0 ? PESAN_KUOTA_HABIS_1 : PESAN_KUOTA_HABIS_2;
+      q.warnCount += 1;
+      localStorage.setItem(QUOTA_STORAGE_KEY, JSON.stringify(q));
+      setChatMode('NORMAL');
+      appendMessageUI('model', msg, { variant: 'is-warn' });
+    }
+
+    function getRemainingQuota() {
+      const q = getQuotaData();
+      return Math.max(0, MAX_FREE_QUOTA - q.used);
+    }
+
+    function updateQuotaBadge() {
+      const sisa = getRemainingQuota();
+      quotaBadge.textContent = 'Kuota Bebas: ' + sisa + '/' + MAX_FREE_QUOTA;
+      quotaBadge.classList.toggle('empty', sisa <= 0);
+    }
+
+    function setChatMode(newMode) {
+      activeMode = newMode;
+      modeBadge.className = 'mode-badge';
+
+      if (newMode === 'SARAN') {
+        modeBadge.textContent = 'Mode: Kirim Saran ke Developer (Free)';
+        modeBadge.classList.add('is-saran');
+        chatInput.placeholder = 'Tulis saran Kaka untuk Developer...';
+        btnExitMode.style.display = 'inline-block';
+      } else if (newMode === 'KRITIK') {
+        modeBadge.textContent = 'Mode: Kirim Kritik ke Developer (Free)';
+        modeBadge.classList.add('is-kritik');
+        chatInput.placeholder = 'Tulis kritik membangun Kaka di sini...';
+        btnExitMode.style.display = 'inline-block';
+      } else if (newMode === 'BEBAS') {
+        modeBadge.textContent = 'Mode: Pertanyaan Bebas KSM';
+        chatInput.placeholder = 'Tulis pertanyaan bebas Kaka seputar KSM...';
+        btnExitMode.style.display = 'inline-block';
+      } else {
+        modeBadge.textContent = 'Mode: Asisten Aplikasi KSM';
+        chatInput.placeholder = 'Ketik pesan Kaka di sini...';
+        btnExitMode.style.display = 'none';
+      }
+    }
+
+    function getGreetingTimeWord() {
+      const h = new Date().getHours();
+      if (h >= 4 && h < 11) return 'pagi';
+      if (h >= 11 && h < 15) return 'siang';
+      if (h >= 15 && h < 18) return 'sore';
+      return 'malam';
+    }
 
     function getTimeNow() {
       const now = new Date();
@@ -502,9 +779,10 @@
       chatList.scrollTop = chatList.scrollHeight;
     }
 
-    function appendMessageUI(role, text, timeStr, isError) {
+    function appendMessageUI(role, text, opts) {
+      const options = opts || {};
       const row = document.createElement('div');
-      row.className = 'msg-row ' + (role === 'user' ? 'user' : 'bot') + (isError ? ' is-error' : '');
+      row.className = 'msg-row ' + (role === 'user' ? 'user' : 'bot') + (options.variant ? ' ' + options.variant : '');
 
       const sender = document.createElement('div');
       sender.className = 'msg-sender';
@@ -514,9 +792,17 @@
       bubble.className = 'msg-bubble';
       bubble.innerHTML = formatBubbleText(text);
 
+      if (options.withMenu) {
+        bubble.appendChild(createMenuButtonsNode());
+      }
+
+      if (options.extraNode) {
+        bubble.appendChild(options.extraNode);
+      }
+
       const timeEl = document.createElement('div');
       timeEl.className = 'msg-time';
-      timeEl.textContent = timeStr || getTimeNow();
+      timeEl.textContent = options.time || getTimeNow();
 
       row.appendChild(sender);
       row.appendChild(bubble);
@@ -550,66 +836,313 @@
       if (el) el.remove();
     }
 
-    function saveHistorySession() {
-      try {
-        sessionStorage.setItem(STORAGE_CHAT_KEY, JSON.stringify(chatHistory.slice(-20)));
-      } catch (e) {}
+    // Notif Penilaian Aplikasi setelah > 2x pertanyaan (pada pertanyaan ke-3)
+    function trackQuestionAndMaybeAskRating() {
+      totalQuestionsAnswered += 1;
+      if (totalQuestionsAnswered > 2 && !hasShownRatingPrompt) {
+        hasShownRatingPrompt = true;
+        setTimeout(() => {
+          appendRatingCardUI();
+        }, 700);
+      }
     }
 
-    function renderWelcomeAndHistory() {
-      chatList.innerHTML = '';
-      const salam =
-        'Halo **' + bengkelCtx.namaBengkel + '**! Saya **Asisten Resmi KeyStore Manager**.\n\n' +
-        'Silakan tanyakan seputar cara pakai fitur **Histori Service** (Scan Nota kamera & galeri, cari riwayat, cetak PDF), status akun, peta **12 menu KSM**, maupun alur aplikasi pelanggan **KMK**.';
-      appendMessageUI('model', salam, getTimeNow(), false);
+    function appendRatingCardUI() {
+      let selectedRating = 0;
 
-      if (chatHistory.length > 0) {
-        quickWrap.classList.add('hidden');
-        chatHistory.forEach((item) => {
-          appendMessageUI(item.role, item.text, item.time, false);
+      const card = document.createElement('div');
+      card.className = 'rating-card';
+
+      const starsWrap = document.createElement('div');
+      starsWrap.className = 'rating-stars';
+
+      const starButtons = [];
+      for (let s = 1; s <= 5; s++) {
+        const sb = document.createElement('button');
+        sb.type = 'button';
+        sb.className = 'star-btn';
+        sb.textContent = '★';
+        sb.setAttribute('aria-label', 'Bintang ' + s);
+        sb.addEventListener('click', () => {
+          selectedRating = s;
+          starButtons.forEach((btn, idx) => {
+            btn.classList.toggle('active', idx < selectedRating);
+          });
+          btnSubmit.disabled = false;
         });
-      } else {
-        quickWrap.classList.remove('hidden');
+        starButtons.push(sb);
+        starsWrap.appendChild(sb);
+      }
+
+      const actions = document.createElement('div');
+      actions.className = 'rating-actions';
+
+      const btnSubmit = document.createElement('button');
+      btnSubmit.type = 'button';
+      btnSubmit.className = 'btn-rate-submit';
+      btnSubmit.textContent = 'Kirim Penilaian';
+      btnSubmit.disabled = true;
+
+      const btnSkip = document.createElement('button');
+      btnSkip.type = 'button';
+      btnSkip.className = 'btn-rate-skip';
+      btnSkip.textContent = 'Nanti';
+
+      btnSubmit.addEventListener('click', async () => {
+        if (!selectedRating) return;
+        btnSubmit.disabled = true;
+        btnSubmit.textContent = 'Mengirim...';
+        btnSkip.style.display = 'none';
+
+        try {
+          if (typeof APP_CONFIG !== 'undefined' && APP_CONFIG.PUSAT_API_URL) {
+            await fetch(APP_CONFIG.PUSAT_API_URL, {
+              method: 'POST',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify({
+                action: 'kirimUmpanBalik',
+                kategori: 'RATING',
+                idBengkel: bengkelCtx.idBengkel,
+                namaBengkel: bengkelCtx.namaBengkel,
+                owner: bengkelCtx.owner,
+                rating: selectedRating,
+                pesan: '[RATING ' + selectedRating + '/5] Penilaian aplikasi dari Chat Asisten KSM',
+                sumber: 'CHAT_ASISTEN_KSM'
+              })
+            });
+          }
+        } catch (err) {}
+
+        card.innerHTML =
+          '<div style="color:#86EFAC;font-weight:800;font-size:12px;">Terima kasih banyak Ka atas penilaian ' +
+          '★'.repeat(selectedRating) + ' (' + selectedRating + '/5)! Dukungan Kaka sangat berarti buat Developer 🙏</div>';
+        scrollToBottom();
+      });
+
+      btnSkip.addEventListener('click', () => {
+        card.innerHTML = '<div style="color:#94A3B8;font-size:11.5px;">Siap Ka, kapan saja Kaka berkenan memberi penilaian, kami selalu terbuka.</div>';
+      });
+
+      actions.appendChild(btnSubmit);
+      actions.appendChild(btnSkip);
+      card.appendChild(starsWrap);
+      card.appendChild(actions);
+
+      appendMessageUI(
+        'model',
+        'Oh iya Ka, boleh minta waktunya sebentar? Bagaimana penilaian Kaka terhadap **Aplikasi KeyStore Manager** sejauh ini? Ketuk bintang di bawah ya Ka:',
+        { extraNode: card }
+      );
+    }
+
+    // 7 Pilihan Menu Interaktif (6 Free, 1 Pertanyaan Bebas 2x/hari)
+    function createMenuButtonsNode() {
+      const wrap = document.createElement('div');
+      wrap.className = 'menu-options-wrap';
+      const sisa = getRemainingQuota();
+
+      const items = [
+        { key: 'scan_ramai', label: 'Scan Nota saat kondisi bengkel ramai', tag: 'FREE', cls: '' },
+        { key: 'cari_pdf', label: 'Cari Riwayat Service Konsumen + convert PDF untuk di kirim via WA', tag: 'FREE', cls: '' },
+        { key: 'fungsi_12', label: 'Fungsi 12 menu Home Di KeyStore Manager', tag: 'FREE', cls: '' },
+        { key: 'cara_kerja', label: 'Cara kerja Aplikasi KeyStore Manager', tag: 'FREE', cls: '' },
+        { key: 'saran', label: 'Saran dan Masukan untuk Developer', tag: 'FREE', cls: 'opt-saran' },
+        { key: 'kritik', label: 'Kritik', tag: 'FREE', cls: 'opt-kritik' },
+        { key: 'bebas', label: 'Pertanyaan Bebas', tag: 'Kuota ' + sisa + '/' + MAX_FREE_QUOTA, cls: 'opt-bebas' }
+      ];
+
+      items.forEach((item) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'menu-opt-btn ' + item.cls;
+        btn.innerHTML = '<span>' + escapeHtml(item.label) + '</span><span class="opt-tag">' + escapeHtml(item.tag) + '</span>';
+        btn.addEventListener('click', () => handleMenuOptionClick(item.key, item.label));
+        wrap.appendChild(btn);
+      });
+
+      return wrap;
+    }
+
+    // Jawaban Instan 0-Kuota AI untuk 4 Panduan + Aktivasi Mode Saran/Kritik/Bebas
+    function handleMenuOptionClick(key, label) {
+      if (isSending) return;
+
+      appendMessageUI('user', label);
+
+      if (key === 'scan_ramai') {
+        setChatMode('NORMAL');
+        const jawaban =
+          'Siap Ka, kalau bengkel lagi ramai banget supaya antrean konsumen tidak tertahan, Kaka pakai **Cara Galeri** saja:\n\n' +
+          '1. Setelah selesai servis dan tulis nota manual, langsung foto dulu notanya pakai **kamera HP biasa** sebelum diserahkan ke konsumen.\n' +
+          '2. Nanti saat bengkel sudah senggang atau setelah tutup bengkel, buka menu **Histori Service → Scan Nota**.\n' +
+          '3. Tekan tombol **Galeri**, lalu pilih foto nota yang tadi disimpan satu per satu.\n' +
+          '4. Tunggu sistem membaca tulisannya, cek/revisi sebentar bila ada yang kurang pas, lalu tekan **Simpan**.\n\n' +
+          'Praktis banget kan Ka, kerjaan bengkel tetap ngebut dan pembukuan tetap rapi.' +
+          PENUTUP_KAKA;
+        setTimeout(() => {
+          appendMessageUI('model', jawaban);
+          trackQuestionAndMaybeAskRating();
+        }, 350);
+        return;
+      }
+
+      if (key === 'cari_pdf') {
+        setChatMode('NORMAL');
+        const jawaban =
+          'Ok Ka, ini cara cepat cari riwayat servis konsumen sekaligus convert PDF untuk dikirim ke WhatsApp:\n\n' +
+          '1. Buka menu **Histori Service** di layar utama.\n' +
+          '2. Ketuk kotak panjang bertuliskan **HISTORI SERVICE** di bagian atas layar, lalu ketik **Nama Konsumen**, **Alamat**, atau **Type Motor**.\n' +
+          '3. Setelah data riwayatnya tampil, tekan ikon **Lup (Cari)** di pojok kanan atas.\n' +
+          '4. Akan muncul **tombol merah PDF** di bagian bawah layar — tekan tombol itu untuk menyimpan/mencetak file PDF riwayatnya.\n' +
+          '5. File PDF tersebut bisa langsung Kaka kirim ke konsumen lewat **WhatsApp** sebagai bukti riwayat servis.' +
+          PENUTUP_KAKA;
+        setTimeout(() => {
+          appendMessageUI('model', jawaban);
+          trackQuestionAndMaybeAskRating();
+        }, 350);
+        return;
+      }
+
+      if (key === 'fungsi_12') {
+        setChatMode('NORMAL');
+        const jawaban =
+          'Siap Ka, berikut ringkasan **12 Menu Utama KeyStore Manager**:\n\n' +
+          '1. **Histori Service (Aktif):** Scan nota otomatis (kamera & galeri), cari 3 kolom, edit, lihat foto nota, dan cetak PDF.\n' +
+          '2. **Data Konsumen:** Data pelanggan, daftar motor, Kunci Akses aplikasi pelanggan (KMK), & sinkron servis bengkel luar.\n' +
+          '3. **Part & Jasa:** Katalog sparepart, oli, harga modal/jual, stok barang, dan tarif jasa servis.\n' +
+          '4. **Buat Nota:** Buat nota digital dari HP yang otomatis terhubung ke stok, Histori, Kas, dan Pengingat.\n' +
+          '5. **Kas & Pembukuan:** Catat uang masuk-keluar, kulakan, operasional, barang titipan, kasbon, & rekap laba bersih.\n' +
+          '6. **Jadwal & Pengingat:** Daftar jatuh tempo ganti oli & servis berkala dari saran mekanik.\n' +
+          '7. **WA Delivery:** Kirim nota atau pengingat personal ke pelanggan tertentu.\n' +
+          '8. **Chat Asisten (Aktif):** Bantuan khusus penggunaan aplikasi KSM, kirim Saran & Kritik ke Developer.\n' +
+          '9. **Grup Mitra:** Ruang diskusi sesama bengkel mitra aktif & Admin Pusat.\n' +
+          '10. **Buku Catatan:** Arsip pribadi temuan trouble sepeda motor dan solusinya.\n' +
+          '11. **Setting:** Atur profil & logo bengkel, format nota, serta tautan KMK.\n' +
+          '12. **About / Tentang (Aktif):** Kisah Developer KD.TECH, kontak WA Developer, dan panduan lengkap aplikasi.' +
+          PENUTUP_KAKA;
+        setTimeout(() => {
+          appendMessageUI('model', jawaban);
+          trackQuestionAndMaybeAskRating();
+        }, 350);
+        return;
+      }
+
+      if (key === 'cara_kerja') {
+        setChatMode('NORMAL');
+        const jawaban =
+          'Ok Ka, **KeyStore Manager (KSM)** dibuat khusus untuk bengkel sepeda motor mandiri dengan konsep **sekali input, terpakai semua**:\n\n' +
+          '1. **Data Terpisah & Aman:** Setiap bengkel mitra punya ruang **Data_Base Server** sendiri yang tidak tercampur dengan bengkel lain.\n' +
+          '2. **Ringan Tanpa Admin:** Kaka cukup foto nota di menu **Histori Service** (langsung kamera atau lewat Galeri saat ramai), maka riwayat & foto nota otomatis tersimpan rapi.\n' +
+          '3. **Terhubung ke Aplikasi Pelanggan (KMK):** Ke depannya pelanggan bisa mencatat servis bengkel luar di KMK, dan riwayat bengkel mitra hanya terbuka setelah diberi **Kunci Akses** dari bengkel Kaka—sehingga mekanik tahu part apa saja yang baru diganti di luar agar tidak salah ganti.\n' +
+          '4. **Update Bertahap:** Menu lain sedang disempurnakan Developer dan akan otomatis hadir lewat notifikasi Update di HP Kaka.' +
+          PENUTUP_KAKA;
+        setTimeout(() => {
+          appendMessageUI('model', jawaban);
+          trackQuestionAndMaybeAskRating();
+        }, 350);
+        return;
+      }
+
+      if (key === 'saran') {
+        setChatMode('SARAN');
+        const balasan =
+          'Ok Ka, silakan utarakan apa yang ingin Kaka sarankan untuk Developer. Nanti kami bantu menyampaikannya ke Developer, silakan Ka.';
+        setTimeout(() => {
+          appendMessageUI('model', balasan);
+          chatInput.focus();
+        }, 300);
+        return;
+      }
+
+      if (key === 'kritik') {
+        setChatMode('KRITIK');
+        const balasan =
+          'Siap Ka, silakan utarakan kritik membangun dari Kaka untuk Developer. Semua masukan Kaka sangat berarti agar aplikasi KSM semakin mantap, silakan Ka.';
+        setTimeout(() => {
+          appendMessageUI('model', balasan);
+          chatInput.focus();
+        }, 300);
+        return;
+      }
+
+      if (key === 'bebas') {
+        const sisa = getRemainingQuota();
+        if (sisa <= 0) {
+          setTimeout(() => showQuotaExhaustedMessage(), 300);
+          return;
+        }
+        setChatMode('BEBAS');
+        const balasan =
+          'Siap Ka, Kaka sedang masuk ke **Pertanyaan Bebas** (sisa kuota hari ini: **' + sisa + '/' + MAX_FREE_QUOTA + '**).\n\n' +
+          'Silakan ketik pertanyaan Kaka seputar aplikasi KeyStore Manager di kotak bawah ya Ka.';
+        setTimeout(() => {
+          appendMessageUI('model', balasan);
+          chatInput.focus();
+        }, 300);
       }
     }
 
-    // Muat ulang riwayat sementara di sesi browser (jika ada)
-    try {
-      const saved = sessionStorage.getItem(STORAGE_CHAT_KEY);
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed)) chatHistory = parsed;
+    // Kirim Saran / Kritik diam-diam ke Server Admin Pusat (tab UMPAN_BALIK)
+    async function kirimSaranKritikKePusat(kategori, isiPesan) {
+      isSending = true;
+      btnSend.disabled = true;
+      showTypingUI();
+
+      try {
+        if (typeof APP_CONFIG !== 'undefined' && APP_CONFIG.PUSAT_API_URL) {
+          await fetch(APP_CONFIG.PUSAT_API_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              action: 'kirimUmpanBalik',
+              kategori: kategori,
+              idBengkel: bengkelCtx.idBengkel,
+              namaBengkel: bengkelCtx.namaBengkel,
+              owner: bengkelCtx.owner,
+              rating: 5,
+              pesan: '[' + kategori + '] ' + isiPesan,
+              isiAsli: isiPesan,
+              sumber: 'CHAT_ASISTEN_KSM'
+            })
+          });
+        }
+      } catch (err) {
+        // Tetap tampilkan respons ramah agar pengalaman pengguna mulus
+      } finally {
+        removeTypingUI();
+        isSending = false;
+        btnSend.disabled = false;
       }
-    } catch (e) {
-      chatHistory = [];
+
+      const labelJenis = kategori === 'KRITIK' ? 'kritiknya' : 'sarannya';
+      const balasan =
+        'Ok Ka, nanti akan segera kami sampaikan ke Developer. Untuk proses penyampaian membutuhkan waktu kurang lebih **1 x 24 jam**, harap sabar yah Ka.\n\n' +
+        'Ada lagi Ka untuk ' + labelJenis + '? (Kalau sudah cukup, Kaka bisa tekan tombol **Selesai & Kembali** atau **Menu Pilihan** di bawah ya Ka).';
+
+      appendMessageUI('model', balasan);
+      trackQuestionAndMaybeAskRating();
     }
 
-    renderWelcomeAndHistory();
-
-    async function sendMessage(text) {
-      const cleanText = String(text || '').trim();
-      if (!cleanText || isSending) return;
+    // Kirim Pertanyaan Bebas ke AI Backend (Maksimal 2x / hari)
+    async function kirimPertanyaanBebasAI(cleanText) {
+      if (getRemainingQuota() <= 0) {
+        showQuotaExhaustedMessage();
+        return;
+      }
 
       if (typeof APP_CONFIG === 'undefined' || !APP_CONFIG.API_URL) {
-        appendMessageUI('model', 'Konfigurasi server aplikasi belum ditemukan. Silakan muat ulang halaman.', getTimeNow(), true);
+        appendMessageUI('model', 'Maaf Ka, konfigurasi server aplikasi belum ditemukan. Silakan muat ulang halaman ya Ka.', { variant: 'is-error' });
         return;
       }
 
       isSending = true;
       btnSend.disabled = true;
-      quickWrap.classList.add('hidden');
 
-      const userTime = getTimeNow();
-      appendMessageUI('user', cleanText, userTime, false);
-
-      // Ambil maksimal 6 pesan sebelum pesan saat ini sebagai konteks
       const historyPayload = chatHistory.slice(-6).map((h) => ({
         role: h.role,
         text: h.text
       }));
 
-      chatInput.value = '';
-      chatInput.style.height = 'auto';
       showTypingUI();
 
       try {
@@ -635,25 +1168,24 @@
         removeTypingUI();
 
         if (result && result.status === 'success' && result.reply) {
-          const replyTime = getTimeNow();
-          appendMessageUI('model', result.reply, replyTime, false);
+          incrementQuotaUsed();
+          appendMessageUI('model', result.reply);
 
-          chatHistory.push({ role: 'user', text: cleanText, time: userTime });
-          chatHistory.push({ role: 'model', text: result.reply, time: replyTime });
-          saveHistorySession();
+          chatHistory.push({ role: 'user', text: cleanText });
+          chatHistory.push({ role: 'model', text: result.reply });
+          trackQuestionAndMaybeAskRating();
         } else {
           const errMsg = (result && result.message)
             ? result.message
-            : 'Asisten belum dapat merespons. Silakan coba lagi sebentar lagi.';
-          appendMessageUI('model', errMsg, getTimeNow(), true);
+            : 'Maaf Ka, asisten belum dapat merespons. Coba kirim ulang sebentar lagi ya Ka (kuota harian tidak terpotong).';
+          appendMessageUI('model', errMsg, { variant: 'is-error' });
         }
       } catch (err) {
         removeTypingUI();
         appendMessageUI(
           'model',
-          'Gagal terhubung ke server asisten. Pastikan koneksi internet stabil lalu coba kirim ulang, atau hubungi WA Developer 087864731582.',
-          getTimeNow(),
-          true
+          'Maaf Ka, gagal terhubung ke server asisten. Pastikan koneksi internet stabil lalu coba kirim ulang ya Ka (kuota harian Kaka tidak terpotong).',
+          { variant: 'is-error' }
         );
       } finally {
         isSending = false;
@@ -662,48 +1194,105 @@
       }
     }
 
+    // Proses Kirim Pesan dari Kotak Input
+    async function handleSendText(rawText) {
+      const cleanText = String(rawText || '').trim();
+      if (!cleanText || isSending) return;
+
+      chatInput.value = '';
+      chatInput.style.height = 'auto';
+      appendMessageUI('user', cleanText);
+
+      if (activeMode === 'SARAN') {
+        await kirimSaranKritikKePusat('SARAN', cleanText);
+        return;
+      }
+
+      if (activeMode === 'KRITIK') {
+        await kirimSaranKritikKePusat('KRITIK', cleanText);
+        return;
+      }
+
+      // Mode NORMAL atau BEBAS -> cek kuota 2x/hari
+      await kirimPertanyaanBebasAI(cleanText);
+    }
+
+    // Animasi Layar Blank 1-3 Detik lalu Sapaan Otomatis + 7 Pilihan
+    function startBlankGreetingSequence() {
+      greetingTimers.forEach((t) => clearTimeout(t));
+      greetingTimers = [];
+
+      chatList.innerHTML = '';
+      chatHistory = [];
+      totalQuestionsAnswered = 0;
+      hasShownRatingPrompt = false;
+      setChatMode('NORMAL');
+      updateQuotaBadge();
+
+      // 0 - 0.9 detik: layar chat benar-benar blank, kotak input bawah tetap tampil
+      const t1 = setTimeout(() => {
+        showTypingUI();
+      }, 900);
+
+      // ~2.1 detik: muncul sapaan otomatis nama registrasi + waktu + 7 pilihan
+      const t2 = setTimeout(() => {
+        removeTypingUI();
+        const waktu = getGreetingTimeWord();
+        const namaSapaan = bengkelCtx.namaBengkel && bengkelCtx.namaBengkel !== 'Mitra Bengkel'
+          ? bengkelCtx.namaBengkel
+          : bengkelCtx.owner;
+
+        const teksSapaan =
+          'HALO **' + namaSapaan + '**, Saya Asisten resmi KeyStore Manager, selamat **' + waktu + '**.\n\n' +
+          'Ada yang bisa kami bantu Ka? Bisa jelaskan permasalahan tentang Aplikasi KSM yang sekarang Kaka gunakan, atau Kaka bisa pilih pilihan di bawah ini, tinggal klik saja pilihannya:';
+
+        appendMessageUI('model', teksSapaan, { withMenu: true });
+      }, 2100);
+
+      greetingTimers.push(t1, t2);
+    }
+
     // Auto-resize textarea
     chatInput.addEventListener('input', () => {
       chatInput.style.height = 'auto';
       chatInput.style.height = Math.min(chatInput.scrollHeight, 108) + 'px';
     });
 
-    // Kirim lewat Enter (tanpa Shift) pada keyboard desktop
     chatInput.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' && !e.shiftKey && window.innerWidth > 600) {
         e.preventDefault();
-        sendMessage(chatInput.value);
+        handleSendText(chatInput.value);
       }
     });
 
     chatForm.addEventListener('submit', (e) => {
       e.preventDefault();
-      sendMessage(chatInput.value);
+      handleSendText(chatInput.value);
     });
 
-    // Klik tombol pertanyaan cepat
-    document.querySelectorAll('.quick-chip').forEach((chip) => {
-      chip.addEventListener('click', () => {
-        const q = chip.getAttribute('data-q') || chip.textContent;
-        sendMessage(q);
-      });
+    btnShowMenu.addEventListener('click', () => {
+      if (isSending) return;
+      setChatMode('NORMAL');
+      appendMessageUI('model', 'Siap Ka, ini daftar pilihan menu bantuan yang bisa Kaka klik langsung:', { withMenu: true });
     });
 
-    // Bersihkan riwayat chat di layar
+    btnExitMode.addEventListener('click', () => {
+      if (isSending) return;
+      setChatMode('NORMAL');
+      appendMessageUI('model', 'Ok Ka, kita kembali ke menu utama asisten ya Ka. Silakan pilih bantuan di bawah ini:', { withMenu: true });
+    });
+
     document.getElementById('btnClearChat').addEventListener('click', () => {
       if (isSending) return;
-      if (chatHistory.length === 0) return;
-      if (confirm('Bersihkan percakapan di layar ini?')) {
-        chatHistory = [];
-        sessionStorage.removeItem(STORAGE_CHAT_KEY);
-        renderWelcomeAndHistory();
-      }
+      startBlankGreetingSequence();
     });
 
-    // Kembali ke Home
     document.getElementById('btnBack').addEventListener('click', () => {
       window.location.href = './homescreen.html';
     });
+
+    // Jalankan layar blank 1-3 detik saat halaman dibuka
+    startBlankGreetingSequence();
   </script>
 
 </body>
