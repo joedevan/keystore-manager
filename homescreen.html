@@ -163,6 +163,59 @@
       border-color: #38BDF8;
     }
 
+    /* Ikon Lonceng Notifikasi di Topbar */
+    .btn-notif-bell {
+      position: relative;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: rgba(17, 34, 64, 0.85);
+      color: #94A3B8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .btn-notif-bell.has-unread {
+      border-color: rgba(251, 191, 36, 0.65);
+      background: rgba(245, 158, 11, 0.18);
+      color: #FDE68A;
+      animation: pulseGlow 1.8s infinite;
+    }
+
+    .btn-notif-bell:active {
+      color: #7DD3FC;
+      border-color: #38BDF8;
+    }
+
+    .notif-dot {
+      display: none;
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #EF4444;
+      box-shadow: 0 0 6px #EF4444;
+    }
+
+    .notif-dot.show {
+      display: block;
+    }
+
+    #notifModalMsg {
+      white-space: pre-wrap;
+      text-align: left;
+    }
+
+    #notifModalMsg.is-empty {
+      text-align: center;
+      color: #94A3B8;
+    }
+
     /* BAR STATUS PENDING / NONAKTIF */
     .status-topbar {
       display: none;
@@ -655,6 +708,14 @@
       <div class="header-right">
         <button type="button" class="btn-update" id="btnUpdate">
           <span class="update-dot"></span> Update
+        <button type="button" class="btn-notif-bell" id="btnNotifBell" title="Notifikasi Pusat" aria-label="Notifikasi Pusat">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+          </svg>
+          <span class="notif-dot" id="notifDot"></span>
+        </button>
+          
         </button>
         <span class="role-badge" id="roleBadge">Owner</span>
         <button type="button" class="btn-logout-icon" id="btnLogout" title="Kunci / Keluar Akun" aria-label="Keluar Akun">
@@ -848,6 +909,21 @@
     </div>
   </div>
 
+  <!-- POP-UP NOTIFIKASI PUSAT -->
+  <div class="dev-modal-overlay" id="notifModal" role="dialog" aria-modal="true" aria-labelledby="notifModalTitle">
+    <div class="dev-modal-box">
+      <div class="dev-modal-icon" style="color:#FBBF24; border-color:rgba(251,191,36,0.4); background:rgba(245,158,11,0.14);" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+          <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+        </svg>
+      </div>
+      <div class="dev-modal-title" id="notifModalTitle">Notifikasi Pusat</div>
+      <div class="dev-modal-msg is-empty" id="notifModalMsg">Belum ada notifikasi dari Admin Pusat.</div>
+      <button type="button" class="dev-modal-btn" id="btnCloseNotifModal">Tutup</button>
+    </div>
+  </div>
+  
   <script src="./config.js"></script>
   <script>
     const PAGE_VERSION = '1.0.5';
@@ -1094,19 +1170,61 @@
 
     renderHomeState();
 
-    // Banner Notifikasi Pusat
+    // Notifikasi Pusat (Ikon Lonceng + Pop-Up, Ingat Status Sudah Dibaca)
+    const NOTIF_READ_KEY = 'ks_notif_read_msg';
     const notifBanner = document.getElementById('notifBanner');
-    const notifText = document.getElementById('notifText');
+    const btnNotifBell = document.getElementById('btnNotifBell');
+    const notifDot = document.getElementById('notifDot');
+    const notifModal = document.getElementById('notifModal');
+    const notifModalMsg = document.getElementById('notifModalMsg');
+    const btnCloseNotifModal = document.getElementById('btnCloseNotifModal');
+    let currentNotifMsg = '';
 
     function renderNotifPusat(msg) {
+      if (notifBanner) notifBanner.style.display = 'none';
+
       const clean = String(msg || '').trim();
-      if (clean && isActiveMode) {
-        notifText.textContent = 'Info Pusat: ' + clean;
-        notifBanner.style.display = 'flex';
-      } else {
-        notifBanner.style.display = 'none';
+      if (!clean) {
+        currentNotifMsg = '';
+        localStorage.removeItem(NOTIF_READ_KEY);
+        btnNotifBell.classList.remove('has-unread');
+        notifDot.classList.remove('show');
+        return;
       }
+
+      if (!isActiveMode) return;
+
+      currentNotifMsg = clean;
+      const lastRead = localStorage.getItem(NOTIF_READ_KEY) || '';
+      const isUnread = clean !== lastRead;
+
+      btnNotifBell.classList.toggle('has-unread', isUnread);
+      notifDot.classList.toggle('show', isUnread);
     }
+
+    renderNotifPusat(localStorage.getItem('ks_notif_pusat'));
+
+    btnNotifBell.addEventListener('click', () => {
+      if (currentNotifMsg) {
+        notifModalMsg.textContent = currentNotifMsg;
+        notifModalMsg.classList.remove('is-empty');
+        localStorage.setItem(NOTIF_READ_KEY, currentNotifMsg);
+        btnNotifBell.classList.remove('has-unread');
+        notifDot.classList.remove('show');
+      } else {
+        notifModalMsg.textContent = 'Belum ada notifikasi baru dari Admin Pusat.';
+        notifModalMsg.classList.add('is-empty');
+      }
+      notifModal.classList.add('open');
+    });
+
+    btnCloseNotifModal.addEventListener('click', () => {
+      notifModal.classList.remove('open');
+    });
+
+    notifModal.addEventListener('click', (e) => {
+      if (e.target === notifModal) notifModal.classList.remove('open');
+    });
 
     renderNotifPusat(localStorage.getItem('ks_notif_pusat'));
 
