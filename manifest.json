@@ -4,7 +4,7 @@
   "short_name": "KeyStore Manager",
   "description": "Aplikasi Manajemen dan Pembukuan KeyStore Manager",
   "start_url": "/keystore-manager/index.html",
-  "scope": "/keystore-manager/",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#0B192C",
   "theme_color": "#0B192C",
