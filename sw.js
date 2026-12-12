@@ -62,6 +62,7 @@ self.addEventListener('push', function (event) {
   }
 
   event.waitUntil(Promise.all(tasks));
+});
 
 self.addEventListener('notificationclick', function (event) {
   event.notification.close();
