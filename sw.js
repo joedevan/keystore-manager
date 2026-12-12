@@ -16,11 +16,16 @@ self.addEventListener('activate', function (event) {
         return self.clients.claim();
       })
   );
+});
 
-  // =========================================================================
+self.addEventListener('fetch', function () {
+  // Pass-through langsung ke jaringan
+});
+
+// =========================================================================
 // PENERIMA PUSH NOTIFIKASI FIREBASE (SAAT APLIKASI DI-CLOSE)
 // =========================================================================
-self.addEventListener('push', (event) => {
+self.addEventListener('push', function (event) {
   let title = 'Info Pusat KSM';
   let body = 'Ada pemberitahuan baru dari Admin Pusat.';
   let targetUrl = './homescreen.html';
@@ -54,14 +59,14 @@ self.addEventListener('push', (event) => {
   event.waitUntil(self.registration.showNotification(title, options));
 });
 
-self.addEventListener('notificationclick', (event) => {
+self.addEventListener('notificationclick', function (event) {
   event.notification.close();
   const targetUrl = (event.notification.data && event.notification.data.url)
     ? event.notification.data.url
     : './homescreen.html';
 
   event.waitUntil(
-    clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clientList) => {
+    clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (clientList) {
       for (let i = 0; i < clientList.length; i++) {
         const client = clientList[i];
         if (client.url.indexOf('/keystore-manager/') !== -1 && 'focus' in client) {
@@ -73,11 +78,4 @@ self.addEventListener('notificationclick', (event) => {
       }
     })
   );
-});
-
-  
-});
-
-self.addEventListener('fetch', function () {
-  // Pass-through langsung ke jaringan
 });
