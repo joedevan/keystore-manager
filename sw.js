@@ -1,5 +1,7 @@
-// Service Worker minimalis khusus pemicu Install WebAPK (Android 10+ & Chrome 120+)
-// Tanpa cache file HTML/CSS/JS + sapu bersih sisa cache versi lama
+// Service Worker KSM: WebAPK + Push Notifikasi + Antrean Kotak Masuk
+const NOTIF_QUEUE_CACHE = 'ksm-notif-inbox-queue';
+const NOTIF_QUEUE_KEY = 'ksm-notif-queue.json';
+
 self.addEventListener('install', function () {
   self.skipWaiting();
 });
@@ -9,6 +11,7 @@ self.addEventListener('activate', function (event) {
     caches.keys()
       .then(function (keys) {
         return Promise.all(keys.map(function (key) {
+          if (key === NOTIF_QUEUE_CACHE) return Promise.resolve();
           return caches.delete(key);
         }));
       })
@@ -21,6 +24,22 @@ self.addEventListener('activate', function (event) {
 self.addEventListener('fetch', function () {
   // Pass-through langsung ke jaringan
 });
+
+function simpanKeAntreanInbox(item) {
+  const queueUrl = new URL(NOTIF_QUEUE_KEY, self.registration.scope).href;
+  return caches.open(NOTIF_QUEUE_CACHE).then(function (cache) {
+    return cache.match(queueUrl).then(function (res) {
+      return res ? res.json().catch(function () { return []; }) : [];
+    }).then(function (list) {
+      if (!Array.isArray(list)) list = [];
+      list.unshift(item);
+      if (list.length > 30) list = list.slice(0, 30);
+      return cache.put(queueUrl, new Response(JSON.stringify(list), {
+        headers: { 'Content-Type': 'application/json' }
+      }));
+    });
+  }).catch(function () {});
+}
 
 // =========================================================================
 // PENERIMA PUSH NOTIFIKASI FIREBASE (SAAT APLIKASI DI-CLOSE)
@@ -46,17 +65,30 @@ self.addEventListener('push', function (event) {
     }
   }
 
-  const options = {
-  body: body,
-  icon: './icons/icon-192.png',
-  badge: './icons/icon-192.png',
-  vibrate: [120, 60, 120],
-  tag: 'ksm-pusat-' + Date.now(),
-  renotify: true,
-  data: { url: targetUrl }
-};
+  const now = Date.now();
+  const notifItem = {
+    id: 'push_' + now + '_' + Math.floor(Math.random() * 1000),
+    title: title,
+    body: body,
+    createdAt: now,
+    read: false
+  };
 
-  const tasks = [self.registration.showNotification(title, options)];
+  const options = {
+    body: body,
+    icon: './icons/icon-192.png',
+    badge: './icons/icon-192.png',
+    vibrate: [120, 60, 120],
+    tag: 'ksm-pusat-' + now,
+    renotify: true,
+    data: { url: targetUrl }
+  };
+
+  const tasks = [
+    simpanKeAntreanInbox(notifItem),
+    self.registration.showNotification(title, options)
+  ];
+
   if (self.navigator && 'setAppBadge' in self.navigator) {
     tasks.push(self.navigator.setAppBadge(1).catch(function () {}));
   }
@@ -71,13 +103,15 @@ self.addEventListener('notificationclick', function (event) {
   const rawUrl = (event.notification.data && event.notification.data.url)
     ? event.notification.data.url
     : './homescreen.html';
-  const fullTargetUrl = new URL(rawUrl, scopePrefix).href;
+
+  const openUrlObj = new URL(rawUrl, scopePrefix);
+  openUrlObj.searchParams.set('open_notif', '1');
+  const fullTargetUrl = openUrlObj.href;
 
   event.waitUntil(
     clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (clientList) {
       let targetClient = null;
 
-      // 1. Prioritaskan tab/jendela yang sudah membuka homescreen.html
       for (let i = 0; i < clientList.length; i++) {
         const c = clientList[i];
         if (c.url && c.url.indexOf(scopePrefix + 'homescreen.html') === 0) {
@@ -86,7 +120,6 @@ self.addEventListener('notificationclick', function (event) {
         }
       }
 
-      // 2. Jika tidak ada, pakai tab/jendela lain yang masih berada di aplikasi KSM
       if (!targetClient) {
         for (let i = 0; i < clientList.length; i++) {
           const c = clientList[i];
@@ -98,10 +131,19 @@ self.addEventListener('notificationclick', function (event) {
       }
 
       if (targetClient && 'focus' in targetClient) {
+        const isHome = targetClient.url && targetClient.url.indexOf(scopePrefix + 'homescreen.html') === 0;
+        if (!isHome && 'navigate' in targetClient) {
+          return targetClient.navigate(fullTargetUrl).then(function (navClient) {
+            return (navClient || targetClient).focus();
+          }).catch(function () {
+            return targetClient.focus();
+          });
+        }
+
         return targetClient.focus().then(function (focusedClient) {
           const activeClient = focusedClient || targetClient;
           if (activeClient && activeClient.postMessage) {
-            activeClient.postMessage({ type: 'KSM_NOTIF_CLICKED' });
+            activeClient.postMessage({ type: 'KSM_NOTIF_CLICKED', openInbox: true });
           }
           return activeClient;
         }).catch(function () {
