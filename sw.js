@@ -1,6 +1,7 @@
-// Service Worker KSM: WebAPK + Push Notifikasi + Antrean Kotak Masuk
+// Service Worker KSM: WebAPK + Push Notifikasi + Antrean Kotak Masuk + Opsi 1
 const NOTIF_QUEUE_CACHE = 'ksm-notif-inbox-queue';
 const NOTIF_QUEUE_KEY = 'ksm-notif-queue.json';
+const NOTIF_PREFS_KEY = 'ksm-notif-prefs.json';
 
 self.addEventListener('install', function () {
   self.skipWaiting();
@@ -39,6 +40,17 @@ function simpanKeAntreanInbox(item) {
       }));
     });
   }).catch(function () {});
+}
+
+function bacaPrefsNotif() {
+  const prefsUrl = new URL(NOTIF_PREFS_KEY, self.registration.scope).href;
+  return caches.open(NOTIF_QUEUE_CACHE).then(function (cache) {
+    return cache.match(prefsUrl);
+  }).then(function (res) {
+    return res ? res.json() : { noOpenBrowser: false };
+  }).catch(function () {
+    return { noOpenBrowser: false };
+  });
 }
 
 // =========================================================================
@@ -109,53 +121,60 @@ self.addEventListener('notificationclick', function (event) {
   const fullTargetUrl = openUrlObj.href;
 
   event.waitUntil(
-    clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (clientList) {
-      let targetClient = null;
-
-      for (let i = 0; i < clientList.length; i++) {
-        const c = clientList[i];
-        if (c.url && c.url.indexOf(scopePrefix + 'homescreen.html') === 0) {
-          targetClient = c;
-          break;
-        }
+    bacaPrefsNotif().then(function (prefs) {
+      // Jika Mode Layar Depan aktif di HP ini: cukup tutup notifikasi, jangan buka Chrome
+      if (prefs && prefs.noOpenBrowser === true) {
+        return;
       }
 
-      if (!targetClient) {
+      return clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (clientList) {
+        let targetClient = null;
+
         for (let i = 0; i < clientList.length; i++) {
           const c = clientList[i];
-          if (c.url && c.url.indexOf(scopePrefix) === 0) {
+          if (c.url && c.url.indexOf(scopePrefix + 'homescreen.html') === 0) {
             targetClient = c;
             break;
           }
         }
-      }
 
-      if (targetClient && 'focus' in targetClient) {
-        const isHome = targetClient.url && targetClient.url.indexOf(scopePrefix + 'homescreen.html') === 0;
-        if (!isHome && 'navigate' in targetClient) {
-          return targetClient.navigate(fullTargetUrl).then(function (navClient) {
-            return (navClient || targetClient).focus();
+        if (!targetClient) {
+          for (let i = 0; i < clientList.length; i++) {
+            const c = clientList[i];
+            if (c.url && c.url.indexOf(scopePrefix) === 0) {
+              targetClient = c;
+              break;
+            }
+          }
+        }
+
+        if (targetClient && 'focus' in targetClient) {
+          const isHome = targetClient.url && targetClient.url.indexOf(scopePrefix + 'homescreen.html') === 0;
+          if (!isHome && 'navigate' in targetClient) {
+            return targetClient.navigate(fullTargetUrl).then(function (navClient) {
+              return (navClient || targetClient).focus();
+            }).catch(function () {
+              return targetClient.focus();
+            });
+          }
+
+          return targetClient.focus().then(function (focusedClient) {
+            const activeClient = focusedClient || targetClient;
+            if (activeClient && activeClient.postMessage) {
+              activeClient.postMessage({ type: 'KSM_NOTIF_CLICKED', openInbox: true });
+            }
+            return activeClient;
           }).catch(function () {
-            return targetClient.focus();
+            if (clients.openWindow) {
+              return clients.openWindow(fullTargetUrl);
+            }
           });
         }
 
-        return targetClient.focus().then(function (focusedClient) {
-          const activeClient = focusedClient || targetClient;
-          if (activeClient && activeClient.postMessage) {
-            activeClient.postMessage({ type: 'KSM_NOTIF_CLICKED', openInbox: true });
-          }
-          return activeClient;
-        }).catch(function () {
-          if (clients.openWindow) {
-            return clients.openWindow(fullTargetUrl);
-          }
-        });
-      }
-
-      if (clients.openWindow) {
-        return clients.openWindow(fullTargetUrl);
-      }
+        if (clients.openWindow) {
+          return clients.openWindow(fullTargetUrl);
+        }
+      });
     })
   );
 });
