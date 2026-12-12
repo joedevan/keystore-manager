@@ -8,6 +8,13 @@
   "display": "standalone",
   "background_color": "#0B192C",
   "theme_color": "#0B192C",
+  "prefer_related_applications": false,
+  "related_applications": [
+    {
+      "platform": "webapp",
+      "url": "https://joedevan.github.io/keystore-manager/manifest.json"
+    }
+  ],
   "icons": [
     {
       "src": "/keystore-manager/icons/icon-192.png",
