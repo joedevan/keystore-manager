@@ -193,27 +193,230 @@
     .notif-dot {
       display: none;
       position: absolute;
-      top: 3px;
-      right: 3px;
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
+      top: -5px;
+      right: -5px;
+      min-width: 16px;
+      height: 16px;
+      padding: 0 4px;
+      border-radius: 99px;
       background: #EF4444;
-      box-shadow: 0 0 6px #EF4444;
+      color: #FFFFFF;
+      font-size: 9px;
+      font-weight: 800;
+      line-height: 16px;
+      text-align: center;
+      box-shadow: 0 0 6px rgba(239, 68, 68, 0.85);
     }
 
     .notif-dot.show {
-      display: block;
+      display: inline-block;
     }
 
-    #notifModalMsg {
-      white-space: pre-wrap;
+    /* Wadah Kotak Masuk Notifikasi (Belum Dibaca & Sudah Dibaca) */
+    .inbox-modal-box {
+      width: 100%;
+      max-width: 410px;
+      max-height: 82vh;
+      background: #0F213E;
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      border-radius: 18px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.6);
       text-align: left;
     }
 
-    #notifModalMsg.is-empty {
+    .inbox-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+    }
+
+    .inbox-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .inbox-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #F8FAFC;
+    }
+
+    .inbox-close-x {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: rgba(11, 25, 44, 0.85);
+      color: #CBD5E1;
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .inbox-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .inbox-tab {
+      padding: 7px 6px;
+      border-radius: 9px;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      background: rgba(11, 25, 44, 0.72);
+      color: #94A3B8;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .inbox-tab.active {
+      background: rgba(14, 165, 233, 0.22);
+      border-color: #38BDF8;
+      color: #E0F2FE;
+    }
+
+    .inbox-list {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-height: 160px;
+      max-height: 48vh;
+      padding-right: 2px;
+    }
+
+    .inbox-empty {
+      margin: auto;
       text-align: center;
       color: #94A3B8;
+      font-size: 12.5px;
+      padding: 26px 12px;
+    }
+
+    .inbox-item {
+      padding: 10px 11px;
+      border-radius: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      background: rgba(11, 25, 44, 0.65);
+      cursor: pointer;
+      transition: transform 0.1s, border-color 0.2s;
+    }
+
+    .inbox-item:active {
+      transform: scale(0.99);
+    }
+
+    .inbox-item.is-unread {
+      background: rgba(245, 158, 11, 0.12);
+      border-color: rgba(251, 191, 36, 0.55);
+    }
+
+    .inbox-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+
+    .inbox-item-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: #F8FAFC;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .inbox-item.is-read .inbox-item-title {
+      color: #CBD5E1;
+      font-weight: 700;
+    }
+
+    .inbox-status-pill {
+      font-size: 9px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 99px;
+      letter-spacing: 0.3px;
+    }
+
+    .inbox-status-pill.pill-unread {
+      background: rgba(251, 191, 36, 0.22);
+      border: 1px solid rgba(251, 191, 36, 0.6);
+      color: #FDE68A;
+    }
+
+    .inbox-status-pill.pill-read {
+      background: rgba(148, 163, 184, 0.14);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      color: #94A3B8;
+    }
+
+    .inbox-item-time {
+      font-size: 10px;
+      color: #94A3B8;
+      flex-shrink: 0;
+    }
+
+    .inbox-item-body {
+      font-size: 12.2px;
+      color: #E2E8F0;
+      line-height: 1.48;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .inbox-item.is-read .inbox-item-body {
+      color: #94A3B8;
+    }
+
+    .inbox-item-hint {
+      margin-top: 6px;
+      font-size: 10px;
+      color: #FBBF24;
+      font-weight: 600;
+    }
+
+    .inbox-actions {
+      display: flex;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(148, 163, 184, 0.16);
+    }
+
+    .inbox-btn-sec {
+      flex: 1;
+      padding: 9px 8px;
+      border-radius: 10px;
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      background: rgba(14, 165, 233, 0.14);
+      color: #BAE6FD;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .inbox-btn-danger {
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(248, 113, 113, 0.38);
+      background: rgba(239, 68, 68, 0.14);
+      color: #FCA5A5;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
     }
 
     /* BAR STATUS PENDING / NONAKTIF */
@@ -908,18 +1111,34 @@
     </div>
   </div>
 
-  <!-- POP-UP NOTIFIKASI PUSAT -->
+  <!-- WADAH KOTAK MASUK NOTIFIKASI PUSAT -->
   <div class="dev-modal-overlay" id="notifModal" role="dialog" aria-modal="true" aria-labelledby="notifModalTitle">
-    <div class="dev-modal-box">
-      <div class="dev-modal-icon" style="color:#FBBF24; border-color:rgba(251,191,36,0.4); background:rgba(245,158,11,0.14);" aria-hidden="true">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
-          <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
-        </svg>
+    <div class="inbox-modal-box">
+      <div class="inbox-header">
+        <div class="inbox-title-wrap">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FBBF24" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+          </svg>
+          <span class="inbox-title" id="notifModalTitle">Kotak Masuk Notifikasi</span>
+        </div>
+        <button type="button" class="inbox-close-x" id="btnCloseNotifModal" aria-label="Tutup">&times;</button>
       </div>
-      <div class="dev-modal-title" id="notifModalTitle">Notifikasi Pusat</div>
-      <div class="dev-modal-msg is-empty" id="notifModalMsg">Belum ada notifikasi dari Admin Pusat.</div>
-      <button type="button" class="dev-modal-btn" id="btnCloseNotifModal">Tutup</button>
+
+      <div class="inbox-tabs" id="inboxTabs">
+        <button type="button" class="inbox-tab active" data-tab="all" id="tabInboxAll">Semua (0)</button>
+        <button type="button" class="inbox-tab" data-tab="unread" id="tabInboxUnread">Belum (0)</button>
+        <button type="button" class="inbox-tab" data-tab="read" id="tabInboxRead">Dibaca (0)</button>
+      </div>
+
+      <div class="inbox-list" id="inboxList">
+        <div class="inbox-empty">Belum ada notifikasi dari Admin Pusat.</div>
+      </div>
+
+      <div class="inbox-actions">
+        <button type="button" class="inbox-btn-sec" id="btnMarkAllRead">Tandai Semua Dibaca</button>
+        <button type="button" class="inbox-btn-danger" id="btnClearRead">Hapus Dibaca</button>
+      </div>
     </div>
   </div>
 
@@ -1080,6 +1299,15 @@
   <script>
     const PAGE_VERSION = '1.0.5';
     const HEARTBEAT_MS = 45000; // Kirim status Online & cek Aktif/Nonaktif tiap 45 detik
+
+    // Tahan pop-up instal WebAPK hanya saat sudah dibuka dari ikon layar depan (standalone),
+    // agar instalasi WebAPK dari tab Chrome biasa di HP mitra tetap normal.
+    window.addEventListener('beforeinstallprompt', function (e) {
+      const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+      if (isStandalone) {
+        e.preventDefault();
+      }
+    });
 
     function compareVersion(v1, v2) {
       const a = String(v1 || '0').split('.').map(Number);
@@ -1322,62 +1550,275 @@
 
     renderHomeState();
 
-    // Notifikasi Pusat (Ikon Lonceng + Pop-Up, Ingat Status Sudah Dibaca)
-    const NOTIF_READ_KEY = 'ks_notif_read_msg';
+    // Wadah Kotak Masuk Notifikasi Pusat (Belum Dibaca & Sudah Dibaca)
+    const INBOX_STORAGE_KEY = 'ks_notif_inbox_v1';
+    const LAST_SERVER_MSG_KEY = 'ks_notif_last_server_msg';
+    const NOTIF_QUEUE_CACHE = 'ksm-notif-inbox-queue';
+    const NOTIF_QUEUE_KEY = 'ksm-notif-queue.json';
+
     const notifBanner = document.getElementById('notifBanner');
     const btnNotifBell = document.getElementById('btnNotifBell');
     const notifDot = document.getElementById('notifDot');
     const notifModal = document.getElementById('notifModal');
-    const notifModalMsg = document.getElementById('notifModalMsg');
     const btnCloseNotifModal = document.getElementById('btnCloseNotifModal');
-    let currentNotifMsg = '';
+    const inboxListEl = document.getElementById('inboxList');
+    const tabInboxAll = document.getElementById('tabInboxAll');
+    const tabInboxUnread = document.getElementById('tabInboxUnread');
+    const tabInboxRead = document.getElementById('tabInboxRead');
+    const btnMarkAllRead = document.getElementById('btnMarkAllRead');
+    const btnClearRead = document.getElementById('btnClearRead');
 
-    function renderNotifPusat(msg) {
-      if (notifBanner) notifBanner.style.display = 'none';
+    let activeInboxTab = 'all';
 
-      const clean = String(msg || '').trim();
-      if (!clean) {
-        currentNotifMsg = '';
-        localStorage.removeItem(NOTIF_READ_KEY);
-        btnNotifBell.classList.remove('has-unread');
+    function loadNotifInbox() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(INBOX_STORAGE_KEY) || '[]');
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function updateBellBadge(list) {
+      const unreadCount = list.filter((item) => !item.read).length;
+      if (unreadCount > 0 && isActiveMode) {
+        notifDot.textContent = unreadCount > 9 ? '9+' : String(unreadCount);
+        notifDot.classList.add('show');
+        btnNotifBell.classList.add('has-unread');
+      } else {
+        notifDot.textContent = '';
         notifDot.classList.remove('show');
+        btnNotifBell.classList.remove('has-unread');
+      }
+    }
+
+    function saveNotifInbox(list) {
+      const trimmed = list.slice(0, 30);
+      localStorage.setItem(INBOX_STORAGE_KEY, JSON.stringify(trimmed));
+      updateBellBadge(trimmed);
+      if (notifModal.classList.contains('open')) {
+        renderInboxModal();
+      }
+    }
+
+    function formatWaktuNotif(ts) {
+      try {
+        const d = new Date(ts || Date.now());
+        return d.toLocaleString('id-ID', {
+          day: '2-digit',
+          month: 'short',
+          hour: '2-digit',
+          minute: '2-digit'
+        });
+      } catch (e) {
+        return '';
+      }
+    }
+
+    function tambahNotifKeInbox(item, source) {
+      if (!isActiveMode) return false;
+      const cleanBody = String((item && item.body) || '').trim();
+      if (!cleanBody) return false;
+
+      const list = loadNotifInbox();
+
+      if (source === 'server') {
+        const lastServer = localStorage.getItem(LAST_SERVER_MSG_KEY) || '';
+        if (cleanBody === lastServer) return false;
+
+        // Cegah duplikat jika pesan yang sama sudah baru masuk lewat Push FCM
+        const sudahAdaDiTerbaru = list.slice(0, 5).some((x) => String(x.body || '').trim() === cleanBody);
+        localStorage.setItem(LAST_SERVER_MSG_KEY, cleanBody);
+        if (sudahAdaDiTerbaru) return false;
+      } else {
+        // Sumber Push FCM / antrean SW
+        if (item.id && list.some((x) => x.id === item.id)) return false;
+        const baruSajaMasuk = list.slice(0, 3).some(
+          (x) => String(x.body || '').trim() === cleanBody && Math.abs((item.createdAt || Date.now()) - (x.createdAt || 0)) < 15000
+        );
+        if (baruSajaMasuk) return false;
+        localStorage.setItem(LAST_SERVER_MSG_KEY, cleanBody);
+      }
+
+      list.unshift({
+        id: item.id || ('msg_' + Date.now() + '_' + Math.floor(Math.random() * 1000)),
+        title: String((item && item.title) || 'Info Pusat KSM').trim(),
+        body: cleanBody,
+        createdAt: item.createdAt || Date.now(),
+        read: false
+      });
+
+      saveNotifInbox(list);
+      return true;
+    }
+
+    async function muatAntreanPushKeInbox() {
+      if (!('caches' in window)) return;
+      try {
+        const cache = await caches.open(NOTIF_QUEUE_CACHE);
+        const queueUrl = new URL('./' + NOTIF_QUEUE_KEY, window.location.href).href;
+        const res = await cache.match(queueUrl);
+        if (!res) return;
+
+        const queued = await res.json();
+        await cache.delete(queueUrl);
+
+        if (Array.isArray(queued) && queued.length > 0) {
+          for (let i = queued.length - 1; i >= 0; i--) {
+            tambahNotifKeInbox(queued[i], 'push');
+          }
+        }
+      } catch (e) {
+        // abaikan jika cache belum ada
+      }
+    }
+
+    function renderInboxModal() {
+      const list = loadNotifInbox();
+      const unreadList = list.filter((x) => !x.read);
+      const readList = list.filter((x) => x.read);
+
+      tabInboxAll.textContent = 'Semua (' + list.length + ')';
+      tabInboxUnread.textContent = 'Belum (' + unreadList.length + ')';
+      tabInboxRead.textContent = 'Dibaca (' + readList.length + ')';
+
+      [tabInboxAll, tabInboxUnread, tabInboxRead].forEach((tabBtn) => {
+        tabBtn.classList.toggle('active', tabBtn.getAttribute('data-tab') === activeInboxTab);
+      });
+
+      const shown = activeInboxTab === 'unread'
+        ? unreadList
+        : (activeInboxTab === 'read' ? readList : list);
+
+      inboxListEl.textContent = '';
+
+      if (!shown.length) {
+        const emptyEl = document.createElement('div');
+        emptyEl.className = 'inbox-empty';
+        emptyEl.textContent = activeInboxTab === 'unread'
+          ? 'Semua notifikasi sudah dibaca.'
+          : (activeInboxTab === 'read' ? 'Belum ada notifikasi yang dibaca.' : 'Belum ada notifikasi dari Admin Pusat.');
+        inboxListEl.appendChild(emptyEl);
         return;
       }
 
-      if (!isActiveMode) return;
+      shown.forEach((item) => {
+        const card = document.createElement('div');
+        card.className = 'inbox-item ' + (item.read ? 'is-read' : 'is-unread');
 
-      currentNotifMsg = clean;
-      const lastRead = localStorage.getItem(NOTIF_READ_KEY) || '';
-      const isUnread = clean !== lastRead;
+        const top = document.createElement('div');
+        top.className = 'inbox-item-top';
 
-      btnNotifBell.classList.toggle('has-unread', isUnread);
-      notifDot.classList.toggle('show', isUnread);
+        const titleWrap = document.createElement('div');
+        titleWrap.className = 'inbox-item-title';
+
+        const pill = document.createElement('span');
+        pill.className = 'inbox-status-pill ' + (item.read ? 'pill-read' : 'pill-unread');
+        pill.textContent = item.read ? 'DIBACA' : 'BARU';
+
+        const titleTxt = document.createElement('span');
+        titleTxt.textContent = item.title || 'Info Pusat KSM';
+
+        titleWrap.appendChild(pill);
+        titleWrap.appendChild(titleTxt);
+
+        const timeEl = document.createElement('span');
+        timeEl.className = 'inbox-item-time';
+        timeEl.textContent = formatWaktuNotif(item.createdAt);
+
+        top.appendChild(titleWrap);
+        top.appendChild(timeEl);
+
+        const bodyEl = document.createElement('div');
+        bodyEl.className = 'inbox-item-body';
+        bodyEl.textContent = item.body;
+
+        card.appendChild(top);
+        card.appendChild(bodyEl);
+
+        if (!item.read) {
+          const hint = document.createElement('div');
+          hint.className = 'inbox-item-hint';
+          hint.textContent = 'Tap pesan ini untuk tandai sudah dibaca';
+          card.appendChild(hint);
+
+          card.addEventListener('click', () => {
+            const current = loadNotifInbox();
+            const found = current.find((x) => x.id === item.id);
+            if (found) {
+              found.read = true;
+              saveNotifInbox(current);
+              renderInboxModal();
+            }
+          });
+        }
+
+        inboxListEl.appendChild(card);
+      });
     }
 
-    // Jika notifikasi Push masuk tepat saat aplikasi sedang dibuka, langsung nyalakan titik lonceng
+    async function bukaKotakMasukNotif() {
+      await muatAntreanPushKeInbox();
+      const list = loadNotifInbox();
+      const hasUnread = list.some((x) => !x.read);
+      activeInboxTab = hasUnread ? 'unread' : 'all';
+      renderInboxModal();
+      notifModal.classList.add('open');
+      if ('clearAppBadge' in navigator) {
+        navigator.clearAppBadge().catch(() => {});
+      }
+    }
+
+    function renderNotifPusat(msg) {
+      if (notifBanner) notifBanner.style.display = 'none';
+      const clean = String(msg || '').trim();
+      if (clean) {
+        tambahNotifKeInbox({ title: 'Info Pusat KSM', body: clean, createdAt: Date.now() }, 'server');
+      }
+      updateBellBadge(loadNotifInbox());
+    }
+
     window.onPushForegroundKsm = function (pesanBaru) {
       const clean = String(pesanBaru || '').trim();
       if (clean) {
         localStorage.setItem('ks_notif_pusat', clean);
-        renderNotifPusat(clean);
+        tambahNotifKeInbox({ title: 'Info Pusat KSM', body: clean, createdAt: Date.now() }, 'push');
       }
       syncPusatStatus(false);
     };
 
-    renderNotifPusat(localStorage.getItem('ks_notif_pusat'));
+    // Sinkron awal antrean push & tampilkan angka lonceng
+    muatAntreanPushKeInbox().then(() => {
+      renderNotifPusat(localStorage.getItem('ks_notif_pusat'));
+      if (urlParams.get('open_notif') === '1') {
+        const cleanUrl = new URL(window.location.href);
+        cleanUrl.searchParams.delete('open_notif');
+        window.history.replaceState({}, '', cleanUrl.pathname + cleanUrl.search);
+        bukaKotakMasukNotif();
+      }
+    });
 
     btnNotifBell.addEventListener('click', () => {
-      if (currentNotifMsg) {
-        notifModalMsg.textContent = currentNotifMsg;
-        notifModalMsg.classList.remove('is-empty');
-        localStorage.setItem(NOTIF_READ_KEY, currentNotifMsg);
-        btnNotifBell.classList.remove('has-unread');
-        notifDot.classList.remove('show');
-      } else {
-        notifModalMsg.textContent = 'Belum ada notifikasi baru dari Admin Pusat.';
-        notifModalMsg.classList.add('is-empty');
-      }
-      notifModal.classList.add('open');
+      bukaKotakMasukNotif();
+    });
+
+    [tabInboxAll, tabInboxUnread, tabInboxRead].forEach((tabBtn) => {
+      tabBtn.addEventListener('click', () => {
+        activeInboxTab = tabBtn.getAttribute('data-tab') || 'all';
+        renderInboxModal();
+      });
+    });
+
+    btnMarkAllRead.addEventListener('click', () => {
+      const list = loadNotifInbox().map((x) => Object.assign({}, x, { read: true }));
+      saveNotifInbox(list);
+      renderInboxModal();
+    });
+
+    btnClearRead.addEventListener('click', () => {
+      const remaining = loadNotifInbox().filter((x) => !x.read);
+      saveNotifInbox(remaining);
+      renderInboxModal();
     });
 
     btnCloseNotifModal.addEventListener('click', () => {
@@ -1391,6 +1832,15 @@
     document.getElementById('btnCloseNotif').addEventListener('click', () => {
       notifBanner.style.display = 'none';
     });
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.addEventListener('message', (event) => {
+        if (event.data && event.data.type === 'KSM_NOTIF_CLICKED') {
+          bukaKotakMasukNotif();
+          syncPusatStatus(false);
+        }
+      });
+    }
 
     // Aktivasi otomatis begitu Admin Pusat mengubah status jadi AKTIF
     async function activateFromPending(serverData) {
@@ -1625,7 +2075,7 @@
       try {
         if ('caches' in window) {
           const keys = await caches.keys();
-          await Promise.all(keys.map((key) => caches.delete(key)));
+          await Promise.all(keys.map((key) => (key === NOTIF_QUEUE_CACHE ? Promise.resolve() : caches.delete(key))));
         }
         if ('serviceWorker' in navigator) {
           const regs = await navigator.serviceWorker.getRegistrations();
@@ -1645,18 +2095,12 @@
     checkAppUpdate();
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'visible') {
-        checkAppUpdate();
-        syncPusatStatus(false);
+        muatAntreanPushKeInbox().then(() => {
+          checkAppUpdate();
+          syncPusatStatus(false);
+        });
       }
     });
-
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.addEventListener('message', (event) => {
-        if (event.data && event.data.type === 'KSM_NOTIF_CLICKED') {
-          syncPusatStatus(false);
-        }
-      });
-    }
 
     // Slot 1: Buka halaman Histori Service (diblokir total saat mode PENDING atau NONAKTIF)
     const btnHistoriService = document.getElementById('btnHistoriService');
