@@ -389,37 +389,6 @@
       font-weight: 600;
     }
 
-    .inbox-actions {
-      display: flex;
-      gap: 8px;
-      padding-top: 8px;
-      border-top: 1px solid rgba(148, 163, 184, 0.16);
-    }
-
-    .inbox-btn-sec {
-      flex: 1;
-      padding: 9px 8px;
-      border-radius: 10px;
-      border: 1px solid rgba(56, 189, 248, 0.38);
-      background: rgba(14, 165, 233, 0.14);
-      color: #BAE6FD;
-      font-size: 11.5px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .inbox-btn-danger {
-      padding: 9px 10px;
-      border-radius: 10px;
-      border: 1px solid rgba(248, 113, 113, 0.38);
-      background: rgba(239, 68, 68, 0.14);
-      color: #FCA5A5;
-      font-size: 11.5px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    /* BAR STATUS PENDING / NONAKTIF */
     .inbox-mode-bar {
       display: flex;
       align-items: center;
@@ -491,7 +460,38 @@
     .inbox-switch input:checked + .inbox-slider::before {
       transform: translateX(16px);
     }
-    
+
+    .inbox-actions {
+      display: flex;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(148, 163, 184, 0.16);
+    }
+
+    .inbox-btn-sec {
+      flex: 1;
+      padding: 9px 8px;
+      border-radius: 10px;
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      background: rgba(14, 165, 233, 0.14);
+      color: #BAE6FD;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .inbox-btn-danger {
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(248, 113, 113, 0.38);
+      background: rgba(239, 68, 68, 0.14);
+      color: #FCA5A5;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* BAR STATUS PENDING / NONAKTIF */
     .status-topbar {
       display: none;
       align-items: center;
@@ -1207,17 +1207,17 @@
         <div class="inbox-empty">Belum ada notifikasi dari Admin Pusat.</div>
       </div>
 
-      <label class="inbox-mode-bar" for="chkNoOpenBrowser">
+      <label class="inbox-mode-bar" id="rowNoOpenBrowser" for="chkNoOpenBrowser">
         <div class="inbox-mode-text">
           <span class="inbox-mode-title">Mode Layar Depan (Jangan Buka Browser)</span>
-          <span class="inbox-mode-sub">Klik notif hanya menutup notif. Biarkan OFF untuk WebAPK.</span>
+          <span class="inbox-mode-sub">Klik notif hanya menutup notif.</span>
         </div>
         <span class="inbox-switch">
           <input type="checkbox" id="chkNoOpenBrowser">
           <span class="inbox-slider"></span>
         </span>
       </label>
-      
+
       <div class="inbox-actions">
         <button type="button" class="inbox-btn-sec" id="btnMarkAllRead">Tandai Semua Dibaca</button>
         <button type="button" class="inbox-btn-danger" id="btnClearRead">Hapus Dibaca</button>
@@ -1899,9 +1899,15 @@
     });
 
     btnClearRead.addEventListener('click', () => {
-    // Opsi 1: Saklar per-HP "Mode Layar Depan (Jangan Buka Browser)"
+      const remaining = loadNotifInbox().filter((x) => !x.read);
+      saveNotifInbox(remaining);
+      renderInboxModal();
+    });
+
+    // Opsi 1: Saklar per-HP "Mode Layar Depan (Jangan Buka Browser)" — otomatis sembunyi di WebAPK
     const NO_OPEN_PREF_STORAGE = 'ks_notif_no_open_browser';
     const NOTIF_PREFS_KEY = 'ksm-notif-prefs.json';
+    const rowNoOpenBrowser = document.getElementById('rowNoOpenBrowser');
     const chkNoOpenBrowser = document.getElementById('chkNoOpenBrowser');
 
     async function simpanPrefNotifKeSw(isNoOpen) {
@@ -1918,20 +1924,42 @@
       }
     }
 
-    if (chkNoOpenBrowser) {
+    async function deteksiDanAturSaklarWebApk() {
+      if (!chkNoOpenBrowser) return;
+
+      let isWebApkInstalled = false;
+      if ('getInstalledRelatedApps' in navigator) {
+        try {
+          const relatedApps = await navigator.getInstalledRelatedApps();
+          isWebApkInstalled = Array.isArray(relatedApps) && relatedApps.some(
+            (app) => app.platform === 'webapp'
+          );
+        } catch (e) {
+          isWebApkInstalled = false;
+        }
+      }
+
+      if (isWebApkInstalled) {
+        // Khusus HP WebAPK: sembunyikan saklar & pastikan klik notif tetap buka aplikasi
+        if (rowNoOpenBrowser) rowNoOpenBrowser.style.display = 'none';
+        chkNoOpenBrowser.checked = false;
+        simpanPrefNotifKeSw(false);
+        return;
+      }
+
+      // Jalur Tambah Layar Depan / Browser: tampilkan saklar sesuai pilihan user
+      if (rowNoOpenBrowser) rowNoOpenBrowser.style.display = 'flex';
       const savedNoOpen = localStorage.getItem(NO_OPEN_PREF_STORAGE) === '1';
       chkNoOpenBrowser.checked = savedNoOpen;
       simpanPrefNotifKeSw(savedNoOpen);
+    }
 
+    if (chkNoOpenBrowser) {
       chkNoOpenBrowser.addEventListener('change', () => {
         simpanPrefNotifKeSw(chkNoOpenBrowser.checked);
       });
+      deteksiDanAturSaklarWebApk();
     }
-      
-      const remaining = loadNotifInbox().filter((x) => !x.read);
-      saveNotifInbox(remaining);
-      renderInboxModal();
-    });
 
     btnCloseNotifModal.addEventListener('click', () => {
       notifModal.classList.remove('open');
