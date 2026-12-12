@@ -16,6 +16,66 @@ self.addEventListener('activate', function (event) {
         return self.clients.claim();
       })
   );
+
+  // =========================================================================
+// PENERIMA PUSH NOTIFIKASI FIREBASE (SAAT APLIKASI DI-CLOSE)
+// =========================================================================
+self.addEventListener('push', (event) => {
+  let title = 'Info Pusat KSM';
+  let body = 'Ada pemberitahuan baru dari Admin Pusat.';
+  let targetUrl = './homescreen.html';
+
+  if (event.data) {
+    try {
+      const payload = event.data.json();
+      const notif = payload.notification || payload.data || {};
+      if (notif.title) title = notif.title;
+      if (notif.body) body = notif.body;
+      if (payload.fcmOptions && payload.fcmOptions.link) {
+        targetUrl = payload.fcmOptions.link;
+      } else if (notif.click_action) {
+        targetUrl = notif.click_action;
+      }
+    } catch (e) {
+      body = event.data.text() || body;
+    }
+  }
+
+  const options = {
+    body: body,
+    icon: './icon-192.png',
+    badge: './icon-192.png',
+    vibrate: [120, 60, 120],
+    tag: 'ksm-pusat-notif',
+    renotify: true,
+    data: { url: targetUrl }
+  };
+
+  event.waitUntil(self.registration.showNotification(title, options));
+});
+
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  const targetUrl = (event.notification.data && event.notification.data.url)
+    ? event.notification.data.url
+    : './homescreen.html';
+
+  event.waitUntil(
+    clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clientList) => {
+      for (let i = 0; i < clientList.length; i++) {
+        const client = clientList[i];
+        if (client.url.indexOf('/keystore-manager/') !== -1 && 'focus' in client) {
+          return client.focus();
+        }
+      }
+      if (clients.openWindow) {
+        return clients.openWindow(targetUrl);
+      }
+    })
+  );
+});
+
+  
 });
 
 self.addEventListener('fetch', function () {
