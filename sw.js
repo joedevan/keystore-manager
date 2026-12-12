@@ -48,16 +48,20 @@ self.addEventListener('push', function (event) {
 
   const options = {
     body: body,
-    icon: './icon-192.png',
-    badge: './icon-192.png',
+    icon: './icons/icon-192.png',
+    badge: './icons/icon-192.png',
     vibrate: [120, 60, 120],
     tag: 'ksm-pusat-notif',
     renotify: true,
     data: { url: targetUrl }
   };
 
-  event.waitUntil(self.registration.showNotification(title, options));
-});
+  const tasks = [self.registration.showNotification(title, options)];
+  if (self.navigator && 'setAppBadge' in self.navigator) {
+    tasks.push(self.navigator.setAppBadge(1).catch(function () {}));
+  }
+
+  event.waitUntil(Promise.all(tasks));
 
 self.addEventListener('notificationclick', function (event) {
   event.notification.close();
