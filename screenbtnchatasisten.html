@@ -992,6 +992,20 @@
       return wrap;
     }
 
+    // Helper animasi loading/mengetik sebelum balasan menu tampil
+    function replyWithTyping(delayMs, callback) {
+      isSending = true;
+      btnSend.disabled = true;
+      showTypingUI();
+
+      setTimeout(() => {
+        removeTypingUI();
+        isSending = false;
+        btnSend.disabled = false;
+        if (typeof callback === 'function') callback();
+      }, delayMs);
+    }
+
     // Jawaban Instan 0-Kuota AI untuk 4 Panduan + Aktivasi Mode Saran/Kritik/Bebas
     function handleMenuOptionClick(key, label) {
       if (isSending) return;
@@ -999,7 +1013,6 @@
       appendMessageUI('user', label);
 
       if (key === 'scan_ramai') {
-        setChatMode('NORMAL');
         const jawaban =
           'Siap Ka, kalau bengkel lagi ramai banget supaya antrean konsumen tidak tertahan, Kaka pakai **Cara Galeri** saja:\n\n' +
           '1. Setelah selesai servis dan tulis nota manual, langsung foto dulu notanya pakai **kamera HP biasa** sebelum diserahkan ke konsumen.\n' +
@@ -1008,15 +1021,16 @@
           '4. Tunggu sistem membaca tulisannya, cek/revisi sebentar bila ada yang kurang pas, lalu tekan **Simpan**.\n\n' +
           'Praktis banget kan Ka, kerjaan bengkel tetap ngebut dan pembukuan tetap rapi.' +
           PENUTUP_KAKA;
-        setTimeout(() => {
+
+        replyWithTyping(1400, () => {
+          setChatMode('NORMAL');
           appendMessageUI('model', jawaban);
           trackQuestionAndMaybeAskRating();
-        }, 350);
+        });
         return;
       }
 
       if (key === 'cari_pdf') {
-        setChatMode('NORMAL');
         const jawaban =
           'Ok Ka, ini cara cepat cari riwayat servis konsumen sekaligus convert PDF untuk dikirim ke WhatsApp:\n\n' +
           '1. Buka menu **Histori Service** di layar utama.\n' +
@@ -1025,15 +1039,16 @@
           '4. Akan muncul **tombol merah PDF** di bagian bawah layar — tekan tombol itu untuk menyimpan/mencetak file PDF riwayatnya.\n' +
           '5. File PDF tersebut bisa langsung Kaka kirim ke konsumen lewat **WhatsApp** sebagai bukti riwayat servis.' +
           PENUTUP_KAKA;
-        setTimeout(() => {
+
+        replyWithTyping(1400, () => {
+          setChatMode('NORMAL');
           appendMessageUI('model', jawaban);
           trackQuestionAndMaybeAskRating();
-        }, 350);
+        });
         return;
       }
 
       if (key === 'fungsi_12') {
-        setChatMode('NORMAL');
         const jawaban =
           'Siap Ka, berikut ringkasan **12 Menu Utama KeyStore Manager**:\n\n' +
           '1. **Histori Service (Aktif):** Scan nota otomatis (kamera & galeri), cari 3 kolom, edit, lihat foto nota, dan cetak PDF.\n' +
@@ -1049,15 +1064,16 @@
           '11. **Setting:** Atur profil & logo bengkel, format nota, serta tautan KMK.\n' +
           '12. **About / Tentang (Aktif):** Kisah Developer KD.TECH, kontak WA Developer, dan panduan lengkap aplikasi.' +
           PENUTUP_KAKA;
-        setTimeout(() => {
+
+        replyWithTyping(1500, () => {
+          setChatMode('NORMAL');
           appendMessageUI('model', jawaban);
           trackQuestionAndMaybeAskRating();
-        }, 350);
+        });
         return;
       }
 
       if (key === 'cara_kerja') {
-        setChatMode('NORMAL');
         const jawaban =
           'Ok Ka, **KeyStore Manager (KSM)** dibuat khusus untuk bengkel sepeda motor mandiri dengan konsep **sekali input, terpakai semua**:\n\n' +
           '1. **Data Terpisah & Aman:** Setiap bengkel mitra punya ruang **Data_Base Server** sendiri yang tidak tercampur dengan bengkel lain.\n' +
@@ -1065,49 +1081,54 @@
           '3. **Terhubung ke Aplikasi Pelanggan (KMK):** Ke depannya pelanggan bisa mencatat servis bengkel luar di KMK, dan riwayat bengkel mitra hanya terbuka setelah diberi **Kunci Akses** dari bengkel Kaka—sehingga mekanik tahu part apa saja yang baru diganti di luar agar tidak salah ganti.\n' +
           '4. **Update Bertahap:** Menu lain sedang disempurnakan Developer dan akan otomatis hadir lewat notifikasi Update di HP Kaka.' +
           PENUTUP_KAKA;
-        setTimeout(() => {
+
+        replyWithTyping(1400, () => {
+          setChatMode('NORMAL');
           appendMessageUI('model', jawaban);
           trackQuestionAndMaybeAskRating();
-        }, 350);
+        });
         return;
       }
 
       if (key === 'saran') {
-        setChatMode('SARAN');
         const balasan =
           'Ok Ka, silakan utarakan apa yang ingin Kaka sarankan untuk Developer. Nanti kami bantu menyampaikannya ke Developer, silakan Ka.';
-        setTimeout(() => {
+
+        replyWithTyping(1000, () => {
+          setChatMode('SARAN');
           appendMessageUI('model', balasan);
           chatInput.focus();
-        }, 300);
+        });
         return;
       }
 
       if (key === 'kritik') {
-        setChatMode('KRITIK');
         const balasan =
           'Siap Ka, silakan utarakan kritik membangun dari Kaka untuk Developer. Semua masukan Kaka sangat berarti agar aplikasi KSM semakin mantap, silakan Ka.';
-        setTimeout(() => {
+
+        replyWithTyping(1000, () => {
+          setChatMode('KRITIK');
           appendMessageUI('model', balasan);
           chatInput.focus();
-        }, 300);
+        });
         return;
       }
 
       if (key === 'bebas') {
         const sisa = getRemainingQuota();
         if (sisa <= 0) {
-          setTimeout(() => showQuotaExhaustedMessage(), 300);
+          replyWithTyping(1000, () => showQuotaExhaustedMessage());
           return;
         }
-        setChatMode('BEBAS');
         const balasan =
           'Siap Ka, Kaka sedang masuk ke **Pertanyaan Bebas** (sisa kuota hari ini: **' + sisa + '/' + MAX_FREE_QUOTA + '**).\n\n' +
           'Silakan ketik pertanyaan Kaka seputar aplikasi KeyStore Manager di kotak bawah ya Ka.';
-        setTimeout(() => {
+
+        replyWithTyping(1000, () => {
+          setChatMode('BEBAS');
           appendMessageUI('model', balasan);
           chatInput.focus();
-        }, 300);
+        });
       }
     }
 
