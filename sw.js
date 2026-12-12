@@ -66,20 +66,53 @@ self.addEventListener('push', function (event) {
 
 self.addEventListener('notificationclick', function (event) {
   event.notification.close();
-  const targetUrl = (event.notification.data && event.notification.data.url)
+
+  const scopePrefix = self.registration.scope;
+  const rawUrl = (event.notification.data && event.notification.data.url)
     ? event.notification.data.url
     : './homescreen.html';
+  const fullTargetUrl = new URL(rawUrl, scopePrefix).href;
 
   event.waitUntil(
     clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (clientList) {
+      let targetClient = null;
+
+      // 1. Prioritaskan tab/jendela yang sudah membuka homescreen.html
       for (let i = 0; i < clientList.length; i++) {
-        const client = clientList[i];
-        if (client.url.indexOf('/keystore-manager/') !== -1 && 'focus' in client) {
-          return client.focus();
+        const c = clientList[i];
+        if (c.url && c.url.indexOf(scopePrefix + 'homescreen.html') === 0) {
+          targetClient = c;
+          break;
         }
       }
+
+      // 2. Jika tidak ada, pakai tab/jendela lain yang masih berada di aplikasi KSM
+      if (!targetClient) {
+        for (let i = 0; i < clientList.length; i++) {
+          const c = clientList[i];
+          if (c.url && c.url.indexOf(scopePrefix) === 0) {
+            targetClient = c;
+            break;
+          }
+        }
+      }
+
+      if (targetClient && 'focus' in targetClient) {
+        return targetClient.focus().then(function (focusedClient) {
+          const activeClient = focusedClient || targetClient;
+          if (activeClient && activeClient.postMessage) {
+            activeClient.postMessage({ type: 'KSM_NOTIF_CLICKED' });
+          }
+          return activeClient;
+        }).catch(function () {
+          if (clients.openWindow) {
+            return clients.openWindow(fullTargetUrl);
+          }
+        });
+      }
+
       if (clients.openWindow) {
-        return clients.openWindow(targetUrl);
+        return clients.openWindow(fullTargetUrl);
       }
     })
   );
