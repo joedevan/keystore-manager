@@ -1650,6 +1650,14 @@
       }
     });
 
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.addEventListener('message', (event) => {
+        if (event.data && event.data.type === 'KSM_NOTIF_CLICKED') {
+          syncPusatStatus(false);
+        }
+      });
+    }
+
     // Slot 1: Buka halaman Histori Service (diblokir total saat mode PENDING atau NONAKTIF)
     const btnHistoriService = document.getElementById('btnHistoriService');
     if (btnHistoriService) {
